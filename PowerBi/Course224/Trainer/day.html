@@ -9,6 +9,31 @@
 <script src="assets/trainer-guard.js?v=20261117"></script>
 <link rel="stylesheet" href="assets/trainer-premium.css?v=20261117">
 <link rel="stylesheet" href="assets/trainer224.css?v=20261117">
+<style>
+body.day5-deck{overflow:hidden}
+.day5-deck .xp-sidebar,.day5-deck .xp-topbar,.day5-deck .session-hero,.day5-deck .session-section-heading,.day5-deck .session-pager,.day5-deck .xp-footer{display:none}
+.day5-deck .xp-main,.day5-deck .xp-app,.day5-deck .xp-content{margin:0!important;width:100%!important;max-width:none!important;padding:0!important;display:block!important}
+.day5-deck .session-board{position:fixed;inset:0;z-index:100;background:#081519;display:flex;flex-direction:column;padding:clamp(16px,4vw,64px);box-sizing:border-box;overflow:auto;color:#eaf5f5}
+.day5-deck .trainer-steps{display:block;flex:1;min-height:0;overflow:auto;width:100%;max-width:1200px;margin:auto}
+.day5-deck .trainer-step{min-height:100%;box-sizing:border-box;padding:clamp(20px,4vw,56px);border-radius:24px;background:#10262b;border:1px solid #315257;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.day5-deck [hidden]{display:none!important}
+.day5-deck .step-head h3{font-size:clamp(24px,4vw,48px);line-height:1.3}
+.day5-deck .step-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.day5-deck .step-field{padding:18px;border-radius:14px;background:#183338}
+.day5-deck .step-field p{font-size:clamp(16px,1.7vw,23px);line-height:1.65;color:#eaf5f5}
+.day5-deck .step-field b{color:#62d4d0}
+.deck-top,.deck-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1200px;margin:0 auto;padding:12px 0;flex-shrink:0}
+.deck-track{height:5px;background:#29454a;border-radius:8px;overflow:hidden;width:100%;max-width:1200px;margin:0 auto 16px;flex-shrink:0}
+.deck-track i{display:block;height:100%;background:#099999;transition:width .2s}
+.deck-controls button,.deck-top button,.deck-top a{font:inherit;color:#eaf5f5;background:#183338;border:1px solid #426369;border-radius:12px;padding:12px 20px;cursor:pointer;text-decoration:none}
+.deck-controls button[data-next]{background:#087e80;border-color:#099999;font-weight:bold;min-width:120px}
+.deck-controls button:disabled{opacity:.35;cursor:default}
+.day5-deck .session-bottom,.day5-deck .session-resources{display:none}
+.day5-deck.deck-summary .trainer-steps{display:none}
+.day5-deck.deck-summary .deck-summary-content{display:block;overflow:auto;flex:1;min-height:0;width:100%;max-width:1200px;margin:auto}
+.day5-deck.deck-summary .deck-summary-content .session-bottom,.day5-deck.deck-summary .deck-summary-content .session-resources{display:grid}
+@media(max-width:650px){.day5-deck .step-fields{grid-template-columns:1fr}.day5-deck .trainer-step{justify-content:flex-start;gap:12px}.deck-top,.deck-controls{font-size:13px}.deck-controls button,.deck-top button,.deck-top a{padding:9px 12px}}
+</style>
 </head>
 <body class="xp-portal" data-view="day">
 <div class="xp-app">
@@ -39,5 +64,31 @@
 <footer class="xp-footer">© X ACADEMY · COURSE224 / TRAINER <span>LEARN · ANALYSE · LEAD</span></footer>
 </main></div></div>
 <script src="../data.js"></script>
-<script src="assets/trainer224.js?v=20261117" defer></script>
+<script src="assets/trainer224.js?v=20261129" defer></script>
+<script>
+document.addEventListener(`DOMContentLoaded`,()=>{
+ if(new URLSearchParams(location.search).get(`id`)!==`5`)return;
+ const root=document.getElementById(`trainer-steps`);
+ const cards=Array.from(root.querySelectorAll(`.trainer-step`));
+ if(!cards.length)return;
+ const board=root.closest(`.session-board`);
+ const top=document.createElement(`div`);top.className=`deck-top`;
+ top.innerHTML=`<a href="index.html">لوحة المدرب</a><strong>DAY 05 · CALCULATE &amp; VISUALIZE</strong><button type="button" data-restart>إعادة العرض</button>`;
+ const track=document.createElement(`div`);track.className=`deck-track`;track.innerHTML=`<i></i>`;
+ const summary=document.createElement(`div`);summary.className=`deck-summary-content`;summary.hidden=true;
+ summary.append(document.querySelector(`.session-bottom`),document.querySelector(`.session-resources`));
+ const controls=document.createElement(`div`);controls.className=`deck-controls`;
+ controls.innerHTML=`<button type="button" data-prev>PREVIOUS</button><span aria-live="polite" data-count></span><button type="button" data-next>NEXT</button>`;
+ board.prepend(top,track);board.append(summary,controls);
+ document.body.classList.add(`day5-deck`);
+ let index=0;try{index=Math.max(0,Math.min(cards.length,Number(sessionStorage.getItem(`xa224_day5_slide`))||0))}catch{}
+ const prev=controls.querySelector(`[data-prev]`),next=controls.querySelector(`[data-next]`);
+ function render(){const done=index===cards.length;cards.forEach((card,i)=>card.hidden=i!==index);summary.hidden=!done;root.hidden=done;document.body.classList.toggle(`deck-summary`,done);prev.disabled=index===0;next.textContent=done?`FINISH`:`NEXT`;controls.querySelector(`[data-count]`).textContent=done?`ملخص الجلسة`:`STAGE ${index+1} / ${cards.length}`;track.firstElementChild.style.width=`${(index+1)/(cards.length+1)*100}%`;root.scrollTop=0;summary.scrollTop=0;try{sessionStorage.setItem(`xa224_day5_slide`,String(index))}catch{}}
+ function forward(){if(index<cards.length){index++;render()}else{location.href=`index.html`}}
+ function backward(){if(index>0){index--;render()}}
+ next.addEventListener(`click`,forward);prev.addEventListener(`click`,backward);top.querySelector(`[data-restart]`).addEventListener(`click`,()=>{index=0;render()});
+ document.addEventListener(`keydown`,event=>{if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest(`input,textarea,button,a,select,[contenteditable]`))return;if(event.key===`ArrowLeft`||event.key===`Enter`){event.preventDefault();forward()}else if(event.key===`ArrowRight`){event.preventDefault();backward()}});
+ render();
+});
+</script>
 </body></html>
