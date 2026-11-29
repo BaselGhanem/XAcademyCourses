@@ -248,9 +248,9 @@ function additionalTrainerPlans(){
           practice:`ينشئ المتدرب الأعمدة الثلاثة ثم يطبق Close & Apply ويفحص الأنواع والنتائج.`,
           check:`Discount Amount غير سالب للحالات الصحيحة، والتصنيف محصور في Discounted وFull Price؛ مع مراعاة التقريب النقدي.`},
         {time:`30–50`,title:`بناء Measures الأساسية`,
-          say:`Measure تستجيب لـFilter Context؛ لا تخلطها مع عمود ثابت على مستوى الصف. اشرح SUM وCOUNTROWS وDISTINCTCOUNT وDIVIDE.`,
-          show:`أنشئ Total Revenue وTotal Quantity وTransactions وCustomers وAverage Transaction Value؛ استخدم DIVIDE لقيمة متوسط المعاملة.`,
-          practice:`يكتب المتدرب Measures ويجربها في Table أو Card مع أسماء واضحة وتنسيق JOD.`,
+          say:`ابدأ بسؤالين: كم قيمة كل عملية بيع؟ وكم إجمالي المبيعات للفرع المختار؟ الـCalculated Column تُحسب لكل صف عند تحديث النموذج، والـMeasure تُقيّم حسب سياق الفلاتر الحالي. اشرح SUM وCOUNTROWS وDISTINCTCOUNT وDIVIDE.`,
+          show:`اعرض مثالاً تعليمياً لثلاث معاملات قيمها 100 و200 و300 دينار: العمود يحفظ قيمة كل صف، والـMeasure تجمعها إلى 600. اختر فرعاً لتتغير نتيجة Measure دون تغيير قيم العمود. ثم أنشئ Total Revenue وTotal Quantity وTransactions وCustomers وAverage Transaction Value باستخدام DIVIDE للمتوسط.`,
+          practice:`يكتب المتدرب المقاييس الخمسة، ويقارن عموداً محسوباً مع Measure داخل Table وCard، ثم يختبر Slicer ويضبط تنسيق JOD.`,
           check:`Total Revenue يطابق 12,534,018.65 JOD دون فلاتر، وTransactions = 160,000؛ المتوسط = Revenue ÷ Transactions.`},
         {time:`50–70`,title:`أربعة KPI Cards`,
           say:`ابدأ بمؤشرات تجيب عن أسئلة واضحة، لا تملأ الصفحة بأرقام دون تفسير. اختر عدد معاملات ومبيعات وعملاء ومتوسط قيمة معاملة.`,
@@ -263,7 +263,7 @@ function additionalTrainerPlans(){
           practice:`يبني المتدرب الرسوم الأربعة ويضبط Sort وTop N وTitles.`,
           check:`Month مرتّب زمنياً، Top 10 مطبّق فعلاً، ورسوم الخصومات لا تخلط Gross Sales مع صافي Revenue.`},
         {time:`95–120`,title:`Slicers والتنسيق وتحدي التسليم`,
-          say:`غيّر Month وBranch وCategory لتوضح أن نفس Measure تتغير نتيجتها دون تعديل DAX. هذا تمهيد لدرس Filter Context التالي.`,
+          say:`غيّر Month وBranch وCategory لتوضح أن نفس Measure تتغير نتيجتها دون تعديل DAX. اسأل لماذا تغير الرقم دون تغيير المعادلة. مهّد لليوم السادس: CALCULATE يغيّر سياق الفلترة، KEEPFILTERS يطبق تقاطع الشرط الجديد مع الفلتر الموجود، وALL يمكنه إزالة فلتر العمود المحدد. لا تدخل في تطبيق هذه الدوال اليوم.`,
           show:`أضف ثلاثة Slicers، اختبر Visual Interactions، ثم اصطفاف العناصر والعناوين واحفظ نسخة PBIX بعد التحقق داخل Desktop.`,
           practice:`يبني المتدرب Sales Overview النهائي، يختبر حالتي فلترة على الأقل ويشرح تغير Total Revenue.`,
           check:`4 KPIs + 4 تحليلات بصرية + 3 Slicers، تفاعلات صحيحة، ملف PBIX محفوظ ونتيجة واحدة مفسّرة.`}
@@ -273,6 +273,11 @@ function additionalTrainerPlans(){
       challenge:`ابنِ Sales Overview مستقلاً؛ أثبت تغير نفس Measure عند تغيير Month وBranch وCategory، واشرح السبب كمقدمة إلى Filter Context في اليوم السادس.`,
       resources:[
         {title:`Day 05 Calculate & Visualize PBIP`,type:`ZIP`,url:`../week2/day5/downloads/Day05_CALCULATE_VISUALIZE.zip`},
+        {title:`Nova Day 05 Start PBIP`,type:`ZIP`,url:`../week2/day5/downloads/Nova_Day05_Start_PBIP.zip`},
+        {title:`Measure vs Column`,type:`SVG`,url:`../concepts/assets/day5-measure-vs-column.svg`},
+        {title:`Basic Aggregations`,type:`SVG`,url:`../concepts/assets/day5-basic-aggregations.svg`},
+        {title:`DIVIDE`,type:`SVG`,url:`../concepts/assets/day5-divide.svg`},
+        {title:`Power Query Custom Column`,type:`SVG`,url:`../concepts/assets/day5-power-query-custom-column.svg`},
         {title:`Day 05 Concept Studio`,type:`WEB`,url:`../concepts/index.html`},
         {title:`Day 05 Learner Visual Guide`,type:`SVG`,url:`../concepts/assets/day5-learner-overview.svg`},
         {title:`Expected Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`}
