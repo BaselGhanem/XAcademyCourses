@@ -136,6 +136,16 @@
             <small class="visual-guide-hint">اضغط على الرسمة لفتحها بالحجم الكامل</small>
           </article>
 
+          <article class="panel visual-guide-panel" id="day5ExpectedOutcome" hidden>
+            <span class="panel-kicker">EXPECTED OUTCOME · DAY 05</span>
+            <h2>نتيجة اليوم المتوقعة</h2>
+            <p>تصميم مقترح لتقرير Sales Performance Dashboard يوضح توزيع مؤشرات الأداء والرسوم والفلاتر. الأرقام ونسب النمو في الصورة توضيحية وليست النتائج الفعلية لبيانات Nova.</p>
+            <a class="visual-guide-link" href="concepts/assets/a_polished_modern_dark_themed_power_bi_dashboard.png" target="_blank" rel="noopener" aria-label="عرض الداشبورد بالحجم الكامل">
+              <img src="concepts/assets/a_polished_modern_dark_themed_power_bi_dashboard.png" alt="التصميم المتوقع لداشبورد المبيعات في اليوم الخامس" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px">
+            </a>
+            <small class="visual-guide-hint">اضغط على الصورة لعرضها بالحجم الكامل</small>
+          </article>
+
           <article class="panel challenge-panel" id="challengePanel">
             <span class="panel-kicker">YOUR TURN</span>
             <h2>تحدي اليوم</h2>
@@ -249,6 +259,8 @@
     document.getElementById('pqComparePanel').hidden = day.id !== 3;
     document.getElementById('day4ComparisonSection').hidden = day.id !== 4;
     document.getElementById('dayQuickCompare').hidden = day.id !== 4;
+
+    document.getElementById(`day5ExpectedOutcome`).hidden = day.id !== 5;
 
     const visualGuidePanel = document.getElementById('visualGuidePanel');
     if (day.visualGuide?.image) {
