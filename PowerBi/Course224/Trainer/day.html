@@ -34,6 +34,21 @@ body.day5-deck{overflow:hidden}
 .day5-deck.deck-summary .deck-summary-content .session-bottom,.day5-deck.deck-summary .deck-summary-content .session-resources{display:grid}
 @media(max-width:650px){.day5-deck .step-fields{grid-template-columns:1fr}.day5-deck .trainer-step{justify-content:flex-start;gap:12px}.deck-top,.deck-controls{font-size:13px}.deck-controls button,.deck-top button,.deck-top a{padding:9px 12px}}
 </style>
+<style>
+body.day5-deck .session-board{padding:clamp(12px,2.5vh,28px) clamp(16px,4vw,64px)!important;overflow:hidden!important;gap:0}
+body.day5-deck .trainer-steps{overflow:hidden!important;min-height:0;position:relative}
+body.day5-deck .trainer-step{min-height:0!important;height:100%;padding:clamp(12px,2.5vh,28px)!important;gap:clamp(8px,1.5vh,18px)!important;justify-content:center;overflow:hidden}
+body.day5-deck .step-head{margin:0!important;padding:0!important}
+body.day5-deck .step-head h3{font-size:clamp(18px,3.6vh,38px)!important;margin:0!important}
+body.day5-deck .step-fields{gap:clamp(6px,1.4vh,14px)!important}
+body.day5-deck .step-field{padding:clamp(8px,1.5vh,16px)!important;min-height:0!important}
+body.day5-deck .step-field p{font-size:clamp(12px,2.25vh,20px);line-height:1.45!important;margin:4px 0 0!important}
+body.day5-deck .step-field b{font-size:clamp(10px,1.5vh,14px)!important}
+body.day5-deck .deck-top,body.day5-deck .deck-controls{padding:6px 0!important}
+body.day5-deck .deck-track{margin-bottom:8px!important}
+body.day5-deck .deck-summary-content{overflow:hidden!important}
+@media(max-width:650px){body.day5-deck .step-fields{grid-template-columns:1fr}body.day5-deck .step-field p{font-size:clamp(11px,1.8vh,16px)}}
+</style>
 </head>
 <body class="xp-portal" data-view="day">
 <div class="xp-app">
@@ -83,7 +98,21 @@ document.addEventListener(`DOMContentLoaded`,()=>{
  document.body.classList.add(`day5-deck`);
  let index=0;try{index=Math.max(0,Math.min(cards.length,Number(sessionStorage.getItem(`xa224_day5_slide`))||0))}catch{}
  const prev=controls.querySelector(`[data-prev]`),next=controls.querySelector(`[data-next]`);
- function render(){const done=index===cards.length;cards.forEach((card,i)=>card.hidden=i!==index);summary.hidden=!done;root.hidden=done;document.body.classList.toggle(`deck-summary`,done);prev.disabled=index===0;next.textContent=done?`FINISH`:`NEXT`;controls.querySelector(`[data-count]`).textContent=done?`ملخص الجلسة`:`STAGE ${index+1} / ${cards.length}`;track.firstElementChild.style.width=`${(index+1)/(cards.length+1)*100}%`;root.scrollTop=0;summary.scrollTop=0;try{sessionStorage.setItem(`xa224_day5_slide`,String(index))}catch{}}
+ function render(){const done=index===cards.length;cards.forEach((card,i)=>card.hidden=i!==index);summary.hidden=!done;root.hidden=done;document.body.classList.toggle(`deck-summary`,done);prev.disabled=index===0;next.textContent=done?`FINISH`:`NEXT`;controls.querySelector(`[data-count]`).textContent=done?`ملخص الجلسة`:`STAGE ${index+1} / ${cards.length}`;track.firstElementChild.style.width=`${(index+1)/(cards.length+1)*100}%`;root.scrollTop=0;summary.scrollTop=0;requestAnimationFrame(fitDeck);try{sessionStorage.setItem(`xa224_day5_slide`,String(index))}catch{}}
+ function fitDeck(){
+ const active=index===cards.length?summary:cards[index];
+ const host=index===cards.length?summary:root;
+ if(!active||!host.clientHeight)return;
+ const content=index===cards.length?Array.from(summary.children):Array.from(active.children);
+ if(!content.length)return;
+ content.forEach(el=>{el.style.zoom=``});
+ let scale=1;
+ while((active.scrollHeight>active.clientHeight+1||host.scrollHeight>host.clientHeight+1)&&scale>0.35){
+ scale-=0.025;content.forEach(el=>{el.style.zoom=String(scale)});
+ }
+ }
+ window.addEventListener(`resize`,fitDeck);
+ if(document.fonts)document.fonts.ready.then(fitDeck);
  function forward(){if(index<cards.length){index++;render()}else{location.href=`index.html`}}
  function backward(){if(index>0){index--;render()}}
  next.addEventListener(`click`,forward);prev.addEventListener(`click`,backward);top.querySelector(`[data-restart]`).addEventListener(`click`,()=>{index=0;render()});
