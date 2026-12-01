@@ -200,6 +200,21 @@
     .rel-caption{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:9px;color:#7fd0d0;white-space:nowrap}
     @media (max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.modal-head,.stage{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.kpi-board,.grid-2,.metric-board,.compare-boxes,.timeline{grid-template-columns:1fr 1fr}.day-nav{grid-template-columns:repeat(10,90px)}}
     @media (max-width:700px){.shell{width:calc(100% - 18px)}.topbar{height:auto;padding:12px 0;gap:12px;align-items:flex-start;flex-direction:column}.grid,.kpi-board,.grid-2,.metric-board,.compare-boxes,.timeline{grid-template-columns:1fr}.toolbar{flex-direction:column}.hero-card{padding:26px 22px}.hero-card p{font-size:13px}.card h2{font-size:24px}.modal{padding:14px}.schema-large{height:360px}.day-focus{align-items:flex-start;flex-direction:column}.mode-switch{display:flex;width:100%}.mode-btn{flex:1}}
+
+    /* Day 06: full-width educational poster presentation. */
+    .card:has(img[src*="assets/day6-"]) .preview{padding:8px;background:#f7f9f5}
+    .card img[src*="assets/day6-"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;background:#fffefa;border:0}
+    #conceptDialog.day6-poster-dialog{width:min(1340px,calc(100% - 24px))}
+    .day6-poster-dialog .modal-head{grid-template-columns:minmax(0,1fr) 245px;align-items:center}
+    .day6-poster-dialog .modal-head h2{font-size:clamp(27px,3.5vw,46px);line-height:1.12}
+    .day6-poster-dialog .stage{grid-template-columns:minmax(0,1fr)}
+    .day6-poster-dialog .visual{padding:12px}
+    .day6-poster-dialog .poster-wrap img{background:#fffefa;box-shadow:none;width:100%;height:auto}
+    .day6-poster-dialog .poster-wrap a{display:block;border-radius:16px}
+    .day6-poster-dialog .poster-open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#7fe1da;font-size:12px;font-weight:800;border:1px solid rgba(9,153,153,.35);padding:10px 14px;border-radius:10px}
+    .day6-poster-dialog .poster-note{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;text-align:center}
+    .day6-poster-dialog .poster-note span{border:1px solid rgba(9,153,153,.25);border-radius:8px;padding:7px 12px}
+    @media(max-width:700px){.day6-poster-dialog .modal-head{grid-template-columns:1fr}.day6-poster-dialog .visual{padding:7px}.day6-poster-dialog .poster-note{display:none}}
   </style>
 </head>
 <body>
@@ -1187,13 +1202,13 @@ SUMX (
         blurb:'خذ Measure موجودة، عدل Filter Context، ثم احسبها من جديد.',
         memory:'CALCULATE = Re-evaluate a Measure under modified filters.',
         why:'لأنها الطريقة الأساسية لطرح أسئلة مثل Revenue المخفض أو Revenue لقناة معينة.',
-        notice:'Discounted Revenue لا تعيد بناء SUM؛ تستخدم [Total Revenue] وتضيف Discount Status = Discounted Price.',
+        notice:'Discounted Revenue لا تعيد بناء SUM؛ تستخدم [Total Revenue] وتضيف Discount Type = Discounted أو Discounted Price.',
         mistake:'اعتبار CALCULATE مجرد Wrapper حول أي معادلة بدون فهم الفلتر الذي تضيفه أو تستبدله.',
-        explain:'عندما نكتب CALCULATE([Total Revenue], FactSales[Discount Status] = "Discounted Price") فإننا نستخدم نفس Measure Day 5 لكن تحت Context جديد يفرض Discounted Price، مع بقاء Month وRegion وCategory وغيرها.',
+        explain:'عندما نكتب CALCULATE([Total Revenue], FactSales[Discount Type] IN { "Discounted", "Discounted Price" }) فإننا نستخدم نفس Measure Day 5 لكن تحت Context جديد يفرض تصنيف الخصم، مع بقاء Month وRegion وCategory وغيرها.',
         tip:'اقرأ CALCULATE بصوتك: احسب هذه الـMeasure ولكن تحت هذه الشروط.',
         warning:'CALCULATE تغير Context؛ إذا كان لديك Filter على نفس العمود فقد تستبدله بالشرط الجديد.',
         visualCaption:'Base Measure تدخل CALCULATE، يضاف Filter، وتخرج إجابة Business جديدة.',
-        visual:{ image:'assets/day6-calculate.svg', alt:'CALCULATE modifies filter context', quickPoints:['Reuse [Total Revenue]','Add Discount Status filter','Keep other report filters'] }
+        visual:{ image:'assets/day6-calculate.svg', alt:'CALCULATE modifies filter context', quickPoints:['Reuse [Total Revenue]','Add Discount Type filter','Keep other report filters'] }
       },
       {
         id:56, title:'REMOVEFILTERS & Contribution', titleAr:'ازالة فلتر وحساب المساهمة', category:'dax', kind:'poster',
@@ -1764,6 +1779,10 @@ SUMX (
     }
 
     function renderVisual(concept){
+      if ([54,55,56,57].includes(concept.id) && concept.kind === `poster`) {
+        const poster = concept.visual;
+        return `<div class="poster-wrap"><a href="${poster.image}" target="_blank" rel="noopener" aria-label="فتح البوستر بالحجم الكامل"><img src="${poster.image}" alt="${poster.alt}" width="1400" height="960"></a><a class="poster-open" href="${poster.image}" target="_blank" rel="noopener">عرض بالحجم الكامل ↗</a><div class="poster-note">${poster.quickPoints.map(point => `<span>${point}</span>`).join(``)}</div></div>`;
+      }
       switch(concept.kind){
         case 'table': {
           const {headers, rows, highlight} = concept.visual;
@@ -2047,6 +2066,7 @@ SUMX (
     function openConcept(id){
       const c = concepts.find(x => x.id === id);
       if(!c) return;
+      dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id));
       document.getElementById('dialogCategory').textContent = categoryMap[c.category].label;
       document.getElementById('dialogTitle').textContent = c.title;
       document.getElementById('dialogBlurb').textContent = `${c.titleAr} - ${c.blurb}`;
