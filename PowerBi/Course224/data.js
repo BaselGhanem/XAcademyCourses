@@ -138,7 +138,7 @@ const DAYS = [
     deliverable: 'Context Lab عملي يثبت فهم Filter Context وCALCULATE وREMOVEFILTERS وVisual Interactions، جاهز للانتقال إلى Time Intelligence في Day 7.',
     visualGuide: null, // Legacy Day06 poster reflects older discount semantics; replace in Phase4.
         resources: [
-      { name: 'Day 06 - Context & CALCULATE Pack (PBIP)', type: 'ZIP', url: 'week2/day6/downloads/Day06_CONTEXT_AND_CALCULATE.zip', note: 'مشروع PBIP من نفس 160K مع Gross Sales وDiscount Amount وDiscount Status الموحدين، ثم Labs وCALCULATE وReport Blueprint' },
+      { name: 'Nova.pbix', type: 'PBIX', url: 'week2/day6/downloads/Nova.pbix', note: 'ملف Power BI Desktop الأصلي من نهاية اليوم الخامس. حمّله وافتحه مباشرة لاستكمال تطبيقات اليوم السادس.' },
       { name: 'Day 06 - Process Flow', type: 'FLOW', url: 'concepts/assets/day6-process-flow.svg', note: 'Review → Filter Context → CALCULATE → REMOVEFILTERS → Contribution → Interactions → Context Lab' },
       { name: 'Day 06 - Concept Studio', type: 'WEB', url: 'concepts/index.html', note: 'Filter Context + CALCULATE + REMOVEFILTERS & Contribution + Visual Interactions' }
     ]
