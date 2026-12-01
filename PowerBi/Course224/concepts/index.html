@@ -240,6 +240,9 @@
     /* Day 04 handwriting poster previews. */
     .card:has(img[src*="assets/day4-"][src*="-poster.svg"]) .preview{padding:8px;background:#101a21}
     .card img[src*="assets/day4-"][src*="-poster.svg"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;border:0}
+    /* Day 05 handwriting poster previews. */
+    .card:has(img[src*="assets/day5-"][src*="-poster.svg"]) .preview{padding:8px;background:#101a21}
+    .card img[src*="assets/day5-"][src*="-poster.svg"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;border:0}
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Lemonada:wght@400;600;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -1754,7 +1757,7 @@ SUMX (
       }
     ];
 
-    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg?v=handwriting2","alt":"Grain - invoice line example"},"25":{"image":"assets/day3-data-lineage-poster.svg?v=1","alt":"Data Lineage - تتبع الرقم من المصدر إلى التقرير"},"26":{"image":"assets/day2-data-quality-poster.svg?v=handwriting2","alt":"Data Quality - inspection of missing and duplicate values"},"27":{"image":"assets/day1-etl-poster.png","alt":"اليوم 1 - ETL في Power BI"},"28":{"image":"assets/day2-data-profiling-poster.svg?v=handwriting2","alt":"Data Profiling - Power Query diagnostic overview"},"47":{"image":"assets/day4-fact-vs-dimension-poster.svg?v=1","alt":"Fact vs Dimension - الحدث والوصف"},"48":{"image":"assets/day4-relationships-poster.svg?v=1","alt":"Relationships - العلاقات بين الجداول"},"49":{"image":"assets/day4-star-schema-poster.svg?v=1","alt":"Star Schema - النموذج النجمي"}};
+    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg?v=handwriting2","alt":"Grain - invoice line example"},"25":{"image":"assets/day3-data-lineage-poster.svg?v=1","alt":"Data Lineage - تتبع الرقم من المصدر إلى التقرير"},"26":{"image":"assets/day2-data-quality-poster.svg?v=handwriting2","alt":"Data Quality - inspection of missing and duplicate values"},"27":{"image":"assets/day1-etl-poster.png","alt":"اليوم 1 - ETL في Power BI"},"28":{"image":"assets/day2-data-profiling-poster.svg?v=handwriting2","alt":"Data Profiling - Power Query diagnostic overview"},"47":{"image":"assets/day4-fact-vs-dimension-poster.svg?v=1","alt":"Fact vs Dimension - الحدث والوصف"},"48":{"image":"assets/day4-relationships-poster.svg?v=1","alt":"Relationships - العلاقات بين الجداول"},"49":{"image":"assets/day4-star-schema-poster.svg?v=1","alt":"Star Schema - النموذج النجمي"},"50":{"image":"assets/day5-power-query-custom-column-poster.svg?v=1","alt":"Power Query Custom Column - حسابات مستوى الصف"},"51":{"image":"assets/day5-measure-vs-column-poster.svg?v=1","alt":"Measure vs Column - الفرق بين العمود والمقياس"},"52":{"image":"assets/day5-basic-aggregations-poster.svg?v=1","alt":"Basic DAX Aggregations - التجميع والعد"},"53":{"image":"assets/day5-divide-poster.svg?v=1","alt":"DIVIDE - القسمة الآمنة"}};
     const day2PosterDialog = document.getElementById(`day2PosterDialog`);
     const day2PosterContent = document.getElementById(`day2PosterContent`);
     let day2PosterVersion = 0;
