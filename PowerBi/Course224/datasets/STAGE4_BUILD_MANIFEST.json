@@ -5,17 +5,17 @@
     "8": {
       "file": "week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip",
       "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "5bbf7e9b12701c8d45c60259743768cd4fe61ddb717023a7d7799e9ef92ed793"
+      "archive_sha256": "818c296a538b2a5b3e53aeb03cf52fcd73a7e3a0b4df9cd1c9fada34872dbce3"
     },
     "9": {
       "file": "week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip",
       "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "22b461bcb7efa86d91695989146a07c092bed671766c17a38d729965ea39b82c"
+      "archive_sha256": "ff1e31fdeca9ca80141376435dddf86ad77edfee5b81605ff5f46a255ded3293"
     },
     "10": {
       "file": "week3/day10/downloads/Nova_Day10_CAPSTONE_START_PBIP.zip",
       "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "5ba2cc0e71b1cd8a9462a8e2af6b4bd22853fd04d52882b66bc952ca03723a19"
+      "archive_sha256": "89cf20e8485d665f7a2838a802c1fc7f9b00ac8f7ee65c5c23c0198d45c6f756"
     }
   },
   "desktop_tested": false,
