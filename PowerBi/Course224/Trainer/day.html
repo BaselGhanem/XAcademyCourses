@@ -49,6 +49,14 @@ body.day5-deck .deck-track{margin-bottom:8px!important}
 body.day5-deck .deck-summary-content{overflow:hidden!important}
 @media(max-width:650px){body.day5-deck .step-fields{grid-template-columns:1fr}body.day5-deck .step-field p{font-size:clamp(11px,1.8vh,16px)}}
 </style>
+<style>
+.day6-deck .deck-top{flex-wrap:wrap}
+.day6-deck .deck-quick-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.day6-deck .deck-quick-tools a{font:700 12px/1.2 Arial,sans-serif;padding:9px 12px!important;border-color:#327b7a;color:#bceeed;background:#103639;white-space:nowrap}
+.day6-deck .deck-top strong{font-size:clamp(11px,1.35vw,16px)}
+.day6-deck .session-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:650px){.day6-deck .deck-quick-tools{width:100%;justify-content:center}.day6-deck .deck-quick-tools a{font-size:10px;padding:6px 9px!important}.day6-deck .session-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="xp-portal" data-view="day">
 <div class="xp-app">
@@ -63,7 +71,7 @@ body.day5-deck .deck-summary-content{overflow:hidden!important}
 <header class="xp-topbar"><button type="button" class="xp-mobile-menu" id="xp-toggle" aria-label="فتح قائمة الأيام" aria-controls="xp-sidebar" aria-expanded="false">☰</button><div class="xp-breadcrumb">WORKSPACE <span>/</span> COURSE224 <span>/</span> <span id="xp-crumb-day">DAY</span></div><div class="xp-top-actions"><span class="xp-live"><i></i> TRAINER ACCESS</span><a href="index.html">لوحة المدرب ↗</a></div></header>
 <main class="xp-content">
 <section class="session-hero">
-  <div class="session-hero-main"><span class="xp-eyebrow" id="session-phase">DAY 01 · CONNECT</span><h1 id="session-title">خطة اليوم</h1><p id="session-intro"></p><div class="session-tags"><span>120 MINUTES</span><span>6 TRAINER STAGES</span><span id="session-case">NOVA BUSINESS CASE</span></div></div>
+  <div class="session-hero-main"><span class="xp-eyebrow" id="session-phase">DAY 01 · CONNECT</span><h1 id="session-title">خطة اليوم</h1><p id="session-intro"></p><div class="session-tags"><span>120 MINUTES</span><span id="session-stage-count">6 TRAINER STAGES</span><span id="session-case">NOVA BUSINESS CASE</span></div></div>
   <div class="session-goal"><span class="xp-eyebrow">السؤال المحوري</span><p id="session-question"></p></div>
 </section>
 <section class="session-board" aria-labelledby="stages-heading">
@@ -79,26 +87,35 @@ body.day5-deck .deck-summary-content{overflow:hidden!important}
 <footer class="xp-footer">© X ACADEMY · COURSE224 / TRAINER <span>LEARN · ANALYSE · LEAD</span></footer>
 </main></div></div>
 <script src="../data.js"></script>
-<script src="assets/trainer224.js?v=20261129" defer></script>
+<script src="assets/trainer224.js?v=20261201" defer></script>
 <script>
 document.addEventListener(`DOMContentLoaded`,()=>{
- if(new URLSearchParams(location.search).get(`id`)!==`5`)return;
+ const sessionId=Number(new URLSearchParams(location.search).get(`id`));
+ if(![5,6].includes(sessionId))return;
+ const storageKey=`xa224_day${sessionId}_slide`;
+ const deckLabel=sessionId===6?`DAY 06 · CONTEXT &amp; CALCULATE`:`DAY 05 · CALCULATE &amp; VISUALIZE`;
  const root=document.getElementById(`trainer-steps`);
  const cards=Array.from(root.querySelectorAll(`.trainer-step`));
  if(!cards.length)return;
  const board=root.closest(`.session-board`);
  const top=document.createElement(`div`);top.className=`deck-top`;
- top.innerHTML=`<a href="index.html">لوحة المدرب</a><strong>DAY 05 · CALCULATE &amp; VISUALIZE</strong><button type="button" data-restart>إعادة العرض</button>`;
+ top.innerHTML=`<a href="index.html">لوحة المدرب</a><strong>${deckLabel}</strong><button type="button" data-restart>إعادة العرض</button>`;
  const track=document.createElement(`div`);track.className=`deck-track`;track.innerHTML=`<i></i>`;
  const summary=document.createElement(`div`);summary.className=`deck-summary-content`;summary.hidden=true;
  summary.append(document.querySelector(`.session-bottom`),document.querySelector(`.session-resources`));
+ if(sessionId===6){
+   const tools=document.createElement(`div`);tools.className=`deck-quick-tools`;
+   tools.innerHTML=`<a href="../week2/day6/downloads/Nova.pbix" target="_blank" rel="noopener">Nova.pbix</a><a href="../concepts/index.html?day=6" target="_blank" rel="noopener">Concept Studio</a><a href="../day.html?id=6#day6MeasuresPanel" target="_blank" rel="noopener">DAX Measures</a>`;
+   top.append(tools);
+   document.body.classList.add(`day6-deck`);
+ }
  const controls=document.createElement(`div`);controls.className=`deck-controls`;
  controls.innerHTML=`<button type="button" data-prev>PREVIOUS</button><span aria-live="polite" data-count></span><button type="button" data-next>NEXT</button>`;
  board.prepend(top,track);board.append(summary,controls);
  document.body.classList.add(`day5-deck`);
- let index=0;try{index=Math.max(0,Math.min(cards.length,Number(sessionStorage.getItem(`xa224_day5_slide`))||0))}catch{}
+ let index=0;try{index=Math.max(0,Math.min(cards.length,Number(sessionStorage.getItem(storageKey))||0))}catch{}
  const prev=controls.querySelector(`[data-prev]`),next=controls.querySelector(`[data-next]`);
- function render(){const done=index===cards.length;cards.forEach((card,i)=>card.hidden=i!==index);summary.hidden=!done;root.hidden=done;document.body.classList.toggle(`deck-summary`,done);prev.disabled=index===0;next.textContent=done?`FINISH`:`NEXT`;controls.querySelector(`[data-count]`).textContent=done?`ملخص الجلسة`:`STAGE ${index+1} / ${cards.length}`;track.firstElementChild.style.width=`${(index+1)/(cards.length+1)*100}%`;root.scrollTop=0;summary.scrollTop=0;requestAnimationFrame(fitDeck);try{sessionStorage.setItem(`xa224_day5_slide`,String(index))}catch{}}
+ function render(){const done=index===cards.length;cards.forEach((card,i)=>card.hidden=i!==index);summary.hidden=!done;root.hidden=done;document.body.classList.toggle(`deck-summary`,done);prev.disabled=index===0;next.textContent=done?`FINISH`:`NEXT`;controls.querySelector(`[data-count]`).textContent=done?`ملخص الجلسة`:`STAGE ${index+1} / ${cards.length}`;track.firstElementChild.style.width=`${(index+1)/(cards.length+1)*100}%`;root.scrollTop=0;summary.scrollTop=0;requestAnimationFrame(fitDeck);try{sessionStorage.setItem(storageKey,String(index))}catch{}}
  function fitDeck(){
  const active=index===cards.length?summary:cards[index];
  const host=index===cards.length?summary:root;

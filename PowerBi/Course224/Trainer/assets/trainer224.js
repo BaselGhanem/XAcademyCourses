@@ -68,7 +68,7 @@
     }
   };
   Object.assign(plans,additionalTrainerPlans());
-  const ready=new Set([1,2,3,4,5]);
+  const ready=new Set([1,2,3,4,5,6]);
   const sourceDays=typeof DAYS!==`undefined`?DAYS:[];
   const view=document.body.dataset.view;
   const id=Number(new URLSearchParams(location.search).get(`id`)||`1`);
@@ -103,7 +103,7 @@
       sourceDays.forEach(day=>{
         const linked=ready.has(day.id);
         const el=document.createElement(linked?`a`:`article`);
-        el.className=`xp-daycard${linked?``:` is-planned`}${day.id===5?` is-featured`:``}`;
+        el.className=`xp-daycard${linked?``:` is-planned`}${day.id===6?` is-featured`:``}`;
         if(linked)el.href=`day.html?id=${day.id}`;
         const date=courseDayMeetings(day).map(slot=>new Date(`${slot.date}T12:00:00`).toLocaleDateString(`en-GB`,{day:`2-digit`,month:`short`}).toUpperCase()).join(` + `);
         el.innerHTML=`<div class="xp-daycard-head"><span class="xp-card-num">DAY ${String(day.id).padStart(2,`0`)}</span><span class="xp-card-date">${escapeHtml(date)}</span></div><h3>${escapeHtml(day.titleAr)}</h3><div class="xp-daycard-foot"><span>${linked?`خطة المدرب · 120 دقيقة`:`قيد التجهيز`}</span><span>${linked?`↖`:`-`}</span></div>`;
@@ -127,6 +127,7 @@
     assign(`#session-title`,day.titleAr);
     assign(`#session-intro`,plan.intro);
     assign(`#session-case`,plan.case);
+    assign(`#session-stage-count`,`${plan.steps.length} TRAINER STAGES`);
     assign(`#session-question`,plan.question);
     assign(`#session-output`,plan.output);
     assign(`#session-criteria`,plan.criteria);
@@ -174,8 +175,8 @@
     const next=document.getElementById(`day-next`);
     if(id>1){prev.href=`day.html?id=${id-1}`;prev.textContent=`السابق · DAY ${String(id-1).padStart(2,`0`)}`;}
     else{prev.classList.add(`disabled`);prev.removeAttribute(`href`);prev.textContent=`لا يوجد يوم سابق`;}
-    if(id<5){next.href=`day.html?id=${id+1}`;next.textContent=`التالي · DAY ${String(id+1).padStart(2,`0`)}`;}
-    else{next.classList.add(`disabled`);next.removeAttribute(`href`);next.textContent=`اليوم السادس لاحقاً`;}
+    if(ready.has(id+1)){next.href=`day.html?id=${id+1}`;next.textContent=`التالي · DAY ${String(id+1).padStart(2,`0`)}`;}
+    else{next.classList.add(`disabled`);next.removeAttribute(`href`);next.textContent=`اليوم التالي قيد التجهيز`;}
   }
   createNav();
   if(view===`overview`)renderOverview();
@@ -281,6 +282,36 @@ function additionalTrainerPlans(){
         {title:`Day 05 Concept Studio`,type:`WEB`,url:`../concepts/index.html`},
         {title:`Day 05 Learner Visual Guide`,type:`SVG`,url:`../concepts/assets/day5-learner-overview.svg`},
         {title:`Expected Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`}
+      ]
+    },
+    6:{
+      phase:`THINK`,
+      intro:`ننتقل من إنشاء المقاييس إلى فهم سبب تغيّرها. نستخدم Nova.pbix من نهاية اليوم الخامس، ثم نبني Context Lab يوضح CALCULATE وREMOVEFILTERS والتفاعلات.`,
+      question:`لماذا يتغير نفس Total Revenue مع كل فلتر، وكيف نتحكم بالسياق دون إعادة كتابة المقياس؟`,
+      case:`NOVA · CONTEXT LAB`,
+      steps:[
+        {time:`00-10`,title:`افتتاح ومراجعة اليوم الخامس`,say:`نفس المقياس ليس رقماً ثابتاً. سنعرف اليوم لماذا يتغير وكيف نتحكم به.`,show:`افتح Nova.pbix. راجع العلاقات وTotal Revenue وSlicers. احفظ نسخة عمل باسم Nova_Day06.pbix دون تغيير الأصل.`,practice:`افتح الملف وامسح الفلاتر؛ تحقق من وجود Total Revenue وFactSales وDimBranch وDimProduct وDimDate.`,check:`الملف يفتح، المقياس موجود، وتحقق من إجمالي الإيراد قبل إضافة أي Measure. مرجع Jan-Apr 2026 من اليوم الخامس: 12,534,018.65 JOD.`},
+        {time:`10-25`,title:`Filter Context: نفس المقياس، إجابات مختلفة`,say:`كل Visual وصف في Matrix وSlicer يحدد سياق التقييم. نفس صيغة SUM تتغير نتيجتها لأن الصفوف المتاحة لها تتغير.`,show:`افتح بوستر Filter Context. ضع [Total Revenue] في Card وMatrix حسب Category. جرّب Month وRegion وCategory، ثم امسحها.`,practice:`غيّر كل Slicer منفرداً وسجل النتيجة، ثم اجمع فلترين. توقع النتيجة قبل الاختبار.`,check:`يفسر المتدرب اختلاف Card عن صف Matrix، ويعرف أن الفلاتر المتعددة تتقاطع دون تعديل DAX.`},
+        {time:`25-45`,title:`CALCULATE: Discounted وFull Price`,say:`CALCULATE تعيد تقييم المقياس ضمن سياق معدل. شرط على نفس العمود يستبدل فلتره المعتاد؛ أما الفلاتر الأخرى فتبقى.`,show:`افتح بوستر CALCULATE وصفحة DAX Measures. افحص اسم عمود Discount Type وقيمه أولاً. أنشئ Discounted Revenue وFull Price Revenue من [Total Revenue]، ثم اختبر Month وDiscount Type.`,practice:`أنشئ المقياسين من المرجع وضعهما في Cards. اختر Discount Type ثم امسحه وجرّب Month.`,check:`عند غياب فلتر Discount Type، مجموع المقياسين يساوي Total Revenue إذا كانت التصنيفات كاملة ومتبادلة الاستبعاد. لا تفترض أسماء القيم دون فحص الملف.`},
+        {time:`45-60`,title:`CALCULATE باستخدام Dimension`,say:`ليس مطلوباً أن يكون شرط CALCULATE داخل FactSales. الفلتر على DimBranch ينتقل إلى FactSales عبر العلاقة النشطة.`,show:`افحص قيم DimBranch[Channel]. أنشئ Retail Revenue باستخدام CALCULATE([Total Revenue], DimBranch[Channel] = "Retail"). اعرض المقياس بجانب Total Revenue.`,practice:`اختبر Retail Revenue مع Month وRegion وCategory، وقارن بإيراد Retail في Matrix حسب Channel.`,check:`الرقم يطابق Retail ضمن نفس السياق؛ يستطيع المتدرب شرح مسار الفلتر من DimBranch إلى FactSales.`},
+        {time:`60-75`,title:`REMOVEFILTERS: إجمالي كل الفئات`,say:`نحتاج مقاماً يتجاهل Category فقط، ولا يتجاهل الشهر أو المنطقة. REMOVEFILTERS ليست إعادة ضبط كاملة للتقرير.`,show:`افتح بوستر REMOVEFILTERS. أنشئ Revenue All Categories باستخدام CALCULATE([Total Revenue], REMOVEFILTERS(DimProduct[Category])). ضع المقياسين في Matrix حسب Category.`,practice:`اختبر المقام في كل صف، ثم غيّر Month وRegion ولاحظ تغير الإجمالي. اختر Category وراقب الفرق بين البسط والمقام.`,check:`المقام ثابت عبر صفوف Category في السياق نفسه، ويتغير مع Month وRegion. فلاتر أعمدة المنتج الأخرى قد تبقى.`},
+        {time:`75-90`,title:`Category Contribution %`,say:`النسبة هي إيراد الفئة مقسوماً على إيراد كل الفئات ضمن نفس السياق. أعد استخدام المقاييس، ولا تكرر SUM.`,show:`أنشئ Category Contribution % = DIVIDE([Total Revenue], [Revenue All Categories]). اضبط Percentage وعشريتين. اعرض Category وTotal Revenue وRevenue All Categories وContribution % في Matrix.`,practice:`تحقق من النسبة يدوياً لفئة واحدة، ثم اختر شهراً ومنطقة. جرّب اختيار فئة واحدة في Slicer.`,check:`الإجمالي 100% عند عرض جميع الفئات في نفس السياق ومقام غير صفري؛ قد يقل عند تحديد بعض الفئات. عند مقام صفر أو فارغ تعيد DIVIDE قيمة فارغة افتراضياً.`},
+        {time:`90-105`,title:`بناء Context Lab`,say:`نجعل الصفحة مختبراً للسياق: المقاييس الأربع في الأعلى، والتحليلات في الأسفل، والفلاتر واضحة.`,show:`أنشئ صفحة Context Lab: Cards لـTotal Revenue وDiscounted Revenue وFull Price Revenue وRetail Revenue؛ Trend حسب Month؛ Bar حسب Region؛ Category Matrix؛ وثلاثة Slicers لـMonth وRegion وCategory.`,practice:`رتّب العناصر، نسّق العملة والنسب، ورتّب الأشهر زمنياً. اختبر حالتي فلترة مختلفتين.`,check:`4 Cards + Trend + Region Bar + Category Matrix + 3 Slicers؛ كل نتيجة قابلة للتفسير من السياق.`},
+        {time:`105-120`,title:`Visual Interactions وتحدي التسليم`,say:`اختيار Chart يمكن أن يفلتر أو يبرز أو لا يؤثر على الرسم الهدف. None قرار تصميمي، وليس إصلاحاً لصيغة DAX.`,show:`افتح بوستر Visual Interactions. اختر Region Bar ثم Format > Edit interactions. جرّب Filter وHighlight حيث يتاح، ثم None لعنصر واحد، وقارن قبل وبعد.`,practice:`ابن Context Analysis مستقلاً، واضبط Interaction واحدة على None عمداً، واشرح السبب. احفظ PBIX باسمك.`,check:`خمسة Measures جديدة، صفحة Context Lab كاملة، Interaction مقصودة، وشرح أثر فلترين مختلفين. تمهيد لليوم السابع: Filter Context على التواريخ.`}
+      ],
+      output:`Nova Context Lab: خمسة Measures جديدة، 4 Cards، Revenue Trend، Revenue by Region، Category Contribution Matrix، و3 Slicers، مع تفاعل مقصود.`,
+      criteria:`راجع أسماء الأعمدة وقيم Discount Type وChannel داخل Nova.pbix. اختبر تصنيفات الخصم، مقام Contribution، واتجاه الفلترة. تحقق من نسب الفئات دون فرض أرقام غير مؤكدة.`,
+      challenge:`ابن Context Analysis من Nova.pbix، واختبر Month وRegion وCategory، ثم عطّل Interaction واحدة عن قصد وفسّر تغير النتائج قبل حفظ PBIX.`,
+      resources:[
+        {title:`Nova.pbix - Day 06 Start`,type:`PBIX`,url:`../week2/day6/downloads/Nova.pbix`},
+        {title:`Day 06 - DAX Measures`,type:`DAX`,url:`../day.html?id=6#day6MeasuresPanel`},
+        {title:`Day 06 - Concept Studio`,type:`WEB`,url:`../concepts/index.html?day=6`},
+        {title:`Filter Context`,type:`SVG`,url:`../concepts/assets/day6-filter-context.svg`},
+        {title:`CALCULATE`,type:`SVG`,url:`../concepts/assets/day6-calculate.svg`},
+        {title:`REMOVEFILTERS & Contribution`,type:`SVG`,url:`../concepts/assets/day6-removefilters-contribution.svg`},
+        {title:`Visual Interactions`,type:`SVG`,url:`../concepts/assets/day6-visual-interactions.svg`},
+        {title:`Day 06 - Process Flow`,type:`FLOW`,url:`../concepts/assets/day6-process-flow.svg`},
+        {title:`Day 06 - Learner Page`,type:`WEB`,url:`../day.html?id=6`}
       ]
     }
   };
