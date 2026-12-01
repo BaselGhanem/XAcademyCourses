@@ -5,6 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Day | Power BI Specialist</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .day6-dax-panel[hidden],#dayQuickMeasures[hidden]{display:none!important}
+    .day6-dax-panel{scroll-margin-top:100px}
+    .day6-dax-note{padding:12px 14px;border-radius:10px;background:rgba(9,153,153,.09);border:1px solid rgba(9,153,153,.24);font-size:.8rem;overflow-wrap:anywhere}
+    .day6-dax-list{display:grid;gap:14px;margin-top:18px}
+    .day6-dax-card{min-width:0;padding:16px;background:rgba(9,153,153,.055);border:1px solid rgba(9,153,153,.22);border-radius:14px}
+    .day6-dax-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .day6-dax-head h3{font-size:1rem;line-height:1.5;margin:5px 0;text-align:left;overflow-wrap:anywhere}
+    .day6-dax-tag{font-size:.68rem;color:#099999;font-weight:700;letter-spacing:.06em;direction:ltr;display:block}
+    .day6-dax-card p{font-size:.82rem;line-height:1.7;margin:8px 0 12px}
+    .day6-dax-card pre{background:#0c1820;color:#d7eeed;padding:16px;border-radius:10px;border:1px solid #26454d;overflow:auto;white-space:pre;line-height:1.65;margin:0;text-align:left;direction:ltr;tab-size:4}
+    .day6-dax-card code{font:inherit;font-family:Consolas,Monaco,monospace;font-size:.82rem}
+    .day6-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;direction:ltr;border:1px solid #099999;border-radius:8px;background:#099999;color:#fff;padding:9px 12px;cursor:pointer;font:600 .76rem Arial,sans-serif;min-height:36px}
+    .day6-copy:hover{background:#087e7e}
+    .day6-copy:focus-visible,.day6-dax-card pre:focus-visible{outline:2px solid #5ccfc9;outline-offset:3px}
+    .day6-copy[data-copied="true"]{background:#135d59}
+    .day6-copy-status{min-height:1.3em;margin:10px 0 0;font-size:.78rem}
+    @media(max-width:600px){.day6-dax-card{padding:12px}.day6-dax-card pre{padding:12px}}
+  </style>
 </head>
 <body class="access-pending">
   <header class="topbar">
@@ -38,6 +57,7 @@
         <a class="day-quick-link day-quick-video" id="dayQuickVideo" href="#recordingHeroWrap" hidden><span aria-hidden="true">▶</span> التسجيل</a>
         <a class="day-quick-link day-quick-primary" href="#filesPanel">ملفات اليوم</a>
         <a class="day-quick-link" href="#buildPanel">خطوات التطبيق</a>
+        <a class="day-quick-link" id="dayQuickMeasures" href="#day6MeasuresPanel" hidden>DAX Measures</a>
         <a class="day-quick-link" id="dayQuickCompare" href="#day4ComparisonSection" hidden>Merge vs Relationship</a>
         <a class="day-quick-link" href="#challengePanel">التحدي</a>
         <a class="day-quick-link" href="concepts/">مكتبة المفاهيم <span aria-hidden="true">↗</span></a>
@@ -114,6 +134,76 @@
             <h2>ماذا سنبني أثناء الجلسة؟</h2>
             <div class="steps" id="buildSteps"></div>
             <button class="day-expand-btn" id="stepsToggle" type="button" aria-controls="buildSteps" aria-expanded="false" hidden>عرض بقية الخطوات</button>
+          </article>
+
+          <article class="panel day6-dax-panel" id="day6MeasuresPanel" hidden>
+            <span class="panel-kicker">DAY 06 · DAX REFERENCE</span>
+            <h2>Measures جاهزة للنسخ</h2>
+            <p>أنشئ كل Measure على حدة باستخدام New measure في Power BI Desktop. انسخ الصيغة كاملة والصقها مباشرة. أنشئ المقاييس بالترتيب.</p>
+            <p class="day6-dax-note">تستخدم الصيغ عمود FactSales[Discount Type] الموجود في مشروع Nova. تحقق من قيم Discount Type وChannel في الملف؛ الصيغ تفترض Discounted أو Discounted Price، وFull Price، وRetail حسب مواد الدورة.</p>
+            <div class="day6-dax-list">
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">01 · CALCULATE</span><h3 dir="ltr">Discounted Revenue</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day6Dax1" aria-label="نسخ Discounted Revenue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>إيراد المعاملات المخفضة ضمن السياق الحالي. يقبل تسميتي الخصم المستخدمتين في مواد الدورة.</p>
+                <pre dir="ltr" tabindex="0"><code id="day6Dax1">Discounted Revenue =
+CALCULATE(
+    [Total Revenue],
+    FactSales[Discount Type] IN { "Discounted", "Discounted Price" }
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">02 · CALCULATE</span><h3 dir="ltr">Full Price Revenue</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day6Dax2" aria-label="نسخ Full Price Revenue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>إيراد المعاملات بالسعر الكامل.</p>
+                <pre dir="ltr" tabindex="0"><code id="day6Dax2">Full Price Revenue =
+CALCULATE(
+    [Total Revenue],
+    FactSales[Discount Type] = "Full Price"
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">03 · CALCULATE</span><h3 dir="ltr">Retail Revenue</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day6Dax3" aria-label="نسخ Retail Revenue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>إيراد قناة Retail مع استمرار الفلاتر الأخرى.</p>
+                <pre dir="ltr" tabindex="0"><code id="day6Dax3">Retail Revenue =
+CALCULATE(
+    [Total Revenue],
+    DimBranch[Channel] = "Retail"
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">04 · REMOVEFILTERS</span><h3 dir="ltr">Revenue All Categories</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day6Dax4" aria-label="نسخ Revenue All Categories"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>إزالة فلتر Category فقط، مع الاحتفاظ ببقية السياق.</p>
+                <pre dir="ltr" tabindex="0"><code id="day6Dax4">Revenue All Categories =
+CALCULATE(
+    [Total Revenue],
+    REMOVEFILTERS(DimProduct[Category])
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">05 · DIVIDE</span><h3 dir="ltr">Category Contribution %</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day6Dax5" aria-label="نسخ Category Contribution %"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>حصة الفئة من إجمالي الإيراد لجميع الفئات ضمن السياق الحالي. اضبط Format على Percentage.</p>
+                <pre dir="ltr" tabindex="0"><code id="day6Dax5">Category Contribution % =
+DIVIDE(
+    [Total Revenue],
+    [Revenue All Categories]
+)</code></pre>
+              </section>
+            </div>
+            <p id="day6CopyStatus" class="day6-copy-status" role="status" aria-live="polite"></p>
           </article>
 
           <article class="panel visual-guide-panel" id="visualGuidePanel" hidden>
@@ -261,6 +351,55 @@
     document.getElementById('dayQuickCompare').hidden = day.id !== 4;
 
     document.getElementById(`day5ExpectedOutcome`).hidden = day.id !== 5;
+
+    if (day.id === 6) {
+      const measuresPanel = document.getElementById(`day6MeasuresPanel`);
+      measuresPanel.hidden = false;
+      document.getElementById(`dayQuickMeasures`).hidden = false;
+      const status = document.getElementById(`day6CopyStatus`);
+      measuresPanel.querySelectorAll(`[data-copy-measure]`).forEach(button => {
+        button.addEventListener(`click`, async () => {
+          const code = document.getElementById(button.dataset.copyMeasure);
+          const dax = code.textContent.trim();
+          const label = button.querySelector(`span`);
+          let copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(dax);
+              copied = true;
+            }
+          } catch (error) {}
+          if (!copied) {
+            const temporary = document.createElement(`textarea`);
+            temporary.value = dax;
+            temporary.style.cssText = `position:fixed;left:0;top:0;opacity:0;pointer-events:none`;
+            temporary.setAttribute(`readonly`, ``);
+            document.body.append(temporary);
+            temporary.select();
+            try { copied = document.execCommand(`copy`); } catch (error) {}
+            temporary.remove();
+            button.focus();
+          }
+          if (!copied) {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.textContent = `تم تحديد الصيغة. اضغط Ctrl+C لنسخها.`;
+            return;
+          }
+          button.dataset.copied = `true`;
+          label.textContent = `Copied!`;
+          status.textContent = `تم نسخ الصيغة كاملة.`;
+          clearTimeout(button.copyTimer);
+          button.copyTimer = setTimeout(() => {
+            delete button.dataset.copied;
+            label.textContent = `Copy DAX`;
+          }, 1800);
+        });
+      });
+    }
 
     const visualGuidePanel = document.getElementById('visualGuidePanel');
     if (day.visualGuide?.image) {
