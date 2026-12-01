@@ -231,6 +231,12 @@
     #day2PosterDialog .day2-close:focus-visible{outline:2px solid #099999;outline-offset:2px}
     body:has(#day2PosterDialog[open]){overflow:hidden}
     @media(max-width:600px){#day2PosterDialog{width:min(calc(100vw - 12px),calc((100dvh - 12px) * 1.458333));border-radius:8px}#day2PosterDialog .day2-close{width:27px;height:27px;font-size:19px;top:4px;left:4px}}
+
+    /* Days 01 and 03 share the Day 02 premium poster presentation. */
+    .card:has(img[src*="assets/day1-etl-poster"]) .preview,.card:has(img[src*="assets/day3-data-lineage-poster"]) .preview{padding:8px;background:#101a21}
+    .card img[src*="assets/day1-etl-poster"].poster-thumb,.card img[src*="assets/day3-data-lineage-poster"].poster-thumb{height:auto;aspect-ratio:auto;object-fit:contain;border:0}
+    #day2PosterDialog.etl-original{width:min(calc(100vw - 28px),calc((100dvh - 28px) * 1.333333));aspect-ratio:4/3}
+    @media(max-width:600px){#day2PosterDialog.etl-original{width:min(calc(100vw - 12px),calc((100dvh - 12px) * 1.333333))}}
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Lemonada:wght@400;600;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -1745,7 +1751,7 @@ SUMX (
       }
     ];
 
-    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg?v=handwriting2","alt":"Grain - invoice line example"},"26":{"image":"assets/day2-data-quality-poster.svg?v=handwriting2","alt":"Data Quality - inspection of missing and duplicate values"},"28":{"image":"assets/day2-data-profiling-poster.svg?v=handwriting2","alt":"Data Profiling - Power Query diagnostic overview"}};
+    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg?v=handwriting2","alt":"Grain - invoice line example"},"25":{"image":"assets/day3-data-lineage-poster.svg?v=1","alt":"Data Lineage - تتبع الرقم من المصدر إلى التقرير"},"26":{"image":"assets/day2-data-quality-poster.svg?v=handwriting2","alt":"Data Quality - inspection of missing and duplicate values"},"27":{"image":"assets/day1-etl-poster.png","alt":"اليوم 1 - ETL في Power BI"},"28":{"image":"assets/day2-data-profiling-poster.svg?v=handwriting2","alt":"Data Profiling - Power Query diagnostic overview"}};
     const day2PosterDialog = document.getElementById(`day2PosterDialog`);
     const day2PosterContent = document.getElementById(`day2PosterContent`);
     let day2PosterVersion = 0;
@@ -1754,6 +1760,7 @@ SUMX (
     function openDay2Poster(c) {
       const poster = day2Posters[c.id];
       const version = ++day2PosterVersion;
+      day2PosterDialog.classList.toggle(`etl-original`, c.id === 27);
       if (dialog.open) dialog.close();
       const img = document.createElement(`img`);
       img.src = poster.image;
@@ -1761,6 +1768,7 @@ SUMX (
       day2PosterContent.replaceChildren(img);
       day2PosterDialog.setAttribute(`aria-label`, c.title);
       if (!day2PosterDialog.open) day2PosterDialog.showModal();
+      if (!/\.svg(?:\?|$)/i.test(poster.image)) return;
       fetch(poster.image).then(response => {
         if (!response.ok) throw new Error(`Poster unavailable`);
         return response.text();
