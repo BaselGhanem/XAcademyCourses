@@ -216,6 +216,10 @@
     .day6-poster-dialog .close-btn:hover{background:#099999}
     .day6-poster-dialog .close-btn:focus-visible{outline:3px solid #099999;outline-offset:3px}
     @media(max-width:600px){#conceptDialog.day6-poster-dialog{max-width:calc(100vw - 12px)}.day6-poster-dialog .poster-wrap img{width:min(calc(100vw - 14px),calc((100dvh - 26px) * 1.458333));border-radius:10px}.day6-poster-dialog .modal{border-radius:11px}.day6-poster-dialog .close-btn{width:30px;height:30px;top:5px;left:5px;font-size:20px}}
+
+    /* Day 02: distinct educational posters using the existing image-only viewer. */
+    .card:has(img[src*="assets/day2-"]) .preview{padding:8px;background:#101a21}
+    .card img[src*="assets/day2-"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;border:0}
   </style>
 </head>
 <body>
@@ -1725,7 +1729,12 @@ SUMX (
       }
     ];
 
+    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg","alt":"Grain - invoice line example"},"26":{"image":"assets/day2-data-quality-poster.svg","alt":"Data Quality - inspection of missing and duplicate values"},"28":{"image":"assets/day2-data-profiling-poster.svg","alt":"Data Profiling - Power Query diagnostic overview"}};
     function createMiniPreview(concept){
+      if (day2Posters[concept.id]) {
+        const poster = day2Posters[concept.id];
+        return `<div class="preview"><img class="poster-thumb" src="${poster.image}" alt="${poster.alt}" width="1400" height="960" loading="lazy"></div>`;
+      }
       switch(concept.kind){
         case 'table': {
           const headers = concept.visual.headers.slice(0,3);
@@ -1780,6 +1789,10 @@ SUMX (
     }
 
     function renderVisual(concept){
+      if (day2Posters[concept.id]) {
+        const poster = day2Posters[concept.id];
+        return `<div class="poster-wrap"><img src="${poster.image}" alt="${poster.alt}" width="1400" height="960"></div>`;
+      }
       if ([54,55,56,57].includes(concept.id) && concept.kind === `poster`) {
         const poster = concept.visual;
         return `<div class="poster-wrap"><img src="${poster.image}" alt="${poster.alt}" width="1400" height="960"></div>`;
@@ -2067,7 +2080,7 @@ SUMX (
     function openConcept(id){
       const c = concepts.find(x => x.id === id);
       if(!c) return;
-      dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id));
+      dialog.classList.toggle(`day6-poster-dialog`, Boolean(day2Posters[c.id]) || [54,55,56,57].includes(c.id));
       dialog.setAttribute(`aria-label`, c.title);
       document.getElementById('dialogCategory').textContent = categoryMap[c.category].label;
       document.getElementById('dialogTitle').textContent = c.title;
