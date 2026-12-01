@@ -201,20 +201,21 @@
     @media (max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.modal-head,.stage{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.kpi-board,.grid-2,.metric-board,.compare-boxes,.timeline{grid-template-columns:1fr 1fr}.day-nav{grid-template-columns:repeat(10,90px)}}
     @media (max-width:700px){.shell{width:calc(100% - 18px)}.topbar{height:auto;padding:12px 0;gap:12px;align-items:flex-start;flex-direction:column}.grid,.kpi-board,.grid-2,.metric-board,.compare-boxes,.timeline{grid-template-columns:1fr}.toolbar{flex-direction:column}.hero-card{padding:26px 22px}.hero-card p{font-size:13px}.card h2{font-size:24px}.modal{padding:14px}.schema-large{height:360px}.day-focus{align-items:flex-start;flex-direction:column}.mode-switch{display:flex;width:100%}.mode-btn{flex:1}}
 
-    /* Day 06: full-width educational poster presentation. */
+    /* Day 06: clean, viewport-fitted poster lightbox. */
     .card:has(img[src*="assets/day6-"]) .preview{padding:8px;background:#f7f9f5}
     .card img[src*="assets/day6-"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;background:#fffefa;border:0}
-    #conceptDialog.day6-poster-dialog{width:min(1340px,calc(100% - 24px))}
-    .day6-poster-dialog .modal-head{grid-template-columns:minmax(0,1fr) 245px;align-items:center}
-    .day6-poster-dialog .modal-head h2{font-size:clamp(27px,3.5vw,46px);line-height:1.12}
-    .day6-poster-dialog .stage{grid-template-columns:minmax(0,1fr)}
-    .day6-poster-dialog .visual{padding:12px}
-    .day6-poster-dialog .poster-wrap img{background:#fffefa;box-shadow:none;width:100%;height:auto}
-    .day6-poster-dialog .poster-wrap a{display:block;border-radius:16px}
-    .day6-poster-dialog .poster-open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#7fe1da;font-size:12px;font-weight:800;border:1px solid rgba(9,153,153,.35);padding:10px 14px;border-radius:10px}
-    .day6-poster-dialog .poster-note{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;text-align:center}
-    .day6-poster-dialog .poster-note span{border:1px solid rgba(9,153,153,.25);border-radius:8px;padding:7px 12px}
-    @media(max-width:700px){.day6-poster-dialog .modal-head{grid-template-columns:1fr}.day6-poster-dialog .visual{padding:7px}.day6-poster-dialog .poster-note{display:none}}
+    #conceptDialog.day6-poster-dialog{width:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:visible;margin:auto;border:0;background:transparent;padding:0}
+    #conceptDialog.day6-poster-dialog::backdrop{background:rgba(4,9,13,.92);backdrop-filter:blur(12px)}
+    .day6-poster-dialog .modal{position:relative;max-height:none;overflow:visible;background:#fffefa;border:1px solid rgba(255,255,255,.18);padding:0;border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.65)}
+    .day6-poster-dialog .modal-head,.day6-poster-dialog .explain,.day6-poster-dialog .learn-more,.day6-poster-dialog .visual h3,.day6-poster-dialog .visual-caption{display:none!important}
+    .day6-poster-dialog .stage{display:block;margin:0;padding:0}
+    .day6-poster-dialog .visual{background:none;border:0;border-radius:inherit;padding:0;margin:0}
+    .day6-poster-dialog #dialogVisual,.day6-poster-dialog .poster-wrap{margin:0;padding:0;line-height:0}
+    .day6-poster-dialog .poster-wrap img{display:block;width:min(calc(100vw - 34px),calc((100dvh - 34px) * 1.458333));height:auto;max-height:calc(100dvh - 34px);max-width:100%;object-fit:contain;background:#fffefa;border:0;border-radius:15px;box-shadow:none}
+    .day6-poster-dialog .close-btn{position:absolute;top:10px;left:10px;float:none;display:grid;place-items:center;width:36px;height:36px;padding:0;line-height:1;font-size:23px;font-family:Arial,sans-serif;color:#fff;background:rgba(12,24,35,.82);border:1px solid rgba(255,255,255,.35);border-radius:50%;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.16);z-index:5;transition:background .15s}
+    .day6-poster-dialog .close-btn:hover{background:#099999}
+    .day6-poster-dialog .close-btn:focus-visible{outline:3px solid #099999;outline-offset:3px}
+    @media(max-width:600px){#conceptDialog.day6-poster-dialog{max-width:calc(100vw - 12px)}.day6-poster-dialog .poster-wrap img{width:min(calc(100vw - 14px),calc((100dvh - 26px) * 1.458333));border-radius:10px}.day6-poster-dialog .modal{border-radius:11px}.day6-poster-dialog .close-btn{width:30px;height:30px;top:5px;left:5px;font-size:20px}}
   </style>
 </head>
 <body>
@@ -286,7 +287,7 @@
 
   <dialog id="conceptDialog">
     <div class="modal">
-      <button class="close-btn" id="closeDialog">×</button>
+      <button class="close-btn" id="closeDialog" type="button" aria-label="إغلاق">×</button>
       <div class="modal-head">
         <div>
           <span class="eyebrow" id="dialogCategory">MODELING</span>
@@ -1781,7 +1782,7 @@ SUMX (
     function renderVisual(concept){
       if ([54,55,56,57].includes(concept.id) && concept.kind === `poster`) {
         const poster = concept.visual;
-        return `<div class="poster-wrap"><a href="${poster.image}" target="_blank" rel="noopener" aria-label="فتح البوستر بالحجم الكامل"><img src="${poster.image}" alt="${poster.alt}" width="1400" height="960"></a><a class="poster-open" href="${poster.image}" target="_blank" rel="noopener">عرض بالحجم الكامل ↗</a><div class="poster-note">${poster.quickPoints.map(point => `<span>${point}</span>`).join(``)}</div></div>`;
+        return `<div class="poster-wrap"><img src="${poster.image}" alt="${poster.alt}" width="1400" height="960"></div>`;
       }
       switch(concept.kind){
         case 'table': {
@@ -2067,6 +2068,7 @@ SUMX (
       const c = concepts.find(x => x.id === id);
       if(!c) return;
       dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id));
+      dialog.setAttribute(`aria-label`, c.title);
       document.getElementById('dialogCategory').textContent = categoryMap[c.category].label;
       document.getElementById('dialogTitle').textContent = c.title;
       document.getElementById('dialogBlurb').textContent = `${c.titleAr} - ${c.blurb}`;
