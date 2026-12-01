@@ -220,7 +220,19 @@
     /* Day 02: distinct educational posters using the existing image-only viewer. */
     .card:has(img[src*="assets/day2-"]) .preview{padding:8px;background:#101a21}
     .card img[src*="assets/day2-"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;border:0}
+
+    /* Day 02: independent, precisely sized handwriting poster viewer. */
+    #day2PosterDialog{position:fixed;inset:0;margin:auto;padding:0;border:0;width:min(calc(100vw - 28px),calc((100dvh - 28px) * 1.458333));max-width:none;height:auto;aspect-ratio:1400/960;max-height:none;overflow:hidden;background:#fffef9;border-radius:16px;box-shadow:0 24px 80px #0009}
+    #day2PosterDialog::backdrop{background:rgba(3,8,13,.91);backdrop-filter:blur(10px)}
+    #day2PosterDialog .day2-poster-content{position:absolute;inset:0;margin:0;padding:0;overflow:hidden;display:grid;place-items:center}
+    #day2PosterDialog .day2-poster-content img,#day2PosterDialog .day2-poster-content svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+    #day2PosterDialog .day2-close{position:absolute;top:8px;left:8px;z-index:3;width:33px;height:33px;border:1px solid #ffffffa0;border-radius:50%;padding:0;display:grid;place-items:center;background:#152637d9;color:#fff;font:24px Arial,sans-serif;cursor:pointer;box-shadow:0 3px 8px #0003}
+    #day2PosterDialog .day2-close:hover{background:#099999}
+    #day2PosterDialog .day2-close:focus-visible{outline:2px solid #099999;outline-offset:2px}
+    body:has(#day2PosterDialog[open]){overflow:hidden}
+    @media(max-width:600px){#day2PosterDialog{width:min(calc(100vw - 12px),calc((100dvh - 12px) * 1.458333));border-radius:8px}#day2PosterDialog .day2-close{width:27px;height:27px;font-size:19px;top:4px;left:4px}}
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Lemonada:wght@400;600;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
   <header class="shell topbar">
@@ -289,6 +301,10 @@
     </section>
   </main>
 
+  <dialog id="day2PosterDialog" aria-label="Day 02 educational poster">
+    <div class="day2-poster-content" id="day2PosterContent"></div>
+    <button type="button" class="day2-close" id="day2PosterClose" aria-label="إغلاق">×</button>
+  </dialog>
   <dialog id="conceptDialog">
     <div class="modal">
       <button class="close-btn" id="closeDialog" type="button" aria-label="إغلاق">×</button>
@@ -1729,7 +1745,32 @@ SUMX (
       }
     ];
 
-    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg","alt":"Grain - invoice line example"},"26":{"image":"assets/day2-data-quality-poster.svg","alt":"Data Quality - inspection of missing and duplicate values"},"28":{"image":"assets/day2-data-profiling-poster.svg","alt":"Data Profiling - Power Query diagnostic overview"}};
+    const day2Posters = {"1":{"image":"assets/day2-grain-poster.svg?v=handwriting2","alt":"Grain - invoice line example"},"26":{"image":"assets/day2-data-quality-poster.svg?v=handwriting2","alt":"Data Quality - inspection of missing and duplicate values"},"28":{"image":"assets/day2-data-profiling-poster.svg?v=handwriting2","alt":"Data Profiling - Power Query diagnostic overview"}};
+    const day2PosterDialog = document.getElementById(`day2PosterDialog`);
+    const day2PosterContent = document.getElementById(`day2PosterContent`);
+    let day2PosterVersion = 0;
+    document.getElementById(`day2PosterClose`).addEventListener(`click`, () => day2PosterDialog.close());
+    day2PosterDialog.addEventListener(`click`, event => { if (event.target === day2PosterDialog) day2PosterDialog.close(); });
+    function openDay2Poster(c) {
+      const poster = day2Posters[c.id];
+      const version = ++day2PosterVersion;
+      if (dialog.open) dialog.close();
+      const img = document.createElement(`img`);
+      img.src = poster.image;
+      img.alt = poster.alt;
+      day2PosterContent.replaceChildren(img);
+      day2PosterDialog.setAttribute(`aria-label`, c.title);
+      if (!day2PosterDialog.open) day2PosterDialog.showModal();
+      fetch(poster.image).then(response => {
+        if (!response.ok) throw new Error(`Poster unavailable`);
+        return response.text();
+      }).then(source => {
+        if (version !== day2PosterVersion || !day2PosterDialog.open) return;
+        const parsed = new DOMParser().parseFromString(source, `image/svg+xml`);
+        if (parsed.documentElement.localName !== `svg` || parsed.querySelector(`parsererror`)) return;
+        day2PosterContent.replaceChildren(document.importNode(parsed.documentElement, true));
+      }).catch(() => {});
+    }
     function createMiniPreview(concept){
       if (day2Posters[concept.id]) {
         const poster = day2Posters[concept.id];
@@ -2080,7 +2121,9 @@ SUMX (
     function openConcept(id){
       const c = concepts.find(x => x.id === id);
       if(!c) return;
-      dialog.classList.toggle(`day6-poster-dialog`, Boolean(day2Posters[c.id]) || [54,55,56,57].includes(c.id));
+      if (day2Posters[c.id]) { openDay2Poster(c); return; }
+      if (day2PosterDialog.open) day2PosterDialog.close();
+      dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id));
       dialog.setAttribute(`aria-label`, c.title);
       document.getElementById('dialogCategory').textContent = categoryMap[c.category].label;
       document.getElementById('dialogTitle').textContent = c.title;
