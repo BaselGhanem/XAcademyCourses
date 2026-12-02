@@ -337,6 +337,7 @@ function studioStepName(key) {
     register: txt(`registerDetails`), review: txt(`review`),
     confirmation: copy(`تاكيد الطلب`,`Request received`),availability:txt(`status`),waiting:txt(`waitingList`)
   };
+  if(key?.startsWith(`outcomes-`)) return `${copy(`النتيجة`,`Outcome`)} ${Number(key.split(`-`)[1])+1}`;
   if(key?.startsWith(`sessions-`)) return copy(`مواعيد الجلسات`,`Session dates`);
   return names[key] || txt(`next`);
 }
@@ -890,7 +891,7 @@ function buildSteps() {
   const modules = course.modules?.[state.lang] || course.modules?.ar || [];
   const cert = certificateInfo(course);
 
-  if (outcomes.length) steps.push('outcomes');
+  if (outcomes.length) steps.push(...(compactLayout ? outcomes.map((_,index)=>`outcomes-${index}`) : [`outcomes`]));
   if (modules.length) steps.push('curriculum');
 
   const registrationAvailable = course.visibility === 'open' && state.cohort && isPublicRun(state.cohort);
@@ -968,9 +969,10 @@ function stageContent(key) {
     `;
   }
 
-  if (key === `outcomes`) {
+  if (key === `outcomes` || key.startsWith(`outcomes-`)) {
     const outcomes = course.outcomes?.[state.lang] || course.outcomes?.ar || [];
-    const rows = outcomes.map((item, index) => ({ before: experience.before[index] || copy(`قبل`, `Before`), after: experience.after[index] || item, source: item }));
+    const allRows = outcomes.map((item, index) => ({ before: experience.before[index] || copy(`قبل`, `Before`), after: experience.after[index] || item, source: item, number:index+1 }));
+    const rows = key === `outcomes` ? allRows : allRows.slice(Number(key.split(`-`)[1]),Number(key.split(`-`)[1])+1);
     return `
       <span class="section-kicker">${experience.outcomeTag}</span>
       <h2>${copy(`الفرق الذي يجب أن تشعر به في شغلك`, `The difference you should feel at work`)}</h2>
@@ -978,7 +980,7 @@ function stageContent(key) {
       <div class="shift-board">
         ${rows.map((row, index) => `
           <div class="shift-row">
-            <span class="shift-num">0${index + 1}</span>
+            <span class="shift-num">${String(row.number).padStart(2,`0`)}</span>
             <div class="shift-before"><small>${copy(`قبل`, `BEFORE`)}</small><b>${row.before}</b></div>
             <span class="shift-arrow">${state.lang === `ar` ? `←` : `→`}</span>
             <div class="shift-after"><small>${copy(`بعد`, `AFTER`)}</small><b>${row.after}</b><p>${row.source}</p></div>

@@ -27,7 +27,7 @@ setCompact(compact);
 for(const lang of [`ar`,`en`]) {
  state.lang=lang;
  const steps=Array.from(buildSteps());
- assert.deepEqual(steps,[`overview`,...(compact?[`demo`]:[]),`project`,`trainer`,`outcomes`,`curriculum`,`schedule`,`sessions-0`,`certificate`,...(compact?[`certificate-details`]:[]),`register`,`review`,`confirmation`]);
+ assert.deepEqual(steps,[`overview`,...(compact?[`demo`]:[]),`project`,`trainer`,...(compact?[`outcomes-0`,`outcomes-1`,`outcomes-2`]:[`outcomes`]),`curriculum`,`schedule`,`sessions-0`,`certificate`,...(compact?[`certificate-details`]:[]),`register`,`review`,`confirmation`]);
  for(let step=0;step<steps.length;step++) {
    state.step=step;
    const html=journeyView();
