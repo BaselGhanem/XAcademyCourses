@@ -47,7 +47,7 @@ Browser evidence:
 ## Automated checks
 
 - `node tests/catalog-guided-flow.mjs`: previous module regression retained.
-- `node tests/catalog-viewport-flow.mjs`: desktop/compact Arabic/English step order; one forward action; no skips; dedicated project/trainer/report pages; waiting-list/unavailable cases; all sessions included on exactly their assigned five-item pages.
+- `node tests/catalog-viewport-flow.mjs`: desktop/compact Arabic/English step order; one forward action; no skips; dedicated project/trainer/report pages; waiting-list/unavailable cases; all sessions included on exactly their assigned five-item pages; responsive remapping retains the logical outcome/certificate/form section without skipping ahead.
 - JavaScript syntax checks and `git diff --check` pass.
 
 No actionable P0/P1/P2 findings remain in the tested states. Screen readers, text zoom beyond the tested viewport sizes, and physical device keyboards require their own broader accessibility pass.

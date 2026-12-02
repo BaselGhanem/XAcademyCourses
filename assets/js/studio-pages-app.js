@@ -1231,6 +1231,14 @@ function fitElementInside(element, container) {
   element.style.setProperty('--fit-scale', scale.toFixed(4));
 }
 
+function mapStudioStep(key, steps) {
+  if(steps.includes(key)) return key;
+  if(key === `demo`) return `overview`;
+  if(key === `outcomes` || key?.startsWith(`outcomes-`)) return steps.includes(`outcomes`) ? `outcomes` : `outcomes-0`;
+  if(key === `certificate-details`) return `certificate`;
+  return `overview`;
+}
+
 function fitCurrentScreen() {
   const viewport=window.visualViewport;
   document.documentElement.style.setProperty(`--studio-height`,`${Math.round(viewport?.height || window.innerHeight)}px`);
@@ -1240,8 +1248,8 @@ function fitCurrentScreen() {
   if(nextCompact !== compactLayout) {
     const key=buildSteps()[state.step];
     compactLayout=nextCompact;
-    const nextIndex=buildSteps().indexOf(key);
-    state.step=nextIndex>=0 ? nextIndex : Math.max(0,buildSteps().indexOf(key===`demo` ? `overview` : `certificate`));
+    const newSteps=buildSteps();
+    state.step=Math.max(0,newSteps.indexOf(mapStudioStep(key,newSteps)));
     if(state.view === `journey`) render();
   }
 }

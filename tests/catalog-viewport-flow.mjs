@@ -7,7 +7,7 @@ const source = [
   read(`assets/js/default-data.js`).replaceAll(`export const `,`const `),
   read(`assets/js/studio-pages.js`).replaceAll(`export function `,`function `).replaceAll(`export async function `,`async function `),
   read(`assets/js/studio-pages-app.js`).replace(/^import .*;\n/gm,``).replace(/\ninit\(\);\s*$/,``),
-  `globalThis.catalogTest={state,buildSteps,journeyView,stageContent,setCompact:value=>{compactLayout=value}};`
+  `globalThis.catalogTest={state,buildSteps,journeyView,stageContent,mapStudioStep,setCompact:value=>{compactLayout=value}};`
 ].join(`\n`);
 const scope={
   console, localStorage:storage(),sessionStorage:storage(),
@@ -60,4 +60,10 @@ for(let page=0;page<3;page++){
 state.cohort=null;
 assert(!Array.from(buildSteps()).includes(`register`));
 assert(Array.from(buildSteps()).includes(`availability`));
+const map=scope.catalogTest.mapStudioStep;
+assert.equal(map(`outcomes-1`,[`overview`,`outcomes`,`curriculum`,`certificate`]),`outcomes`,`Rotate to desktop stays on outcomes, without skipping ahead`);
+assert.equal(map(`outcomes`,[`overview`,`demo`,`outcomes-0`,`outcomes-1`,`curriculum`,`certificate`]),`outcomes-0`,`Rotate to compact stays on the first outcome`);
+assert.equal(map(`demo`,[`overview`,`project`,`trainer`]),`overview`);
+assert.equal(map(`certificate-details`,[`overview`,`certificate`,`register`]),`certificate`);
+assert.equal(map(`register`,[`overview`,`certificate`,`register`,`review`]),`register`);
 console.log(`Viewport-flow checks passed in Arabic and English: sequential steps, one forward action, no shortcuts, preserved report/content/waiting list.`);
