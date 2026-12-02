@@ -1,4 +1,4 @@
-import { studioOverview, bindStudio } from "./studio.js";
+import { studioOverview, bindStudio } from "./studio.js?v=5";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, getDocs, getDoc, doc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, brand } from './firebase-config.js';
@@ -328,11 +328,11 @@ function courseQuestion(course) {
 
 function nextStepLabel(key) {
   const labels = {
-    overview: copy(`شوف النتيجة`, `See the outcome`),
-    outcomes: copy(`استكشف المسار`, `Explore the path`),
-    curriculum: copy(`شوف المواعيد`, `See the schedule`),
-    schedule: copy(`شوف الشهادة`, `See the certificate`),
-    certificate: copy(`ابدأ التسجيل`, `Start registration`),
+    overview: copy(`التالي - النتائج`, `Next - Outcomes`),
+    outcomes: copy(`التالي - المنهج`, `Next - Curriculum`),
+    curriculum: copy(`التالي - المواعيد والرسوم`, `Next - Schedule and fee`),
+    schedule: copy(`التالي - الشهادة`, `Next - Certificate`),
+    certificate: copy(`التالي - بيانات التسجيل`, `Next - Registration details`),
     register: copy(`راجع طلبك`, `Review request`)
   };
   return labels[key] || txt(`next`);
@@ -731,9 +731,7 @@ function shell(content) {
             <small>Learn. Analyse. Lead.</small>
           </span>
         </button>
-        ${state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) ? `<nav class="studio-nav" aria-label="${copy(`اقسام الدورة`, `Course navigation`)}">${[[`overview`,copy(`عن الدورة`,`Overview`)],[`outcomes`,copy(`النتائج`,`Outcomes`)],[`curriculum`,txt(`curriculum`)],[`schedule`,txt(`schedule`)],[`certificate`,txt(`certificate`)]].filter(([key]) => buildSteps().includes(key)).map(([key,label]) => `<button type="button" data-jump="${key}" aria-current="${buildSteps()[state.step] === key ? `page` : `false`}">${label}</button>`).join(``)}</nav>` : ``}
         <div class="top-actions">
-          ${state.view === `journey` && !state.submittedStatus && buildSteps().includes(`register`) ? `<button class="primary studio-nav-register" type="button" data-jump="register">${copy(`سجل الان`, `Register now`)}</button>` : ``}
           <button class="lang" id="lang" type="button">${state.lang === 'ar' ? 'EN' : 'AR'}</button>
         </div>
       </header>
@@ -1110,7 +1108,6 @@ function stageContent(key) {
           <div class="next-note next-note-v11"><small>${txt(`paymentBoxTitle`)}</small><b>${copy(`أرسل الطلب الآن، وأكمل التسجيل مع مسؤول X Academy.`, `Submit now, then complete registration with X Academy.`)}</b><p>${publicPaymentMessage(cohort)}</p></div>
         </div>
       </div>
-      ${`<button class="studio-edit secondary" type="button" data-jump="register">${copy(`تعديل البيانات`, `Edit details`)}</button>`}
       ${state.error ? `<div class="error" role="alert">${state.error}</div>` : ``}
     `;
   }
@@ -1170,6 +1167,13 @@ function journeyView() {
   const steps = buildSteps();
   const key = steps[state.step] || steps[0];
   const percent = ((state.step + 1) / steps.length) * 100;
+  const stepNames = {
+    overview: txt(`overview`), outcomes: copy(`النتائج`, `Outcomes`),
+    curriculum: txt(`curriculum`), schedule: txt(`scheduleInvestment`),
+    certificate: txt(`certificate`), register: txt(`registerDetails`),
+    review: txt(`review`), confirmation: copy(`تاكيد الطلب`, `Request received`),
+    availability: txt(`status`), waiting: txt(`waitingList`)
+  };
   const isFinal = key === `confirmation` || key === `availability` || (key === `waiting` && state.submittedStatus === `waiting-list`);
   const nextText = key === `review` ? txt(`submit`) : key === `waiting` ? txt(`waitingList`) : nextStepLabel(key);
 
@@ -1178,14 +1182,14 @@ function journeyView() {
       <section class="journey-card">
         <div class="journey-head">
           <span class="eyebrow"><img src="${state.course?.logo || `./assets/img/course-default-mark.svg`}" alt=""> ${localized(state.course.shortTitle)}</span>
-          <span class="progress-copy">${String(state.step + 1).padStart(2, `0`)} / ${String(steps.length).padStart(2, `0`)}</span>
+          <span class="guided-progress" aria-live="polite"><b>${copy(`الخطوة`, `Step`)} ${state.step + 1} ${copy(`من`, `of`)} ${steps.length}</b><span>${stepNames[key] || ``}</span></span>
         </div>
-        <div class="progress-line"><i style="width:${percent}%"></i></div>
+        <div class="progress-line" role="progressbar" aria-label="${copy(`تقدم الرحلة`, `Journey progress`)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}"><i style="width:${percent}%"></i></div>
         <div class="stage" data-step="${key}">
           <div class="stage-inner" tabindex="-1">${stageContent(key)}</div>
         </div>
         <div class="navrow navrow-v11">
-          ${state.step > 0 && key !== `confirmation` ? `<button class="secondary" data-action="back" type="button">${txt(`back`)}</button>` : ``}
+          ${state.step > 0 && key !== `confirmation` ? `<button class="secondary" data-action="back" type="button" ${state.submitting ? `disabled` : ``}>${key === `review` ? copy(`تعديل البيانات`, `Edit details`) : txt(`back`)}</button>` : ``}
           ${isFinal
             ? `<button class="primary" data-action="restart" type="button">${txt(`restart`)}</button>`
             : `<button class="primary" data-action="next" type="button" ${state.submitting ? `disabled` : ``}>${state.submitting ? txt(`loading`) : nextText}</button>`}
@@ -1235,6 +1239,8 @@ window.visualViewport?.addEventListener('resize', () => {
 window.addEventListener('load', () => requestAnimationFrame(fitCurrentScreen));
 document.fonts?.ready.then(() => requestAnimationFrame(fitCurrentScreen));
 
+let renderedJourneyStep = null;
+
 function renderMain() {
   document.body.classList.toggle(`analytics-studio`, state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname));
   const main = document.getElementById(`main`) || app;
@@ -1242,7 +1248,14 @@ function renderMain() {
   bind();
   if ((/\/catalog(?:-preview)?\.html$/).test(location.pathname)) bindStudio(state.lang);
   const focusTarget = main.querySelector(`.stage-inner`);
-  if (focusTarget && !prefersReducedMotion) requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+  const stepIdentity = `${state.view}:${state.course?.id || ``}:${state.step}:${state.lang}`;
+  if (focusTarget && stepIdentity !== renderedJourneyStep) {
+    requestAnimationFrame(() => {
+      window.scrollTo({top: 0, left: 0, behavior: `instant`});
+      focusTarget.focus({preventScroll: true});
+    });
+  }
+  renderedJourneyStep = stepIdentity;
 }
 
 function render() {
@@ -1250,14 +1263,6 @@ function render() {
 }
 
 function bind() {
-  document.querySelectorAll(`[data-jump]`).forEach((button) => button.addEventListener(`click`, () => {
-    const index = buildSteps().indexOf(button.dataset.jump);
-    if(index < 0 || state.submitting) return;
-    state.step = index;
-    state.countryOpen = false;
-    render();
-    window.scrollTo(0,0);
-  }));
   document.getElementById('lang')?.addEventListener('click', () => setLanguage(state.lang === 'ar' ? 'en' : 'ar'));
 
   document.getElementById('brand')?.addEventListener('click', () => {
@@ -1296,7 +1301,7 @@ function bind() {
   });
 
   document.querySelector('[data-action="back"]')?.addEventListener('click', () => {
-    if (state.step > 0) {
+    if (state.step > 0 && !state.submitting) {
       state.step -= 1;
       state.countryOpen = false;
       render();

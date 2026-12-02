@@ -10,8 +10,7 @@ export function studioOverview({course,cohort,lang,meta,hours,fee,available}) {
       <div class="studio-course"><img src="${course.logo}" alt="">${loc(course.title,lang)}</div>
       <h1>${t(`حول بياناتك<br>الى <em>قرارات.</em>`,`Turn your data<br>into <em>decisions.</em>`)}</h1>
       <p>${loc(course.intro,lang)}</p>
-      <div class="studio-actions"><button class="primary" data-jump="${available ? `register` : `availability`}">${t(`احجز مقعدك`,`Request your seat`)}${icon(`arrow-left`)}</button><button class="secondary" id="studio-demo">${icon(`play`)}${t(`جرب التقرير`,`Try the report`)}</button></div>
-      ${cohort ? `<div class="studio-facts"><div>${icon(`clock`)}<b>${hours ?? `-`} ${t(`ساعة`,`hours`)}</b><small>${t(`تدريب عملي`,`Hands-on training`)}</small></div><div>${icon(`calendar3`)}<b>${cohort.sessions?.length || 0} ${t(`جلسات`,`sessions`)}</b><small>${t(`خطوة بخطوة`,`Step by step`)}</small></div><div>${icon(`wallet2`)}${fee}</div></div><button class="studio-cohort" data-jump="schedule">${icon(`calendar-event`)}<span><b>${loc(cohort.name,lang)}</b><small>${meta.start || ``} - ${meta.end || ``}</small></span>${icon(`arrow-left`)}</button>` : `<p class="studio-unavailable">${t(`سيعلن عن الموعد القادم عند فتح التسجيل.`,`The next schedule will be announced when registration opens.`)}</p>`}
+      ${cohort ? `<div class="studio-facts"><div>${icon(`clock`)}<b>${hours ?? `-`} ${t(`ساعة`,`hours`)}</b><small>${t(`تدريب عملي`,`Hands-on training`)}</small></div><div>${icon(`calendar3`)}<b>${cohort.sessions?.length || 0} ${t(`جلسات`,`sessions`)}</b><small>${t(`خطوة بخطوة`,`Step by step`)}</small></div><div>${icon(`wallet2`)}${fee}</div></div><div class="studio-cohort">${icon(`calendar-event`)}<span><b>${loc(cohort.name,lang)}</b><small>${meta.start || ``} - ${meta.end || ``}</small></span></div>` : `<p class="studio-unavailable">${t(`سيعلن عن الموعد القادم عند فتح التسجيل.`,`The next schedule will be announced when registration opens.`)}</p>`}
     </div>
     <div class="studio-showcase">
       <section class="studio-dashboard" aria-label="${t(`تقرير مبيعات تجريبي تفاعلي`,`Interactive sample sales report`)}">
@@ -23,7 +22,7 @@ export function studioOverview({course,cohort,lang,meta,hours,fee,available}) {
       <div class="studio-caption"><img src="${course.logo}" alt=""><b>${t(`مشروع تطبيقي نموذجي`,`Sample practical project`)}</b><span>${t(`بيانات توضيحية - تقرير تفاعلي`,`Illustrative data - interactive report`)}</span></div>
     </div>
   </div>
-  <section class="studio-project"><img src="./assets/img/hero-workspace.webp" alt="${t(`مساحة عمل توضيحية تعرض تقرير تحليل بيانات`,`Illustrative workspace showing an analytics report`)}" loading="lazy"><div><span class="studio-eyebrow">${t(`من التعلم الى التطبيق`,`FROM LEARNING TO DOING`)}</span><h2>${t(`شوف النتيجة.<br>وافهم كيف تبنيها.`,`See the result.<br>Learn how to build it.`)}</h2><p>${loc(course.promise,lang)}</p><button class="secondary" data-jump="curriculum">${t(`استكشف مسار التعلم`,`Explore the learning path`)}${icon(`arrow-left`)}</button></div></section>
+  <section class="studio-project"><img src="./assets/img/hero-workspace.webp" alt="${t(`مساحة عمل توضيحية تعرض تقرير تحليل بيانات`,`Illustrative workspace showing an analytics report`)}" loading="lazy"><div><span class="studio-eyebrow">${t(`من التعلم الى التطبيق`,`FROM LEARNING TO DOING`)}</span><h2>${t(`شوف النتيجة.<br>وافهم كيف تبنيها.`,`See the result.<br>Learn how to build it.`)}</h2><p>${loc(course.promise,lang)}</p></div></section>
   <section class="studio-trainer"><div><span class="studio-eyebrow">${t(`مدربك في هذه الرحلة`,`YOUR TRAINER`)}</span><h2>Basel Ghanem</h2><p>${t(`Senior Sales Analyst في Dar Al-Dawaa، ومدرب ومستشار في X Academy. خبرة عملية في تحليل البيانات تتحول الى تدريب مرتبط باسئلة العمل.`,`Senior Sales Analyst at Dar Al-Dawaa and trainer and consultant at X Academy. Practical analytics experience, connected to real business questions.`)}</p></div><div><strong>4,000+</strong><span>${t(`متدرب دربهم باسل`,`professionals trained by Basel`)}</span><small>Excel · Power BI · Data Analytics</small></div></section>`;
 }
 let charts = [];
@@ -57,11 +56,5 @@ export async function bindStudio(lang) {
     bars.data.datasets[0].backgroundColor=Object.keys(demoData).map(k=>key===`all`||k===key ? `#16aaa7` : `#263c50`);bars.update();
   };
   document.getElementById(`studio-region`).addEventListener(`change`,update);
-  document.getElementById(`studio-demo`).addEventListener(`click`,()=>{
-    document.querySelector(`.studio-dashboard`).scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches ? `instant` : `smooth`,block:`center`});
-    document.getElementById(`studio-region`).focus({preventScroll:true});
-    document.querySelector(`.studio-dashboard`).classList.add(`demo-active`);
-    document.getElementById(`demo-hint`).textContent=t(`جرب تغيير المنطقة من القائمة اعلاه.`,`Try changing the region using the menu above.`);
-  });
   update();
 }
