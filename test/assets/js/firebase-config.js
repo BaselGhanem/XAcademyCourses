@@ -8,8 +8,8 @@ export const firebaseConfig = {
 };
 
 export const brand = {
-  whatsapp: `https://wa.me/962788458787`,
-  whatsappNumber: `962788458787`,
+  whatsapp: `https://wa.me/962797816377`,
+  whatsappNumber: `962797816377`,
   trainerNameAr: `باسل غانم`,
   trainerNameEn: `Basel Ghanem`
 };
