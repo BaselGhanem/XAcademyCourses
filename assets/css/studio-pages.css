@@ -170,3 +170,8 @@ body.analytics-studio{height:var(--studio-height,100dvh)!important;position:fixe
 .analytics-studio.studio-keyboard .journey-card{grid-template-rows:0 0 minmax(0,1fr) 58px}
 .analytics-studio.studio-keyboard .journey-head,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>.section-kicker,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>h2,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>.lead{display:none}
 .analytics-studio.studio-keyboard .registration-form:focus-within>.form-field:not(:focus-within){display:none}
+/* Grid children must wrap English certificate copy inside the viewport. */
+.analytics-studio .certificate-v11{min-width:0;width:100%}
+.analytics-studio .certificate-preview-v11,.analytics-studio .credential-abstract,.analytics-studio .certificate-info-v11{min-width:0;max-width:100%;width:100%}
+.analytics-studio .credential-abstract>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:800px),(max-height:720px){.analytics-studio .certificate-v11{grid-template-columns:minmax(0,1fr)}}
