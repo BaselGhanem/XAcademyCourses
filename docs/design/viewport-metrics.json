@@ -1,0 +1,398 @@
+{
+  "desktop": [
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "overview"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "project"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "trainer"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "curriculum"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "schedule"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-0"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-1"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "register"
+    }
+  ],
+  "laptop": [
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "overview"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "project"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "trainer"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "curriculum"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "schedule"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-0"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-1"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "register"
+    }
+  ],
+  "mobileBefore": [
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "overview"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "demo"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "project"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "trainer"
+    },
+    {
+      "above": 45,
+      "below": 45,
+      "excess": 59,
+      "step": "outcomes"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "curriculum"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "schedule"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-0"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-1"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate-details"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "register"
+    }
+  ],
+  "mobileAfter": [
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "overview"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "demo"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "project"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "trainer"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-0"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-1"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-2"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "curriculum"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "schedule"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-0"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-1"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate-details"
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "register"
+    }
+  ],
+  "english": [
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "overview",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "demo",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "project",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "trainer",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-0",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-1",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "outcomes-2",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "curriculum",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "schedule",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-0",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "sessions-1",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate",
+      "widthExcess": 85
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "certificate-details",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "register",
+      "widthExcess": 0
+    },
+    {
+      "above": 0,
+      "below": 0,
+      "excess": 0,
+      "step": "review",
+      "widthExcess": 0
+    }
+  ],
+  "certificateAfter": {
+    "heightExcess": 0,
+    "step": "certificate",
+    "widthExcess": 0
+  }
+}

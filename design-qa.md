@@ -1,62 +1,53 @@
-# Analytics Studio - guided journey QA
+# Analytics Studio - one viewport per Next
 
 final result: passed
 
-## Source and scope
+## Source and implementation
 
-The user's supplied current-site screenshot is the visual source for this scoped correction: keep the approved navy/teal design, remove competing navigation, and guide visitors sequentially through all course information before registration.
+The existing approved design is retained. The user's correction requires separate sequential screens with no document scroll and persistent Next/Back controls.
 
-Source: `upload/screencapture-baselghanem-github-io-XAcademyCourses-catalog-2026-12-02-09_57_24.webp` (1392 x 1493 pixels; original CSS viewport/density not supplied).
-Implementation: `catalog.html?course=powerbi&v=guided`, live GitHub Pages, desktop CSS viewport approximately 1348 x 926 at density 1.
-Full-page browser evidence: `docs/design/analytics-studio-guided.jpg` (1348 x 1603 pixels).
-Combined source/implementation evidence: `/workspace/shared/studio-qa/guided-comparison.jpg`; both full-page images scaled proportionally to 700px wide in one comparison input. Different document heights are expected because the requested step header and end-of-page navigation were restored.
+Source visual: `docs/design/analytics-studio-guided.jpg` (the previous stacked overview).
+Implementation sources: `assets/js/studio-pages-app.js`, `assets/js/studio-pages.js`, `assets/css/studio-pages.css`, loaded by `catalog.html`.
+Isolated preview was verified before switching the production entry point.
 
-## Findings and fixes
+Browser evidence:
+- `docs/design/analytics-studio-pages-desktop.jpg`: 1363 x 936, desktop CSS viewport 1363 x 936, density 1.
+- `docs/design/analytics-studio-pages-mobile.jpg`: 390 x 844, cropped from the actual 390 x 844 iframe viewport, density 1.
+- `docs/design/viewport-metrics.json`: measured stage scroll/box bounds at each tested screen.
+- Combined reference/implementation comparison: `/workspace/shared/studio-qa/pages-comparison.jpg`. Prior full-page source proportionally normalized and top-cropped to match the new viewport. Project/trainer content intentionally moves to following screens, not below the first viewport.
+- Focused outcome and certificate captures: `/workspace/shared/studio-qa/pages-mobile-outcome-fixed.jpg` and `/workspace/shared/studio-qa/pages-mobile-certificate-fixed.jpg`.
 
-- The section navigation, header registration shortcut, hero registration and demo buttons, project shortcut and clickable schedule card competed with the intended reading sequence. Removed them from the rendered UI and removed the jump handler.
-- The overview footer and progress header had been hidden. Restored both; the sole Next button appears after the retained project and trainer content.
-- Each informational page has one forward action and one backward action. Review has Edit details (back to registration) and Submit registration, without a duplicate edit button.
-- The step number, count and current section are visible and the progress bar has an accessible name/value.
-- Step transitions return to the top and focus the new content. Input/country-picker rerenders do not steal focus back to the stage.
-- Back navigation is disabled while submission is in progress.
+## Findings and corrections
 
-No remaining actionable P0/P1/P2 issues were found in the inspected flow.
+1. Previous overview stacked the hero, project and trainer. Split them into independent screens.
+2. Compact overview could not hold both copy and charts at readable sizes. Added a compact-only report screen.
+3. Long session lists cannot occupy one mobile viewport. Paginate configured sessions in groups of five, preserving every session.
+4. Compact certificate preview and details now occupy separate screens.
+5. Initial compact outcome page exceeded the stage by 59px. Split it into one outcome per compact screen. Recheck: zero overflow above/below/within every outcome screen.
+6. Initial English compact certificate exceeded width by 85px. Fixed intrinsic grid sizing, bounded the preview, and enabled wrapping. Stable recapture: widthExcess=0 and heightExcess=0, full title visible.
 
 ## Required fidelity surfaces
 
-- Typography: existing Almarai/Inter families and title/body hierarchy retained; readable progress text added.
-- Layout: same RTL hero, dashboard, facts, project and trainer sections. Header simplified. End-of-content Next replaces scattered CTAs. No source content removed.
-- Colors/tokens: original approved navy, slate, teal and restrained gold retained. Existing focus styling retained.
-- Images/assets: repository brand marks, workspace photograph and Chart.js report unchanged. No new illustrative assets or raster UI substitutions.
-- Copy/content: existing remote course and cohort data retained. Next labels identify the upcoming section in Arabic and English. No new commercial claims.
+- Typography: existing Almarai/Inter; body copy remains readable. No transform scale-to-fit is used.
+- Layout: fixed viewport grid for header, step/progress, content and footer. Controls remain separate from the content region. The number of screens adapts for compact layouts; logical position is preserved across breakpoint changes.
+- Colors: approved navy/slate/teal/gold tokens remain unchanged.
+- Assets: original repository logos, workspace photograph, licensed icons and functional Chart.js report retained. No rasterized UI substitution.
+- Copy: admin-managed course details, fees, dates, outcomes and certificate information preserved across the sequence. No new promotional claims.
 
-## Browser validation
+## Browser checks
 
-Verified the actual live sequence:
-1. Overview, project and trainer -> Outcomes.
-2. Outcomes -> Curriculum.
-3. Curriculum -> Schedule and fee.
-4. Schedule and fee -> Certificate.
-5. Certificate -> Registration details.
-6. Registration details -> Review.
-7. Edit details returns exactly one step and retains the entered draft.
-8. English switch preserves the current step and form values, showing Step 6 of 8.
+- Desktop 1363 x 936 and laptop 1366 x 768: every informational screen through registration; review checked at desktop. All tested stage vertical overflow measurements zero.
+- Compact 390 x 844 Arabic: overview, report, project, trainer, individual outcomes, curriculum, schedule, session pages, certificate/details and registration. All final measured vertical overflow values zero. Review was also visually checked without submitting.
+- Compact English: every screen through review; zero vertical overflow. All widths zero after the certificate correction.
+- Desktop document: body clientHeight=936 and scrollHeight=936; stage clientHeight=744 and scrollHeight=744; stage clientWidth=1320 and scrollWidth=1320.
+- Retained sequential Next/Back controls, field state on review/edit, language switching and region report interaction.
+- App-origin console errors: none observed.
+- No production registration submitted. Backend persistence and real device virtual-keyboard behavior were not claimed as tested. visualViewport handling is included for focus/keyboard layout.
 
-Screenshots inspected for overview, curriculum and review. The combined before/after screenshot confirms the scoped visual changes. Header and footer controls were inspected at full browser resolution, so no additional focused crop was required for this small correction.
+## Automated checks
 
-App-origin console errors: none observed. No production registration was submitted. Confirmation/persistence behavior remains the existing implementation and was not exercised against the live database.
+- `node tests/catalog-guided-flow.mjs`: previous module regression retained.
+- `node tests/catalog-viewport-flow.mjs`: desktop/compact Arabic/English step order; one forward action; no skips; dedicated project/trainer/report pages; waiting-list/unavailable cases; all sessions included on exactly their assigned five-item pages.
+- JavaScript syntax checks and `git diff --check` pass.
 
-## Automated validation
-
-`node tests/catalog-guided-flow.mjs` passes for Arabic and English:
-- Correct sequential open-cohort step order.
-- No skip links or section navigation in any rendered stage.
-- Exactly one Next control before confirmation and a single Back control where applicable.
-- No early registration CTA or duplicate demo CTA.
-- Progress displayed in every stage.
-- Interactive report, project and trainer content retained.
-- Full cohorts preserve the waiting-list flow.
-
-`node --check` passes for both modified JavaScript modules. `git diff --check` passes.
-
-The existing responsive styling is retained; this follow-up browser pass used desktop. Mobile keyboard and a new real-device pass were not claimed. Earlier responsive evidence is retained separately in docs/design/.
+No actionable P0/P1/P2 findings remain in the tested states. Screen readers, text zoom beyond the tested viewport sizes, and physical device keyboards require their own broader accessibility pass.

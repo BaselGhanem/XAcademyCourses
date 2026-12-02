@@ -49,4 +49,15 @@ for(const lang of [`ar`,`en`]) {
  state.cohort.status=`open`;
 }
 }
+state.lang=`en`;
+setCompact(true);
+state.cohort.sessions=Array.from({length:12},(_,index)=>({day:`Sunday`,date:`${String(index+1).padStart(2,`0`)}-12-${nextYear}`,time:`19:00 - 21:00`}));
+assert.deepEqual(Array.from(buildSteps()).filter(key=>key.startsWith(`sessions-`)),[`sessions-0`,`sessions-1`,`sessions-2`]);
+for(let page=0;page<3;page++){
+ const html=scope.catalogTest.stageContent(`sessions-${page}`);
+ for(let i=0;i<12;i++) assert.equal(html.includes(state.cohort.sessions[i].date),Math.floor(i/5)===page,`Session ${i+1} appears on exactly its assigned screen`);
+}
+state.cohort=null;
+assert(!Array.from(buildSteps()).includes(`register`));
+assert(Array.from(buildSteps()).includes(`availability`));
 console.log(`Viewport-flow checks passed in Arabic and English: sequential steps, one forward action, no shortcuts, preserved report/content/waiting list.`);
