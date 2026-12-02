@@ -32,3 +32,6 @@ html:has(body.analytics-studio){height:auto!important;overflow:auto!important;ov
 .analytics-studio .top-actions{display:flex;align-items:center;gap:14px}
 .analytics-studio .studio-nav-register{min-height:40px;padding:9px 18px;font-size:12px}
 @media(max-width:800px){.analytics-studio .studio-nav-register{display:none}}
+/* Match the selected concept's compact hero and readable navigation. */
+.analytics-studio .journey-card:has(.studio-hero)>.journey-head,.analytics-studio .journey-card:has(.studio-hero)>.progress-line{display:none}
+@media(min-width:801px){.studio-nav button{font-size:15px}.studio-copy h1{font-size:clamp(42px,4vw,58px);line-height:1.4}.studio-copy>p{font-size:17px}.studio-actions>button{min-width:185px;min-height:56px;font-size:16px}.studio-hero{min-height:640px;padding-top:0;padding-bottom:40px}.studio-copy .studio-eyebrow{font-size:14px}.studio-project{padding-top:42px}}

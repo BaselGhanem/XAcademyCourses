@@ -731,7 +731,7 @@ function shell(content) {
             <small>Learn. Analyse. Lead.</small>
           </span>
         </button>
-        ${state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) ? `<nav class="studio-nav" aria-label="${copy(`اقسام الدورة`, `Course navigation`)}">${[[`overview`,copy(`عن الدورة`,`Overview`)],[`curriculum`,txt(`curriculum`)],[`schedule`,txt(`schedule`)],[`certificate`,txt(`certificate`)]].filter(([key]) => buildSteps().includes(key)).map(([key,label]) => `<button type="button" data-jump="${key}" aria-current="${buildSteps()[state.step] === key ? `page` : `false`}">${label}</button>`).join(``)}</nav>` : ``}
+        ${state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) ? `<nav class="studio-nav" aria-label="${copy(`اقسام الدورة`, `Course navigation`)}">${[[`overview`,copy(`عن الدورة`,`Overview`)],[`outcomes`,copy(`النتائج`,`Outcomes`)],[`curriculum`,txt(`curriculum`)],[`schedule`,txt(`schedule`)],[`certificate`,txt(`certificate`)]].filter(([key]) => buildSteps().includes(key)).map(([key,label]) => `<button type="button" data-jump="${key}" aria-current="${buildSteps()[state.step] === key ? `page` : `false`}">${label}</button>`).join(``)}</nav>` : ``}
         <div class="top-actions">
           ${state.view === `journey` && !state.submittedStatus && buildSteps().includes(`register`) ? `<button class="primary studio-nav-register" type="button" data-jump="register">${copy(`سجل الان`, `Register now`)}</button>` : ``}
           <button class="lang" id="lang" type="button">${state.lang === 'ar' ? 'EN' : 'AR'}</button>
@@ -1236,7 +1236,7 @@ window.addEventListener('load', () => requestAnimationFrame(fitCurrentScreen));
 document.fonts?.ready.then(() => requestAnimationFrame(fitCurrentScreen));
 
 function renderMain() {
-  document.body.classList.toggle(`analytics-studio`, (/\/catalog(?:-preview)?\.html$/).test(location.pathname));
+  document.body.classList.toggle(`analytics-studio`, state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname));
   const main = document.getElementById(`main`) || app;
   main.innerHTML = state.view === `home` ? homeView() : state.view === `courses` ? coursesView() : journeyView();
   bind();
@@ -1256,7 +1256,7 @@ function bind() {
     state.step = index;
     state.countryOpen = false;
     render();
-    document.querySelector(`.stage`)?.scrollTo(0,0);
+    window.scrollTo(0,0);
   }));
   document.getElementById('lang')?.addEventListener('click', () => setLanguage(state.lang === 'ar' ? 'en' : 'ar'));
 
