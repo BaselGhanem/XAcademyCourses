@@ -35,3 +35,8 @@ html:has(body.analytics-studio){height:auto!important;overflow:auto!important;ov
 /* Match the selected concept's compact hero and readable navigation. */
 .analytics-studio .journey-card:has(.studio-hero)>.journey-head,.analytics-studio .journey-card:has(.studio-hero)>.progress-line{display:none}
 @media(min-width:801px){.studio-nav button{font-size:15px}.studio-copy h1{font-size:clamp(42px,4vw,58px);line-height:1.4}.studio-copy>p{font-size:17px}.studio-actions>button{min-width:185px;min-height:56px;font-size:16px}.studio-hero{min-height:640px;padding-top:0;padding-bottom:40px}.studio-copy .studio-eyebrow{font-size:14px}.studio-project{padding-top:42px}}
+.analytics-studio .topbar{flex:0 0 auto!important}
+.analytics-studio .country-pop{background:#162438;border-color:#3c566d;color:#f0f5fa}
+.analytics-studio .country-pop input,.analytics-studio .country-pop button{background:#162438;color:#f0f5fa;border-color:#3c566d}
+.analytics-studio .country-pop button:hover{background:#254358}
+@media(max-width:800px){.analytics-studio .form-field input,.analytics-studio .phone-input{font-size:16px}}
