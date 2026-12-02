@@ -733,6 +733,7 @@ function shell(content) {
         </button>
         ${state.view === `journey` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) ? `<nav class="studio-nav" aria-label="${copy(`اقسام الدورة`, `Course navigation`)}">${[[`overview`,copy(`عن الدورة`,`Overview`)],[`curriculum`,txt(`curriculum`)],[`schedule`,txt(`schedule`)],[`certificate`,txt(`certificate`)]].filter(([key]) => buildSteps().includes(key)).map(([key,label]) => `<button type="button" data-jump="${key}" aria-current="${buildSteps()[state.step] === key ? `page` : `false`}">${label}</button>`).join(``)}</nav>` : ``}
         <div class="top-actions">
+          ${state.view === `journey` && !state.submittedStatus && buildSteps().includes(`register`) ? `<button class="primary studio-nav-register" type="button" data-jump="register">${copy(`سجل الان`, `Register now`)}</button>` : ``}
           <button class="lang" id="lang" type="button">${state.lang === 'ar' ? 'EN' : 'AR'}</button>
         </div>
       </header>

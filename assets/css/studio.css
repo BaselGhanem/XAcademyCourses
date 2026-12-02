@@ -27,3 +27,8 @@ html:has(body.analytics-studio){height:auto!important;overflow:auto!important;ov
 .analytics-studio .country-list{max-height:240px;overflow-y:auto}
 .analytics-studio .studio-icon{pointer-events:none}
 .analytics-studio.en .studio-actions .studio-icon,.analytics-studio.lang-en .studio-cohort>.studio-icon:last-child{transform:rotate(180deg)}
+.analytics-studio .credential-abstract strong{color:#122636!important}
+.analytics-studio .credential-abstract small,.analytics-studio .credential-abstract p{color:#617787!important}
+.analytics-studio .top-actions{display:flex;align-items:center;gap:14px}
+.analytics-studio .studio-nav-register{min-height:40px;padding:9px 18px;font-size:12px}
+@media(max-width:800px){.analytics-studio .studio-nav-register{display:none}}
