@@ -1,0 +1,172 @@
+/* Every journey step occupies one viewport. Content is split, never scaled. */
+html:has(body.analytics-studio){height:100%!important;overflow:hidden!important}
+body.analytics-studio{height:var(--studio-height,100dvh)!important;position:fixed!important;inset:0;overflow:hidden!important}
+.analytics-studio #app,.analytics-studio #main{height:100%!important;min-height:0!important;overflow:hidden!important}
+.analytics-studio .screen{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:64px minmax(0,1fr);overflow:hidden!important}
+.analytics-studio .topbar{height:64px;min-height:0;padding:8px max(3vw,20px);position:static;flex-wrap:nowrap;gap:16px}
+.analytics-studio .brand-mark{font-size:36px}.analytics-studio .brand-copy b{font-size:19px}
+.analytics-studio .journey{height:100%;min-height:0;overflow:hidden!important}
+.analytics-studio .journey-card{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:50px 2px minmax(0,1fr) 76px;overflow:hidden!important}
+.analytics-studio .journey-head{padding:8px 24px;min-height:0;flex-wrap:nowrap;gap:12px}
+.analytics-studio .stage{height:100%;min-height:0;overflow:hidden!important}
+.analytics-studio .stage-inner,.analytics-studio .stage[data-step=overview] .stage-inner{height:100%;max-height:100%;padding:18px 32px!important;display:flex;flex-direction:column;justify-content:center;position:static!important;transform:none!important;min-height:0;overflow:hidden!important}
+.analytics-studio .stage-inner h2{font-size:clamp(26px,3vw,42px);line-height:1.3;margin:10px 0 14px}
+.analytics-studio .stage-inner>.lead{font-size:14px;line-height:1.65;margin:0 0 16px}
+.analytics-studio .stage-inner>.section-kicker{font-size:11px;line-height:1.5}
+.analytics-studio .navrow{height:100%;min-height:0!important;padding:10px 32px;max-width:1260px;align-items:center;gap:12px;position:static!important;overflow:hidden}
+.analytics-studio .navrow .primary,.analytics-studio .navrow .secondary{min-height:46px;max-height:56px;font-size:13px;padding:10px 22px;flex:none}
+.analytics-studio .studio-hero{height:100%;min-height:0!important;padding:0!important;gap:36px;align-items:center}
+.analytics-studio .studio-copy h1{font-size:clamp(36px,4vw,56px);line-height:1.3;margin:0 0 14px}
+.analytics-studio .studio-copy>p{font-size:15px;line-height:1.75}
+.analytics-studio .studio-course{margin:14px 0;padding:8px 14px}
+.analytics-studio .studio-facts{margin:22px 0 18px}
+.analytics-studio .studio-cohort{padding:12px 16px}
+.analytics-studio .studio-hero.hero-compact{display:block;max-width:760px;width:100%;margin:0 auto;height:auto}
+.analytics-studio .studio-hero.hero-compact .studio-copy{max-width:760px}
+.analytics-studio .studio-showcase{width:100%;max-width:900px;margin:auto}
+.analytics-studio .studio-dashboard{padding:18px}
+.analytics-studio .canvas-wrap{height:clamp(120px,23vh,210px)}
+.analytics-studio .studio-caption{padding:12px;margin-top:12px}
+.analytics-studio .demo-kpis{padding:14px 0}
+.analytics-studio .demo-kpis>div{padding:14px}
+.analytics-studio .demo-top{padding-bottom:14px}
+.analytics-studio .studio-project{border:0;padding:0;gap:40px;max-height:100%;align-items:center}
+.analytics-studio .studio-project>img{height:clamp(160px,35vh,360px);max-height:100%;object-fit:cover}
+.analytics-studio .studio-trainer{border:0;padding:0;gap:30px;max-height:100%}
+.analytics-studio .studio-trainer h2{font-size:clamp(28px,4vw,44px)!important}
+.analytics-studio .studio-trainer p{font-size:16px;line-height:1.85}
+.analytics-studio .shift-board{margin-top:6px}
+.analytics-studio .shift-row{padding:15px 0;min-height:0}
+.analytics-studio .shift-before b,.analytics-studio .shift-after b{font-size:19px}
+.analytics-studio .shift-after p{font-size:13px;line-height:1.6;margin-top:6px}
+.analytics-studio .method-strip{margin-top:14px;padding:12px 16px}
+.analytics-studio .roadmap-v11{margin-top:12px;gap:12px}
+.analytics-studio .roadmap-step{min-height:0;height:auto;padding:22px}
+.analytics-studio .roadmap-step h3{margin:25px 0 10px;font-size:23px}
+.analytics-studio .roadmap-step p{font-size:14px;line-height:1.6}
+.analytics-studio .roadmap-line{margin-top:18px}
+.analytics-studio .curriculum-output{margin-top:16px;padding:14px 18px}
+.analytics-studio .schedule-hero-v11{padding:20px;gap:24px;margin-top:8px;min-height:0}
+.analytics-studio .schedule-hero-v11 strong{font-size:clamp(24px,3vw,38px);margin-top:12px}
+.analytics-studio .schedule-metrics-v11{margin-top:16px;gap:12px}
+.analytics-studio .schedule-metrics-v11>div{padding:15px;min-height:0}
+.analytics-studio .schedule-metrics-v11 b{font-size:15px;line-height:1.7}
+.analytics-studio .session-page{display:grid;grid-template-columns:1fr;gap:0;margin-top:12px}
+.analytics-studio .session-page .schedule-session-v11{display:grid;grid-template-columns:36px 100px 130px 1fr;min-height:52px;padding:12px 8px;gap:12px;align-items:center}
+.analytics-studio .session-page .schedule-session-v11 em{font-style:normal;font-size:13px;text-align:end}
+.analytics-studio .certificate-v11{margin-top:12px;gap:22px;align-items:center;min-height:0}
+.analytics-studio .certificate-preview-v11{height:clamp(180px,37vh,350px);min-height:0!important}
+.analytics-studio .credential-abstract{height:100%;min-height:0;padding:20px}
+.analytics-studio .credential-abstract strong{font-size:26px;line-height:1.5}
+.analytics-studio .certificate-info-v11{gap:10px}
+.analytics-studio .certificate-info-v11>div{padding:14px 16px}
+.analytics-studio .certificate-info-v11 b,.analytics-studio .certificate-info-v11 p{font-size:13px;line-height:1.6}
+.analytics-studio .recognition-list-v11{gap:6px;margin-top:10px}
+.analytics-studio .recognition-list-v11 span{padding:6px 9px;font-size:11px}
+.analytics-studio .registration-v11{margin-top:8px;gap:22px;align-items:start}
+.analytics-studio .registration-context-v11{padding:20px}
+.analytics-studio .registration-form-v11{margin:0;gap:15px 18px}
+.analytics-studio .form-field{gap:7px}
+.analytics-studio .form-field input,.analytics-studio .phone-input,.analytics-studio .country-btn{min-height:48px;height:48px;font-size:16px}
+.analytics-studio .review-v11{margin-top:8px;gap:18px;align-items:start}
+.analytics-studio .review-line{padding:12px 16px;min-height:0}
+.analytics-studio .review-sheet-head{padding:14px 16px}
+.analytics-studio .next-note-v11{padding:16px}
+.analytics-studio .next-note-v11 b{font-size:15px;line-height:1.6}
+.analytics-studio .next-note-v11 p{font-size:12px;line-height:1.65}
+.analytics-studio .country-pop{position:fixed;top:140px;bottom:100px;left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 32px));max-height:none;z-index:100;overflow-y:auto}
+@media(max-width:800px),(max-height:720px){
+ .analytics-studio .screen{grid-template-rows:56px minmax(0,1fr)}
+ .analytics-studio .topbar{height:56px;padding:6px 18px;min-height:0!important}
+ .analytics-studio .brand-copy b{font-size:17px}.analytics-studio .brand-copy small{font-size:9px}.analytics-studio .brand-mark{font-size:32px}
+ .analytics-studio .journey-card{grid-template-rows:48px 2px minmax(0,1fr) 68px}
+ .analytics-studio .journey-head{padding:8px 18px;flex-wrap:nowrap}
+ .analytics-studio .journey-head .eyebrow{font-size:10px;max-width:48%;gap:7px}
+ .analytics-studio .journey-head .eyebrow img{width:20px;height:20px}
+ .analytics-studio .guided-progress{font-size:10px;gap:8px;align-items:flex-end;flex-direction:column;line-height:1.2}
+ .analytics-studio .guided-progress>span{padding:0;border:0}
+ .analytics-studio .stage-inner,.analytics-studio .stage[data-step=overview] .stage-inner{padding:14px 20px!important}
+ .analytics-studio .stage-inner h2{font-size:29px;margin:9px 0 12px}
+ .analytics-studio .stage-inner>.lead{font-size:14px;line-height:1.65;margin-bottom:12px}
+ .analytics-studio .navrow{padding:8px 18px}
+ .analytics-studio .navrow .primary{max-width:72%;flex:none;min-width:0;font-size:12px;padding:10px 16px}
+ .analytics-studio .navrow .secondary{max-width:28%;font-size:12px;padding:10px 16px}
+ .analytics-studio .studio-copy h1{font-size:43px}
+ .analytics-studio .studio-copy>p{font-size:15px;line-height:1.8}
+ .analytics-studio .studio-eyebrow{font-size:11px}
+ .analytics-studio .studio-facts{margin:25px 0}
+ .analytics-studio .studio-dashboard{padding:14px}
+ .analytics-studio .demo-charts{grid-template-columns:1.25fr 1fr!important;gap:9px}
+ .analytics-studio .canvas-wrap,.analytics-studio .demo-chart:last-child .canvas-wrap{height:clamp(110px,23vh,190px)!important}
+ .analytics-studio .demo-chart h3{font-size:10px;line-height:1.5;margin-bottom:12px}
+ .analytics-studio .demo-kpis b{font-size:25px}
+ .analytics-studio .demo-kpis>div{padding:13px 10px}
+ .analytics-studio .demo-top>div>span{display:none}
+ .analytics-studio .studio-caption{padding:10px;gap:7px;margin-top:10px}
+ .analytics-studio .demo-hint{font-size:11px;line-height:1.6;margin-top:12px}
+ .analytics-studio .studio-project{grid-template-columns:1fr;gap:22px}
+ .analytics-studio .studio-project>img{height:clamp(130px,25vh,230px);max-height:none}
+ .analytics-studio .studio-project h2{font-size:30px!important;margin:10px 0}
+ .analytics-studio .studio-project p{font-size:14px;line-height:1.65;margin:0}
+ .analytics-studio .studio-trainer{grid-template-columns:1fr;gap:28px}
+ .analytics-studio .studio-trainer p{font-size:15px;line-height:1.8}
+ .analytics-studio .studio-trainer strong{font-size:52px}
+ .analytics-studio .shift-row{grid-template-columns:20px 1fr 14px 1.3fr;gap:8px;padding:14px 0}
+ .analytics-studio .shift-before b,.analytics-studio .shift-after b{font-size:14px;line-height:1.55}
+ .analytics-studio .shift-after p{font-size:12px;line-height:1.6;margin-top:5px}
+ .analytics-studio .method-strip{gap:7px;padding:10px;font-size:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+ .analytics-studio .roadmap-v11{display:grid;grid-template-columns:1fr 1fr!important;gap:10px;margin-top:8px}
+ .analytics-studio .roadmap-step{padding:14px;min-height:0!important}
+ .analytics-studio .roadmap-step h3{font-size:17px;margin:12px 0 7px}
+ .analytics-studio .roadmap-step p{font-size:12px;line-height:1.5;margin:0}
+ .analytics-studio .roadmap-line{margin-top:12px}
+ .analytics-studio .curriculum-output{padding:12px;margin-top:12px;gap:8px;flex-wrap:wrap;font-size:11px}
+ .analytics-studio .schedule-hero-v11{padding:16px;gap:14px;display:grid;grid-template-columns:1fr;min-height:0}
+ .analytics-studio .schedule-hero-v11 strong{font-size:24px;white-space:normal;margin-top:12px}
+ .analytics-studio .schedule-hero-v11 p{display:none}
+ .analytics-studio .schedule-hero-v11 .fee-card{width:100%;padding:12px 16px}
+ .analytics-studio .schedule-metrics-v11{grid-template-columns:1fr 1fr;margin-top:12px;gap:10px}
+ .analytics-studio .schedule-metrics-v11>div{padding:12px;min-height:0}
+ .analytics-studio .schedule-metrics-v11 b{font-size:13px;line-height:1.6}
+ .analytics-studio .session-page .schedule-session-v11{grid-template-columns:24px 1fr 1.2fr;min-height:64px;gap:5px 12px;padding:10px 0}
+ .analytics-studio .session-page .schedule-session-v11 em{grid-column:2/-1;text-align:start;font-size:11px}
+ .analytics-studio .session-page .schedule-session-v11 b{font-size:13px}.analytics-studio .session-page .schedule-session-v11 small{font-size:12px;text-align:end}
+ .analytics-studio .stage[data-step=certificate] .certificate-info-v11{display:none}
+ .analytics-studio .stage[data-step=certificate-details] .certificate-preview-v11{display:none}
+ .analytics-studio .certificate-v11{grid-template-columns:1fr;margin-top:10px;gap:0}
+ .analytics-studio .certificate-preview-v11{height:clamp(180px,38vh,350px)}
+ .analytics-studio .credential-abstract strong{font-size:25px}
+ .analytics-studio .certificate-info-v11>div{padding:15px}
+ .analytics-studio .registration-v11{display:block;margin-top:8px}
+ .analytics-studio .registration-context-v11{display:none}
+ .analytics-studio .registration-form-v11{grid-template-columns:1fr;gap:13px}
+ .analytics-studio .form-field>span{font-size:12px;line-height:1.5}
+ .analytics-studio .compact-phone{grid-template-columns:114px 1fr;gap:9px}
+ .analytics-studio .country-name{display:none}
+ .analytics-studio .review-v11{grid-template-columns:1fr;gap:12px;margin-top:8px}
+ .analytics-studio .review-line{padding:9px 12px;font-size:12px;gap:10px}
+ .analytics-studio .review-sheet-head{padding:12px;font-size:12px}
+ .analytics-studio .review-action-v11{display:grid;grid-template-columns:100px 1fr;gap:10px}
+ .analytics-studio .review-action-v11 .fee-card{padding:12px;min-width:0}
+ .analytics-studio .review-action-v11 .fee-card strong{font-size:24px;white-space:normal}
+ .analytics-studio .next-note-v11{padding:12px}
+ .analytics-studio .next-note-v11 b{font-size:12px;line-height:1.5}
+ .analytics-studio .next-note-v11 p{font-size:11px;line-height:1.6;margin-top:7px}
+}
+@media(max-height:650px){
+ .analytics-studio .stage-inner,.analytics-studio .stage[data-step=overview] .stage-inner{padding:10px 20px!important}
+ .analytics-studio .studio-copy h1{font-size:36px;line-height:1.2}
+ .analytics-studio .studio-copy>p{font-size:14px;line-height:1.6}
+ .analytics-studio .studio-course{margin:10px 0;padding:5px 12px}
+ .analytics-studio .studio-facts{margin:16px 0}
+ .analytics-studio .studio-facts .studio-icon{width:18px;height:18px;margin:0}
+ .analytics-studio .studio-cohort{padding:10px}
+ .analytics-studio .studio-project{grid-template-columns:1fr 1fr;gap:20px}
+ .analytics-studio .studio-project>img{height:180px}
+ .analytics-studio .studio-trainer{grid-template-columns:1.5fr 1fr;gap:20px}
+}
+.analytics-studio.studio-keyboard .screen{grid-template-rows:0 minmax(0,1fr)}
+.analytics-studio.studio-keyboard .topbar{visibility:hidden;padding:0;height:0;overflow:hidden}
+.analytics-studio.studio-keyboard .journey-card{grid-template-rows:0 0 minmax(0,1fr) 58px}
+.analytics-studio.studio-keyboard .journey-head,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>.section-kicker,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>h2,.analytics-studio.studio-keyboard .stage[data-step=register] .stage-inner>.lead{display:none}
+.analytics-studio.studio-keyboard .registration-form:focus-within>.form-field:not(:focus-within){display:none}
