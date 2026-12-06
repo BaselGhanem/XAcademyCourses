@@ -206,6 +206,100 @@ DIVIDE(
             <p id="day6CopyStatus" class="day6-copy-status" role="status" aria-live="polite"></p>
           </article>
 
+          <article class="panel day6-dax-panel" id="day7MeasuresPanel" hidden>
+            <span class="panel-kicker">DAX · TIME INTELLIGENCE</span>
+            <h2>معادلات المبيعات مع الشرح</h2>
+            <p>امشِ بالترتيب من الإيراد الأساسي للمقارنات. تحت كل مقياس المثال والنتيجة عشان تتأكد إن تطبيقك صحيح.</p>
+            <p class="day6-dax-note">استخدم <bdi>DimDate[Date]</bdi> كجدول تاريخ معتمد. للأرقام المرجعية اختار أبريل 2026 بدون فلتر فئة أو فرع. بيانات 2025 تدريبية. إذا المقياس موجود بملف البداية، افتحه وراجع صيغته بدل إنشاء مقياس ثاني بنفس الاسم. نسّق مقاييس النمو كنسبة مئوية.</p>
+            <div class="day6-dax-list">
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">01 · Base Measure</span><h3 dir="ltr">Total Revenue</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax1" aria-label="نسخ Total Revenue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>هذا الإيراد اللي أخذناه بالسادس. هو أساس كل المقارنات، وبتغير حسب الشهر والفئة والفرع المختارين.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax1">Total Revenue =
+SUM(FactSales[Revenue])</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">02 · DATEADD</span><h3 dir="ltr">Revenue PM</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax2" aria-label="نسخ Revenue PM"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>حرّك الفترة شهرا للخلف. إذا مختار أبريل 2026، النتيجة إيراد مارس: 3,110,029.26 دينار. إذا ما اخترت شهرا واحدا، المقياس برجع فارغ.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax2">Revenue PM =
+IF (
+    HASONEVALUE ( DimDate[Year Month] ),
+    CALCULATE ( [Total Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">03 · DIVIDE</span><h3 dir="ltr">Revenue MoM %</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax3" aria-label="نسخ Revenue MoM %"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>اطرح إيراد مارس من إيراد أبريل، واقسم الفرق على إيراد مارس. نتيجة أبريل: +1.22%. إذا ما في إيراد مرجعي صالح للقسمة، اترك النسبة فارغة.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax3">Revenue MoM % =
+DIVIDE([Total Revenue] - [Revenue PM], [Revenue PM])</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">04 · SAMEPERIODLASTYEAR</span><h3 dir="ltr">Revenue PY</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax4" aria-label="نسخ Revenue PY"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>ارجع لنفس الفترة قبل سنة، مش لكل السنة السابقة. مقابل أبريل 2026، إيراد أبريل 2025 التدريبي 3,196,699.86 دينار.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax4">Revenue PY =
+CALCULATE (
+    [Total Revenue],
+    SAMEPERIODLASTYEAR ( DimDate[Date] )
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">05 · DIVIDE</span><h3 dir="ltr">Revenue YoY %</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax5" aria-label="نسخ Revenue YoY %"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>اقسم فرق الإيراد على إيراد نفس الفترة من السنة الماضية. نتيجة أبريل: −1.53%. طبيعي يطلع النمو الشهري موجب والسنوي سالب، لأن المرجع مختلف.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax5">Revenue YoY % =
+DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">06 · DATESYTD</span><h3 dir="ltr">Revenue YTD</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax6" aria-label="نسخ Revenue YTD"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>اجمع الإيراد من أول السنة لآخر تاريخ محدد. عند اختيار أبريل 2026، الإيراد من يناير لنهاية أبريل 12,534,018.65 دينار.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax6">Revenue YTD =
+IF (
+    HASONEVALUE ( DimDate[Year] ),
+    CALCULATE ( [Total Revenue], DATESYTD ( DimDate[Date] ) )
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">07 · SAMEPERIODLASTYEAR</span><h3 dir="ltr">Revenue PY YTD</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax7" aria-label="نسخ Revenue PY YTD"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>احسب الإيراد من بداية السنة السابقة لآخر نفس الفترة. من يناير لآخر أبريل 2025: 11,607,320.02 دينار (بيانات تدريبية).</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax7">Revenue PY YTD =
+IF (
+    HASONEVALUE ( DimDate[Year] ),
+    CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+)</code></pre>
+              </section>
+              <section class="day6-dax-card">
+                <div class="day6-dax-head">
+                  <div><span class="day6-dax-tag">08 · DIVIDE</span><h3 dir="ltr">Revenue YTD Growth %</h3></div>
+                  <button type="button" class="day6-copy" data-copy-measure="day7Dax8" aria-label="نسخ Revenue YTD Growth %"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy DAX</span></button>
+                </div>
+                <p>قارن تراكمي يناير–أبريل 2026 بنفس الأشهر من 2025، مش بإيراد سنة كاملة. النتيجة +7.98%.</p>
+                <pre dir="ltr" tabindex="0"><code id="day7Dax8">Revenue YTD Growth % =
+DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
+              </section>
+            </div>
+            <p id="day7CopyStatus" class="day6-copy-status" role="status" aria-live="polite"></p>
+          </article>
+
           <article class="panel visual-guide-panel" id="visualGuidePanel" hidden>
             <span class="panel-kicker">DAY VISUAL GUIDE</span>
             <h2 id="visualGuideTitle">ملخص اليوم بصريا</h2>
@@ -353,11 +447,13 @@ DIVIDE(
 
     document.getElementById(`day5ExpectedOutcome`).hidden = day.id !== 5;
 
-    if (day.id === 6) {
-      const measuresPanel = document.getElementById(`day6MeasuresPanel`);
+    if (day.id === 6 || day.id === 7) {
+      const measuresPanel = document.getElementById(`day${day.id}MeasuresPanel`);
       measuresPanel.hidden = false;
-      document.getElementById(`dayQuickMeasures`).hidden = false;
-      const status = document.getElementById(`day6CopyStatus`);
+      const quickMeasures = document.getElementById(`dayQuickMeasures`);
+      quickMeasures.href = `#${measuresPanel.id}`;
+      quickMeasures.hidden = false;
+      const status = document.getElementById(`day${day.id}CopyStatus`);
       measuresPanel.querySelectorAll(`[data-copy-measure]`).forEach(button => {
         button.addEventListener(`click`, async () => {
           const code = document.getElementById(button.dataset.copyMeasure);
