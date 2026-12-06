@@ -244,7 +244,7 @@
     .card:has(img[src*="assets/day5-"][src*="-poster.svg"]) .preview{padding:8px;background:#101a21}
     .card img[src*="assets/day5-"][src*="-poster.svg"].poster-thumb{height:auto;aspect-ratio:1400/960;object-fit:contain;border:0}
       .day7-concept-illustration{display:block;width:100%;height:auto;border-radius:12px}
-    #dialogVisual .day7-concept-illustration{margin-bottom:14px}
+    .card:has(.day7-concept-illustration) .preview{background:#f7f9f5}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&amp;family=Lemonada:wght@400;600;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -1948,7 +1948,7 @@ SUMX (
       61: 'filters', 62: 'formatting', 64: 'percent-points'
     };
     const salesDiagram = c => day7Artwork[c.id]
-      ? `<img class="day7-concept-illustration" src="assets/day7-${day7Artwork[c.id]}.svg" width="960" height="552" loading="lazy" alt="${c.titleAr}، رسم توضيحي بمثال من مبيعات Nova">`
+      ? `<img class="day7-concept-illustration" src="assets/day7-${day7Artwork[c.id]}.svg" width="1400" height="960" loading="lazy" alt="${c.titleAr}، لوحة شرح بخط اليد من مبيعات Nova">`
       : '';
     const relatedMap = {
       65:[66,67,69], 66:[65,36,44], 67:[68,57,69], 68:[67,69,48], 69:[68,71,72],
@@ -2040,7 +2040,7 @@ SUMX (
           <h2>${c.title}</h2>
           <div class="subtitle">${c.titleAr}</div>
           <p class="blurb">${c.blurb}</p>
-          ${salesDiagram(c) || createMiniPreview(c)}
+          ${day7Artwork[c.id] ? `<div class="preview">${salesDiagram(c)}</div>` : createMiniPreview(c)}
           <div class="cta"><span>مثال عملي</span><b>افتح الشرح ←</b></div>
         </article>
       `;
@@ -2146,7 +2146,7 @@ SUMX (
       if(!c) return;
       if (day2Posters[c.id]) { openDay2Poster(c); return; }
       if (day2PosterDialog.open) day2PosterDialog.close();
-      dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id));
+      dialog.classList.toggle(`day6-poster-dialog`, [54,55,56,57].includes(c.id) || Boolean(day7Artwork[c.id]));
       dialog.setAttribute(`aria-label`, c.title);
       document.getElementById('dialogCategory').textContent = categoryMap[c.category].label;
       document.getElementById('dialogTitle').textContent = c.title;
@@ -2158,7 +2158,9 @@ SUMX (
       document.getElementById('dialogExplain').textContent = c.explain;
       document.getElementById('dialogTip').textContent = c.tip;
       document.getElementById('dialogWarning').textContent = c.warning;
-      document.getElementById('dialogVisual').innerHTML = salesDiagram(c) + renderVisual(c);
+      document.getElementById('dialogVisual').innerHTML = day7Artwork[c.id]
+        ? `<div class="poster-wrap">${salesDiagram(c)}</div>`
+        : renderVisual(c);
       document.getElementById('dialogVisualCaption').textContent = c.visualCaption;
       renderRelated(c);
       dialog.querySelector('.learn-more').open = false;
