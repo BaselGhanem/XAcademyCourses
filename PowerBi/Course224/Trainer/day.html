@@ -87,19 +87,22 @@ body.day5-deck .deck-summary-content{overflow:hidden!important}
 <footer class="xp-footer">© X ACADEMY · COURSE224 / TRAINER <span>LEARN · ANALYSE · LEAD</span></footer>
 </main></div></div>
 <script src="../data.js?v=20261206-refs"></script>
-<script src="assets/trainer224.js?v=20261206-sales7" defer></script>
+<script src="assets/trainer224.js?v=20261206-trainer-decks" defer></script>
 <script>
 document.addEventListener(`DOMContentLoaded`,()=>{
- const sessionId=Number(new URLSearchParams(location.search).get(`id`));
- if(![5,6,7].includes(sessionId))return;
+ const sessionId=Number(new URLSearchParams(location.search).get(`id`)||`1`);
+ const session=typeof DAYS!=="undefined"?DAYS.find(day=>day.id===sessionId):null;
+ if(!session)return;
  const storageKey=`xa224_day${sessionId}_slide`;
- const deckLabel=sessionId===7?`DAY 07 · SALES TIME INTELLIGENCE`:sessionId===6?`DAY 06 · CONTEXT &amp; CALCULATE`:`DAY 05 · CALCULATE &amp; VISUALIZE`;
+ const fixedLabels={5:`CALCULATE & VISUALIZE`,6:`CONTEXT & CALCULATE`,7:`SALES TIME INTELLIGENCE`};
+ const deckLabel=`DAY ${String(sessionId).padStart(2,`0`)} · ${fixedLabels[sessionId]||session.title.toUpperCase()}`;
  const root=document.getElementById(`trainer-steps`);
  const cards=Array.from(root.querySelectorAll(`.trainer-step`));
  if(!cards.length)return;
  const board=root.closest(`.session-board`);
  const top=document.createElement(`div`);top.className=`deck-top`;
- top.innerHTML=`<a href="index.html">لوحة المدرب</a><strong>${deckLabel}</strong><button type="button" data-restart>إعادة العرض</button>`;
+ top.innerHTML=`<a href="index.html">لوحة المدرب</a><strong></strong><button type="button" data-restart>إعادة العرض</button>`;
+ top.querySelector(`strong`).textContent=deckLabel;
  const track=document.createElement(`div`);track.className=`deck-track`;track.innerHTML=`<i></i>`;
  const summary=document.createElement(`div`);summary.className=`deck-summary-content`;summary.hidden=true;
  summary.append(document.querySelector(`.session-bottom`),document.querySelector(`.session-resources`));
