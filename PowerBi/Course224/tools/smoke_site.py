@@ -133,8 +133,10 @@ async def smoke(base):
         assert 'Prompt' in (await page.locator('body').inner_text())
         events.append('ai_prompt_builder')
         await page.goto(base+'/week3/day7/web/index.html')
-        assert await page.locator('a[href="FINANCE_SCENARIO.html"]').count()==1
-        events.append('general_scenario_navigation')
+        await page.wait_for_url('**/week3/day7/web/PERFORMANCE_SCENARIO.html')
+        assert 'تحليل المبيعات عبر الزمن' in await page.locator('h1').inner_text()
+        assert not await page.locator('a[href*="FINANCE_SCENARIO"]').count()
+        events.append('day7_sales_only_navigation')
         # Full Concept Studio coverage: every concept must display and open a real lesson.
         # These three days were previously empty and would incorrectly show "0 concepts".
         for day,expected in [(8,5),(9,5),(10,6)]:

@@ -125,7 +125,6 @@ def basic_measures(stage):
     return {'FactSales':[{'name':n,'expression':e,'formatString':f} for n,e,f in base]}
 
 def produce_domain_guides(full):
-    web=ROOT/'week3/day7/web'
     folder=WORK/'domain_guides';folder.mkdir(parents=True,exist_ok=True)
     for role in d7.ROLES:
         name=role['name']
@@ -139,8 +138,7 @@ def produce_domain_guides(full):
 <div class="card"><h2>السؤال</h2><p>{html.escape(role["question"])}</p><p>استخدم Year Month وYear من DimDate. قارن 2026 مقابل 2025 الاصطناعية الموثقة، ولا تفترض وجود بيانات خارج الفترة.</p></div>
 <div class="card"><h2>التطبيق</h2><p>ابنِ أربع KPI Cards وLine Chart شهري وBar Chart وMatrix وSlicers؛ تحقق من الأرقام قبل التنسيق.</p><p>Fact/Domain: {role["table"]}. Measure: [{role["base"]}].</p></div>
 <h2>DAX Measures</h2>{lines}</main></body></html>'''
-        url=web/(name+'_SCENARIO.html');url.parent.mkdir(parents=True,exist_ok=True);url.write_text(body,encoding='utf-8')
-        shutil.copy2(url,folder/url.name)
+        (folder/(name+'_SCENARIO.html')).write_text(body,encoding='utf-8')
     return folder
 
 def day7_project(full):

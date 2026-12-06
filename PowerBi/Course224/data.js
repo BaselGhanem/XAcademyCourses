@@ -148,24 +148,30 @@ const DAYS = [
     date: `2026-12-01`,
     weekday: `الثلاثاء`,
     phase: `APPLY`,
-    title: `Four Domains, Four Decisions`,
-    titleAr: `أربعة مجالات وأربع قرارات`,
-    hook: `طبق مهارات التحليل على اسئلة من المبيعات والعمليات والمالية والموارد البشرية.`,
-    mission: `تعلّم مقارنة الأداء عبر الزمن باستخدام Measure صحيحة وDate Table. اختر حالة أعمال مناسبة لك من أربعة أمثلة قابلة للتعميم على تخصصات أخرى.`,
-    topics: [`Calendar Table`, `Filter Context over Dates`, `Previous Month`, `MoM Growth %`, `Previous Year`, `YoY Growth %`, `YTD`, `Non-additive Snapshot Metrics`, `KPI Cards`, `Line / Bar / Matrix`, `Source-based Validation`],
-    build: [`Open Nova.pbix from Day 06 and review the Context Lab and existing measures`, `Open Nova_Day07_START_PBIP.zip and open Nova.pbip in Power BI Desktop for the extended 2025 comparison and four-domain scenarios`, `Refresh and validate 160K original Jan–Apr 2026 sales plus 160K synthetic 2025 comparison records`, `Mark DimDate[Date] as the date table`, `Choose a domain scenario without selecting a named learner`, `Build 4 KPI Cards`, `Compare Previous Month and Previous Year within chosen period`, `Compute MoM, YoY and YTD where meaningful`, `Avoid summing Workforce snapshots across months`, `Build a trend, a bar chart and a matrix`, `Test Year / Year Month / domain filters`, `Validate one current and one comparison figure against Stage3 Expected Results`, `Save as PBIX from Power BI Desktop only after validation`],
-    challenge: `اختر سؤال أعمال في الأداء أو العمليات أو المالية أو الموارد البشرية. قدّم مقارنة زمنية صحيحة، ثم استنتاجًا وإجراءً مقترحًا. مصدر بيانات 2025 اصطناعي لغرض المقارنة.`,
-    deliverable: `تقرير تحليلي حسب السؤال المختار، مع PM / YoY / YTD عند ملاءمتها، وتحقق رقمي موثق. لا تُجمع لقطات Headcount عبر الزمن.`,
-    visualGuide: null, // Old illustration depicts four named trainees and is retired.
+    title: 'Sales Time Intelligence',
+    titleAr: 'تحليل المبيعات عبر الزمن',
+    hook: 'مبيعات أبريل ارتفعت عن مارس. طيب، شو صار مقارنة بأبريل من السنة الماضية؟',
+    mission: 'استخدم نفس مقياس الإيراد من اليوم السادس لفهم مبيعات الشهر السابق، ونفس الفترة من السنة السابقة، والإيراد من بداية السنة.',
+    topics: ['Date Table', 'Filter Context over Dates', 'Previous Month', 'MoM Growth %', 'Previous Year', 'YoY Growth %', 'YTD', 'Sales by Category and Branch', 'Source-based Validation'],
+    build: [
+      'Review [Total Revenue] and Filter Context from Day 06',
+      'Extract Nova_Day07_SALES_PBIP.zip, open Nova.pbip, and refresh',
+      'Check 160K original Jan–Apr 2026 sales and 160K synthetic Jan–Apr 2025 comparison rows',
+      'Mark DimDate[Date] as the date table',
+      'Select April 2026 and compare Revenue, Previous Month, Previous Year and YTD',
+      'Build a monthly trend, a sales-by-category bar chart and a branch matrix',
+      'Check that a Category or Branch filter still applies to the comparison measures',
+      'Clear Category and Branch filters and verify the April result against the reference CSV',
+      'Save as PBIX in Power BI Desktop after validation'
+    ],
+    challenge: 'حلل مبيعات أبريل 2026: ليش ممكن الإيراد يرتفع عن مارس ويكون أقل من أبريل 2025 بنفس الوقت؟ حدد فئة أو فرعا يستحق المتابعة ووضح السبب بالأرقام.',
+    deliverable: 'صفحة مبيعات واحدة فيها الإيراد وMoM وYoY وYTD، مع اتجاه شهري ومقارنة بالفئات والفروع.',
+    visualGuide: null,
     resources: [
-      { name: `Nova.pbix`, type: `PBIX`, url: `week3/day7/downloads/Nova.pbix`, note: `النسخة الأصلية من نهاية اليوم السادس، افتحها مباشرة في Power BI Desktop لمراجعة واستكمال التطبيق.` },
-      { name: `Day 07 - Universal Scenario Pack`, type: `ZIP`, url: `week3/day7/downloads/Day07_UNIVERSAL_SCENARIOS.zip`, note: `أربع حالات أعمال عامة، مشروع PBIP، وأمثلة DAX ونتائج متوقعة` },
-      { name: `Day 07 - PBIP Start Project`, type: `ZIP`, url: `week3/day7/downloads/Nova_Day07_START_PBIP.zip`, note: `مبيعات Day04 الأصلية بالكامل + بيانات 2025 الاصطناعية للمقارنة، مع Operations وFinance وWorkforce` },
-      { name: `Performance & Sales`, type: `WEB`, url: `week3/day7/web/PERFORMANCE_SCENARIO.html`, note: `إيراد ونمو وفئات وعملاء` },
-      { name: `Operations`, type: `WEB`, url: `week3/day7/web/OPERATIONS_SCENARIO.html`, note: `الطلبات والالتزام والدورة التشغيلية` },
-      { name: `Finance`, type: `WEB`, url: `week3/day7/web/FINANCE_SCENARIO.html`, note: `الميزانية والربحية وفروقات الأداء` },
-      { name: `Workforce`, type: `WEB`, url: `week3/day7/web/WORKFORCE_SCENARIO.html`, note: `Headcount وStaffing Gap كقيم Snapshot غير قابلة للجمع عبر الأشهر` },
-      { name: `Source-based Time Comparisons`, type: `Guide`, url: `datasets/STAGE3_TIME_VALIDATION.csv`, note: `قيم PM وYoY وYTD المحسوبة من المصدر لمقارنتها بDAX` }
+      { name: 'Nova · Day 07 Sales Starter', type: 'ZIP', url: 'week3/day7/downloads/Nova_Day07_SALES_PBIP.zip', note: 'مشروع مبيعات فقط. بيانات 2025 اصطناعية للتدريب على المقارنة.' },
+      { name: 'تمرين المبيعات ومعادلات DAX', type: 'WEB', url: 'week3/day7/web/PERFORMANCE_SCENARIO.html', note: 'تطبيق أبريل 2026، معادلات المقارنة، وتحدي للفئات والفروع.' },
+      { name: 'صفحة مفاهيم اليوم السابع', type: 'WEB', url: 'concepts/index.html?day=7', note: 'نفس قالب الأيام السابقة: بطاقات، أمثلة DAX، وأخطاء شائعة.' },
+      { name: 'نتائج المبيعات المرجعية', type: 'Guide', url: 'datasets/STAGE3_TIME_VALIDATION.csv', note: 'قارن الإيراد وMoM وYoY وYTD مع نتائج محسوبة من المصدر.' }
     ]
 
   },

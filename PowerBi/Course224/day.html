@@ -60,7 +60,7 @@
         <a class="day-quick-link" id="dayQuickMeasures" href="#day6MeasuresPanel" hidden>DAX Measures</a>
         <a class="day-quick-link" id="dayQuickCompare" href="#day4ComparisonSection" hidden>Merge vs Relationship</a>
         <a class="day-quick-link" href="#challengePanel">التحدي</a>
-        <a class="day-quick-link" href="concepts/">مكتبة المفاهيم <span aria-hidden="true">↗</span></a>
+        <a class="day-quick-link" id="dayConceptLink" href="concepts/">مكتبة المفاهيم <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
 
@@ -286,6 +286,7 @@ DIVIDE(
     const student = CourseProgress.isAuthenticated() ? CourseProgress.getProfile()?.name : null;
     const params = new URLSearchParams(location.search);
     const day = getDay(params.get('id') || 1);
+    if (day?.id === 7) document.getElementById('dayConceptLink').href = 'concepts/index.html?day=7';
 
     if (!student) {
       location.replace('login.html');
