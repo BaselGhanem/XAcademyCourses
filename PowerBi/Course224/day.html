@@ -665,7 +665,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
     if (day.id === 7) import("./day7-journey.js?v=1").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
-    if (day.id === 1) import("./guided-lesson.js?v=1").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=2").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     }
   </script>
 </body>
