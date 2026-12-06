@@ -5,17 +5,17 @@
     "1": {
       "path": "week1/day1/downloads/Day01_CONNECT_EVERYTHING.zip",
       "files": {
-        "00_COURSE_DATA_CONTRACT.txt": "2dd6985088ce92cb84d38396c3e12ccab9f5b979b69a801b1a3026ac9ec27648",
+        "00_COURSE_DATA_CONTRACT.txt": "2e4aa3c9c7fed3162b695a55844e2a261d3068b453364de0fc64e3a01213aad8",
         "00_UNIVERSAL_LEARNER_GUIDE.txt": "3ebc65ad30bafeec2865be85f33cfc039a9c88670fb60e8ce1eedfb66560f313",
         "Day01_CONNECT_EVERYTHING/00_DATASET_SCALE.txt": "61222885cbe5e0013c9073a64c04bd0084671a7f0fc24e1201298ce8638fc94d",
         "Day01_CONNECT_EVERYTHING/00_START_HERE.txt": "5b20641252660ed589e26888ff4602a8fee5e7326acf49c88c147b60cbd60fa5",
         "Day01_CONNECT_EVERYTHING/01_Nova_Product_Master.csv": "96fa2cf66c5c867fbff455b1b4e79b7c378c7b1e047666cc3ddf670623e3965c",
         "Day01_CONNECT_EVERYTHING/02_Nova_Sales_Transactions.csv": "ba0990b0d2033e39bef9b987bb54ec5e16cdcd6d15357c7b0178626d19077730",
         "Day01_CONNECT_EVERYTHING/03_Nova_Workforce_Snapshot.txt": "c609c0bb68d91ddb54632bed9359743b6445321d8a36189f89f26f0b3ed2a0cc",
-        "Day01_CONNECT_EVERYTHING/04_Nova_Budget_and_Targets.pdf": "b6a7c0f80134090dcb7e5e8ff274426363dc01a26c8d1e8319c4a29fd0c50651",
+        "Day01_CONNECT_EVERYTHING/04_Nova_Budget_and_Targets.pdf": "aad1f5574e94c01f2af73c4443eb851ef76b5494edd28c38923bce2ba626db31",
         "Day01_CONNECT_EVERYTHING/05_ETL_Quick_Reference.pdf": "a54017950b47d96c243f6eb9ab46d94eeb15d354f1dec683968b1c4084db7792",
-        "Day01_CONNECT_EVERYTHING/05_Nova_ETL_Reference.xlsx": "4ef9025c12b48adf3a5b3a89f0aedfb03b9ee7ae688530323ee32c3491ac0440",
-        "Day01_CONNECT_EVERYTHING/06_Nova_Day_01_Challenge.xlsx": "e7719701fdcc173388658c68652753ddcbca832049233af2f010bcc5c063ed6a",
+        "Day01_CONNECT_EVERYTHING/05_Nova_ETL_Reference.xlsx": "557615190ef6f19447011c2199d35384c0ce582c35d03d6f5c269c9e32400643",
+        "Day01_CONNECT_EVERYTHING/06_Nova_Day_01_Challenge.xlsx": "53ecee24c3d4b5b4c246104ae6348eb0370e6c04f81fa21a5e67efa037273b17",
         "Day01_CONNECT_EVERYTHING/web/Branch_Performance.html": "cf7de5060b26304e7b396867d0e1cd4f32b6aef84b1c1e3bca14140c313a28e8",
         "Day01_CONNECT_EVERYTHING/web/Nova_Company_Profile.html": "d72a35db4ae419207f6052e8d4a744f7b8f2d9680aa556722526c5fd83bc59d7"
       }
@@ -25,7 +25,7 @@
       "files": {
         "Day02_CLEAN_DATA/01_Nova_Branch_Daily_Performance_Dirty_LARGE.csv": "e6caaa06c35c8b84512753bcbd84f9d140835db4cec447f58c31fb3d066344ea",
         "Day02_CLEAN_DATA/02_Nova_Customer_Master_Dirty_LARGE.csv": "c1e527732831b58e142800a5f2ea215a41583a42d62f7a6651e3604c3ba136a4",
-        "Day02_CLEAN_DATA/03_Nova_Cleaning_Checklist.xlsx": "9df6015ae6a9dcf22d9224570818964840362e1b79151442d4ac03d6e6c45deb"
+        "Day02_CLEAN_DATA/03_Nova_Cleaning_Checklist.xlsx": "969ae4adae70a443cf75acefc97366776b430989929fe989a2b7ac6caa58cf5a"
       }
     },
     "3": {
@@ -34,7 +34,7 @@
         "Day03_STOP_COPYING_FILES/02_Nova_Branch_Master.csv": "776695c24ed50b4eb413e607241925c151c6f7abfc98220fa56e274301810be3",
         "Day03_STOP_COPYING_FILES/03_Nova_Customer_Master.csv": "a78420516c03dfb7007124748a01308ec6363e4ede7f93b5713cf75eb550dec0",
         "Day03_STOP_COPYING_FILES/04_Nova_Product_Master.csv": "96fa2cf66c5c867fbff455b1b4e79b7c378c7b1e047666cc3ddf670623e3965c",
-        "Day03_STOP_COPYING_FILES/05_Nova_Automation_Challenge.xlsx": "c77532cd33882b8928021d21db5e8683663f7f9930212703ae25e96d1e3534d7",
+        "Day03_STOP_COPYING_FILES/05_Nova_Automation_Challenge.xlsx": "be17d3db9ce4de7e01cee7c6c662cc9489ab65bbdf5c6c0c2c55055f3e747644",
         "Day03_STOP_COPYING_FILES/Monthly_Sales/Nova_Sales_2026-01_January.csv": "14b29da5063de1e9e12dc6277d522dca89a743c627fa80a83fddbfd363d9810a",
         "Day03_STOP_COPYING_FILES/Monthly_Sales/Nova_Sales_2026-02_February.csv": "78178343b14757b9b079fe925ca3e0133ec16083268d3ef4c00489b0e48185c9",
         "Day03_STOP_COPYING_FILES/Monthly_Sales/Nova_Sales_2026-03_March.csv": "414d930ab0b90db049fae4e57539bbc3b73c84539ddc861f9868e0c82d81ac5d",
@@ -44,18 +44,18 @@
     "4": {
       "path": "week2/day4/downloads/Day04_MODEL_THE_BUSINESS.zip",
       "files": {
-        "01_REVIEW_MERGE/01_Sales_Sample.xlsx": "48e069785ce16723717cb9487daa5012a053ea6a81ac8d8fc2e303fe25dce1ea",
-        "01_REVIEW_MERGE/02_Product_Master.xlsx": "8a55dc37f4da4e97f93886b2744590765be9586df12c70ea480e4188e58af52c",
-        "02_REVIEW_APPEND/Sales_February.xlsx": "4fdfe25dcc0b0aca16fe2354dbec0bfd7c4ccbb2076d2db3c034d102d6ca6143",
-        "02_REVIEW_APPEND/Sales_January.xlsx": "1b1b1e6807ca5fd600402e0866d5c8f8dcf2c4cddc21323e2f8b916c2200155b",
-        "02_REVIEW_APPEND/Sales_March.xlsx": "a22bcbba306f4bad83b4ec687880192142fd758a15dc335d6ffef6ad5f998e6a",
-        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Apr.xlsx": "9bf851769784ac6ad9975f3e60197350f655c4a668c85509a6f5ae3bc476cd43",
-        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Feb.xlsx": "4bc20ae4a352068b18b8d4abf66f76092a0d786374fc31d4c3f53c8b99ff0fca",
-        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Jan.xlsx": "6c155f5ab2e70552455f04599bf56b6fe0c1a5332ebb91ef47f48706caf09847",
-        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Mar.xlsx": "aacecf88c34d581eac23df90b46b053eb7fdb984142f0f6c7d291eca2dc858cb",
-        "03_REVIEW_FOLDER/NEW_MONTH_TO_DROP_AFTER_BUILD/Sales_May.xlsx": "747339aefd9335573a6c08e361e8a6c34ff8b4bd4a358d4f863fa91d500d2b38",
-        "04_MODEL_LAB/Nova_Day04_Model_Lab.xlsx": "5facc10f59497365bdc562b5d4be38147bd4a9988eca5c9169b04788afa237d6",
-        "05_Day04_Model_Checklist.xlsx": "9c8fbd1ca9723475d04ac60a1398ae4f7d65ed4977193a506230dfecb27e4196"
+        "01_REVIEW_MERGE/01_Sales_Sample.xlsx": "920f58fc68fc370b562df587f8f7fb51cecdbe3345ce509e830cb247767eb734",
+        "01_REVIEW_MERGE/02_Product_Master.xlsx": "bba80754f247a0aa06d7c701c21bf102dd535d72c854ec97118f1c2f5df7ec84",
+        "02_REVIEW_APPEND/Sales_February.xlsx": "7673f1cf4d929471d139c0e5999d1261ab6e93aebd7d299fa0f81b7e60226296",
+        "02_REVIEW_APPEND/Sales_January.xlsx": "81ff72b6cc29bdc48441f6c031d99f6f9ddda5f72a5990ca3fa9efc0a84f3054",
+        "02_REVIEW_APPEND/Sales_March.xlsx": "0a562999628691a75666a76fa2ab81e49002dc5c4ab4c70d4ea0d18c4698f1a1",
+        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Apr.xlsx": "f36d757c1377b9738afcbe2f408bc22c7f9cbd55ebb440c6b3d8603ebc3939f8",
+        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Feb.xlsx": "09a6e598c39a8292c9e3758b18788773d02370fb7f31f0bb7546f20a4ba46c4d",
+        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Jan.xlsx": "9d6b31d16846e68dcdd7f08884ce986f186cad272677c8c0ba4c3b95f95502ec",
+        "03_REVIEW_FOLDER/Monthly_Sales_Excel/Sales_Mar.xlsx": "2239603aef53b535a512132faf002f8211b66fb1e862176bb8894fe6be6d6494",
+        "03_REVIEW_FOLDER/NEW_MONTH_TO_DROP_AFTER_BUILD/Sales_May.xlsx": "846a85012d147413f1c549fbc3cf263f5eacc86eae93f7c9a0f7973277004422",
+        "04_MODEL_LAB/Nova_Day04_Model_Lab.xlsx": "63101b3268e384937d3b180988c08c3a00097603cc8ffbb7ad2d9439f73d6d40",
+        "05_Day04_Model_Checklist.xlsx": "4d14ba2fe23fc1e66c19a0e921089fa9034025f7ff824f7e515c722de90ab153"
       }
     }
   }
