@@ -1,10 +1,6 @@
-# Optional Domain-Based DAX Examples
+# Optional Nova Sales DAX example
 
-Unexecuted references; **not** Desktop-tested. Compile in the installed Power BI Desktop and check native-value parity before sharing with learners.
+- [01_PERFORMANCE_SALES_BAR.dax](01_PERFORMANCE_SALES_BAR.dax): a Top 5 category revenue bar using [Total Revenue] and DimProduct[Category].
+- For branch-level analysis, use DimBranch[Branch Name] and test the result under the same date and category filters. For time-based visuals, use DimDate[Year Month] sorted by Year Month Sort.
 
-- `01_PERFORMANCE_SALES_BAR.dax` - [Total Revenue], DimProduct[Category].
-- `02_OPERATIONS_RING.dax` - [On Time %], [Completed Orders].
-- `03_FINANCE_BULLET.dax` - [Budget Achievement %].
-- `04_WORKFORCE_DIVERGING.dax` - [Staffing Gap], DimDepartment[Department].
-
-Always verify filter context, HTML Content visual compatibility, empty/negative cases, static-first accessibility, smaller viewport and no clipping. Finance thresholds shown in examples are instructional, not approved financial policy. Workforce is a last-snapshot metric.
+This sample is not Desktop-tested. Check values against native visuals with identical filters, including zeros, blanks, ties, smaller layouts and static rendering without animation.

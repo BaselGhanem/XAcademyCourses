@@ -4,7 +4,7 @@
   if (!$("previewStage") || !$("step0")) return;
   const config = [
     [
-      {title:"شو بدك تعرف من البيانات؟",sub:"اختار مثال من مجالك أو اكتب السؤال الإداري بطريقتك",ids:["business"],extra:"roles"},
+      {title:"شو بدك تعرف من البيانات؟",sub:"اختار مثال من مبيعات Nova أو اكتب سؤال مبيعات بطريقتك",ids:["business"],extra:"roles"},
       {title:"على أي بيانات رح يعتمد الرسم؟",sub:"استخدم أسماء الـMeasures والحقول الموجودة فعليا داخل الـModel",ids:["measures","dimension"]},
       {title:"كيف بدك تقرأ النتائج؟",sub:"حدد الفترة والوحدة وإذا في مقارنة مع هدف أو موازنة",ids:["period","unit","compare"]}
     ],
@@ -68,7 +68,7 @@
         if(roles){
           const samples=document.createElement("details");
           samples.className="typeform-help";
-          samples.innerHTML="<summary>اختار مثال جاهز من مجالك <span>↗</span></summary>";
+          samples.innerHTML="<summary>اختار مثال جاهز من مبيعات Nova <span>↗</span></summary>";
           const previous=roles.previousElementSibling;
           if(previous&&previous.classList.contains("note"))samples.appendChild(previous);
           const label=roles.previousElementSibling;

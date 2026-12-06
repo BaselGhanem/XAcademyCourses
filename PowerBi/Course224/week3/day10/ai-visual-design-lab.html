@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091218">
-<meta name="description" content="Day 10 AI Visual Design Lab - build precise Power BI HTML visual prompts with 20 live effects, chart previews and domain-based templates">
+<meta name="description" content="Day 10 AI Visual Design Lab - build precise Power BI HTML visual prompts with 20 live effects, chart previews and Nova Sales templates">
 <title>AI Visual Design Lab · Day 10 | X Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,7 +253,7 @@ small.tip{color:var(--soft);font-size:11px}
 <h1>ما تكتفي بالـVisual الجاهز<br><em>انت وجّه الذكاء الاصطناعي</em></h1>
 <p>حوّل أي فكرة تحليلية مناسبة إلى HTML Visual بتصميم احترافي. انت بتحدد البيانات، نوع الرسم، الأبعاد، الألوان، الحركة والتفاعل. والـAI بكتب الكود بناء على مواصفاتك، مش بناء على تخميناته.</p>
 <div class="hero-ctas"><a class="primary" href="#studio">ابدأ تصميم الـPrompt <span aria-hidden="true">←</span></a><a class="secondary" href="#principles">قبل ما تبدأ: القواعد الذهبية</a></div>
-<div class="stats"><div class="stat"><b>20</b><small>Visual Effects</small></div><div class="stat"><b>19</b><small>Chart Types</small></div><div class="stat"><b>4</b><small>Role Presets</small></div><div class="stat"><b>1</b><small>Prompt جاهز للنسخ</small></div></div>
+<div class="stats"><div class="stat"><b>20</b><small>Visual Effects</small></div><div class="stat"><b>19</b><small>Chart Types</small></div><div class="stat"><b>4</b><small>Sales Presets</small></div><div class="stat"><b>1</b><small>Prompt جاهز للنسخ</small></div></div>
 </div>
 <div class="hero-demo" aria-hidden="true"><div class="mock-bar"><span class="en">NOVA / EXECUTIVE INTELLIGENCE</span><span class="mock-dot"></span></div><div class="mock-card"><div class="mock-top"><span>SALES PERFORMANCE</span><span class="en">LIVE DESIGN CONCEPT</span></div><div class="mock-value">$842,500 <small>↗ +12.8%</small></div><div class="mini-bars"><i style="--h:39%"></i><i style="--h:62%"></i><i style="--h:49%"></i><i style="--h:78%"></i><i style="--h:68%"></i><i style="--h:91%"></i></div><div class="mock-bottom"><span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span></div></div><div class="mock-glow"></div></div>
 </div></section>
@@ -262,7 +262,7 @@ small.tip{color:var(--soft);font-size:11px}
  <a href="prompt-anatomy.html"><strong>02 · LEARN</strong><small>Prompt Anatomy</small></a>
  <a href="#studio"><strong>03 · CREATE</strong><small>AI Prompt Builder</small></a>
  <a href="#repairMode"><strong>04 · VALIDATE</strong><small>Visual Rescue Mode</small></a>
- <a href="student-missions.html"><strong>05 · APPLY</strong><small>Personal Missions</small></a>
+ <a href="student-missions.html"><strong>05 · APPLY</strong><small>Sales Missions</small></a>
 </nav></div>
 <section class="section" id="studio"><div class="wrap">
 <div class="section-head"><div><span class="kicker">THE DESIGN WORKBENCH</span><h2>ابنِ الـPrompt خطوة بخطوة</h2><p>اختار، جرّب، راجع المعاينة، وانسخ وصف جاهز ومفصل للـAI</p></div><button class="secondary" type="button" id="resetButton">↺ بدء من جديد</button></div>
@@ -277,17 +277,17 @@ small.tip{color:var(--soft);font-size:11px}
 </div>
 <section class="step-panel" id="step0" role="tabpanel" aria-labelledby="tab0">
 <h3>01 - اشرح للـAI شو بدك تحلل</h3><p>أهم خطوة. لا تبدأ بالحركة قبل ما تحدد السؤال والبيانات الصحيحة</p>
-<div class="group-label">أمثلة جاهزة حسب مجال المتدرب</div>
+<div class="group-label">أمثلة جاهزة من مبيعات Nova</div>
 <div class="note" style="margin:11px 0">كيف تجيب أسماء الحقول الصحيحة؟ افتح <b>Data / Fields Pane</b> داخل Power BI، وانسخ اسم الـMeasure كما هو (مثال <span dir="ltr">[Total Revenue]</span>) واسم العمود مع اسم الجدول (مثال <span dir="ltr">DimProduct[Category]</span>). أسماء الـMeasures تحت أي جدول ما بتغير طريقة استخدامها داخل Measure.</div><div class="presets" id="rolePresets">
-<button class="preset" type="button" data-role="sales">Performance / Sales</button><button class="preset" type="button" data-role="ops">Operations</button><button class="preset" type="button" data-role="finance">Finance</button><button class="preset" type="button" data-role="workforce">Workforce</button>
+<button class="preset" type="button" data-role="performance">إيراد الفئات</button><button class="preset" type="button" data-role="branches">أداء الفروع</button><button class="preset" type="button" data-role="trend">اتجاه الإيراد</button><button class="preset" type="button" data-role="customers">عملاء الفروع</button>
 </div>
 <div class="fields">
 <div class="field span2"><label for="business">السؤال الإداري المطلوب من الـVisual *</label><textarea id="business" placeholder="مثال: أي فئة منتجات تحقق أعلى مبيعات؟" data-prompt></textarea></div>
 <div class="field"><label for="measures">الـMeasures الموجودة فعليا *</label><textarea id="measures" dir="ltr" placeholder="[Total Revenue], [Revenue YoY %]" data-prompt></textarea><span class="hint">اكتب أسماء الـMeasures، وإذا كتبت Total Revenue لحالها رح نجهزها بالـPrompt على شكل [Total Revenue]. راجع أسماءها من Power BI</span></div>
 <div class="field"><label for="dimension">Dimension / Axis</label><textarea id="dimension" dir="ltr" placeholder="DimProduct[Category] - verify exact name" data-prompt></textarea><span class="hint">للبطاقات الفردية ممكن تتركه فاضي</span></div>
-<div class="field"><label for="period">مستوى الوقت / Grain</label><select id="period" data-prompt><option value="Respect current slicer and filter context">حسب Slicers الحالية</option><option value="Daily, with a continuous date axis">يومي</option><option value="Month over month, chronological sorting">شهري</option><option value="Year over year">سنوي</option><option value="Latest available snapshot only; never sum headcount snapshots">آخر Snapshot فقط</option></select></div>
+<div class="field"><label for="period">مستوى الوقت / Grain</label><select id="period" data-prompt><option value="Respect current slicer and filter context">حسب Slicers الحالية</option><option value="Daily, with a continuous date axis">يومي</option><option value="Month over month, chronological sorting">شهري</option><option value="Year over year">سنوي</option></select></div>
 <div class="field"><label for="unit">الوحدة والتنسيق</label><select id="unit" data-prompt><option value="Automatic based on measures">تلقائي</option><option value="JOD currency, 2 decimals">دينار أردني JOD</option><option value="Percentage, 1 decimal place">نسبة مئوية %</option><option value="Whole number with thousands separator">عدد صحيح</option><option value="Compact numbers: K/M">مختصر K / M</option></select></div>
-<div class="field span2"><label for="compare">المرجع أو المقارنة</label><input id="compare" type="text" placeholder="مثال: Previous Year / Budget / Planned Headcount" data-prompt></div>
+<div class="field span2"><label for="compare">المرجع أو المقارنة</label><input id="compare" type="text" placeholder="مثال: Previous Year / Previous Month / Selected Period" data-prompt></div>
 </div></section>
 
 <section class="step-panel" id="step1" role="tabpanel" aria-labelledby="tab1" hidden>
@@ -420,12 +420,7 @@ var effects=[
 ["Bar Growth","نمو الأعمدة","grow"],["Segment Reveal","ظهور القطع","segments"]
 ];
 var selectedEffect=0,currentStep=0,referenceName="",referenceURL="",suppressSave=false,qaPreview=false;
-var profiles={
- sales:{business:"أي Category تحقق أعلى إيراد، وكيف يتغير الأداء مع الفلاتر؟",measures:"[Total Revenue], [Revenue YoY %]",dimension:"DimProduct[Category] - VERIFY EXACT FIELD",compare:"Previous Year",chart:"Horizontal Bar Chart",unit:"JOD currency, 2 decimals"},
- ops:{business:"أي منطقة تسجل أضعف نسبة التزام بالمواعيد؟",measures:"[On Time %], [Completed Orders]",dimension:"VERIFY: Region field from operations model",compare:"Completed Orders",chart:"Progress Ring",unit:"Percentage, 1 decimal place"},
- finance:{business:"كيف يقارن الأداء المالي بالموازنة، وأين يوجد أكبر انحراف؟",measures:"[Operating Profit], [Budget Achievement %]",dimension:"VERIFY: Branch or Department field",compare:"Budget",chart:"Bullet Chart",unit:"JOD currency, 2 decimals"},
- workforce:{business:"وين أكبر فجوة بين التوظيف الفعلي والمخطط حسب القسم؟",measures:"[Staffing Gap], [Staffing Coverage %]",dimension:"VERIFY: Department field from workforce model",compare:"Planned Headcount",chart:"Diverging Bar Chart",unit:"Whole number with thousands separator"}
-};
+var profiles={"performance": {"business": "أي فئة تحقق أعلى إيراد تحت الفلاتر الحالية؟", "measures": "[Total Revenue]", "dimension": "DimProduct[Category]", "compare": "Previous Year", "chart": "Horizontal Bar Chart", "unit": "JOD currency, 2 decimals"}, "branches": {"business": "أي فروع تحتاج متابعة بسبب تراجع الإيراد؟", "measures": "[Total Revenue], [Revenue YoY %]", "dimension": "DimBranch[Branch Name]", "compare": "Same Month Previous Year", "chart": "Diverging Bar Chart", "unit": "Percentage, 1 decimal place"}, "trend": {"business": "أي شهر سجّل أكبر تغير بإيراد المبيعات؟", "measures": "[Total Revenue], [Revenue MoM %]", "dimension": "DimDate[Year Month]", "compare": "Previous Month", "chart": "Line Chart", "unit": "JOD currency, 2 decimals"}, "customers": {"business": "أي فرع وصل لأكبر عدد من العملاء ضمن الفترة؟", "measures": "[Customers], [Transactions]", "dimension": "DimBranch[Branch Name]", "compare": "Selected Period", "chart": "Column Chart", "unit": "Whole number with thousands separator"}};
 function v(id){var el=$(id);return el.type==="checkbox"?el.checked:el.value.trim();}
 function toast(message){var t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(function(){t.classList.remove("show");},2700);}
 function selectStep(n){currentStep=Math.max(0,Math.min(3,n));for(var i=0;i<4;i++){var active=i===currentStep;$("step"+i).hidden=!active;$("tab"+i).setAttribute("aria-selected",String(active));} $("stepCounter").textContent="الخطوة "+(currentStep+1)+" من 4";$("prevStep").disabled=currentStep===0;$("nextStep").textContent=currentStep===3?"شوف الـPrompt ↓":"التالي ←"; }
@@ -626,7 +621,7 @@ function repairPrompt(){
  "2. For positive-only horizontal bars, the max must render as 100% track width; 900K vs 1M = 90%. Check MAXX, DIVIDE, left/width styles, CSS clipping and z-index.",
  "3. Temporarily disable ALL animations and transforms. If visibility returns, fix CSS using static always-visible bars and animate only decorative layers.",
  "4. Make data visibility independent of keyframes, CSS animation fill modes, hover and JavaScript.",
- "5. Check CSS flex/min-height, overflow, label and header budget at small canvas height; do not silently remove categories.",
+ "5. Check CSS flex/min-height, overflow, label and header space at small canvas height; do not silently remove categories.",
  "6. Preserve existing filter context, real zeros, negative values, sorting and true blanks.",
  "7. Verify the HTML Content edition restrictions. Native visual interaction must not be claimed without verified support.",
  "",
@@ -653,14 +648,14 @@ $("removeReference").addEventListener("click",removeReference);
 $("referenceDrop").addEventListener("dragover",function(e){e.preventDefault();this.classList.add("drag");});
 $("referenceDrop").addEventListener("dragleave",function(){this.classList.remove("drag");});
 $("referenceDrop").addEventListener("drop",function(e){e.preventDefault();this.classList.remove("drag");readReference(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]);});
-try{var saved=JSON.parse(localStorage.getItem("day10_nova_visual_lab_v1")||"null");if(saved&&typeof saved==="object"){suppressSave=true;document.querySelectorAll("[data-prompt]").forEach(function(e){if(Object.prototype.hasOwnProperty.call(saved,e.id)){if(e.type==="checkbox")e.checked=!!saved[e.id];else e.value=String(saved[e.id]);}});selectedEffect=Number.isInteger(saved.effect)&&saved.effect>=0&&saved.effect<effects.length?saved.effect:0;document.querySelectorAll(".fx-option").forEach(function(x){x.setAttribute("aria-pressed",String(Number(x.dataset.effect)===selectedEffect));});suppressSave=false;}}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem("day10_nova_visual_lab_v1")||"null");if(saved&&typeof saved==="object"&&!/On Time %|Completed Orders|Operating Profit|Budget Achievement|Staffing Gap|Staffing Coverage|Planned Headcount|DimDepartment|workforce model|operations model/i.test([saved.measures,saved.dimension,saved.compare].join(" "))){suppressSave=true;document.querySelectorAll("[data-prompt]").forEach(function(e){if(Object.prototype.hasOwnProperty.call(saved,e.id)){if(e.type==="checkbox")e.checked=!!saved[e.id];else e.value=String(saved[e.id]);}});selectedEffect=Number.isInteger(saved.effect)&&saved.effect>=0&&saved.effect<effects.length?saved.effect:0;document.querySelectorAll(".fx-option").forEach(function(x){x.setAttribute("aria-pressed",String(Number(x.dataset.effect)===selectedEffect));});suppressSave=false;}}catch(e){}
 window.addEventListener("beforeunload",function(){if(referenceURL)URL.revokeObjectURL(referenceURL);});
 // Contextual help for the highest-impact prompt decisions.
 var helpTexts={
  business:["حدد السؤال الإداري، مش مجرد اسم الرسم.","مثال: Which category has highest revenue?"],
  measures:["اكتب أسماء الـMeasures الحالية. بدونهم الـAI ممكن يخمن حسابات غلط.","مثال: [Total Revenue], [Revenue YoY %]"],
  dimension:["Dimension بتحدد تجميع البيانات؛ انسخ الاسم الدقيق من Model Pane.","مثال: DimProduct[Category]"],
- period:["هل النتيجة شهرية أم يومية أم آخر Snapshot؟","مثال: Latest monthly workforce snapshot only"],
+ period:["هل المبيعات شهرية، يومية أو ضمن الفترة المختارة؟","مثال: Monthly sales by DimDate[Year Month]"],
  chart:["اختيار نوع الرسم يعتمد على السؤال وعدد الفئات.","مثال: Horizontal Bar لعرض ترتيب Categories"],
  topN:["إذا الصفحة صغيرة، تقليل الفئات أفضل من قص النصوص أو تصغيرها كثيرا.","مثال: 474x271 -> Top 5 rather than Top 8"],
  sort:["TOPN لوحدها ما بتضمن عرض الصفوف بنفس الترتيب؛ لازم ترتيب CONCATENATEX أيضا.","مثال: Revenue DESC, Category ASC"],
@@ -687,6 +682,6 @@ Object.keys(helpTexts).forEach(function(id){
 selectStep(0);update();
 })();
 </script>
-<script src="./ai-visual-design-lab-live.js?v=20261013e"></script>
+<script src="./ai-visual-design-lab-live.js?v=20261206-sales"></script>
 </body>
 </html>

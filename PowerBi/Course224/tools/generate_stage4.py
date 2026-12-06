@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""Regenerate generic Day08–10 Power BI project labs and a source-aware Capstone.
+"""Regenerate sales-only Day08–10 Power BI project labs and the Nova Sales Capstone.
 
 Projects are PBIP (static source); they are not Desktop-validated PBIX files.
 """
 from __future__ import annotations
-import csv, hashlib, io, json, shutil, zipfile
+import hashlib, json, shutil, zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 ROOT=Path(__file__).resolve().parents[1]
-START=ROOT/'week3/day7/downloads/Nova_Day07_START_PBIP.zip'
+START=ROOT/'week3/day7/downloads/Nova_Day07_SALES_PBIP.zip'
 OUTPUTS={
     8:ROOT/'week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip',
     9:ROOT/'week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip',
    10:ROOT/'week3/day10/downloads/Day10_CAPSTONE.zip'
 }
-PROJECT_NAME='Nova'
+SALES_TABLES={'FactSales','DimDate','DimBranch','DimProduct','DimCustomer'}
 PAGE_ROOT=Path('Nova.Report/definition/pages')
 STEPS={
 8:('DESIGN','Report Experience',[
   'DAY 08 - REPORT DESIGN / X ACADEMY',
-  'Use the same 9-table Day07 domain-neutral model, including 160K original Jan–Apr 2026 sales.',
-  'Choose one validated domain question. Audit two visuals: Keep / Change / Remove.',
+  'Use the same 5-table Day07 Sales model, including 160K original Jan–Apr 2026 sales.',
+  'Choose one Sales question: which branch or category drives the change in revenue? Audit two visuals.',
   'Build clear KPI hierarchy, align whitespace, make a useful report-page tooltip.',
   'Create a Drillthrough detail page and explain how to return to the overview.',
   'Add Page Navigation and test filters under the same user selection.',
@@ -30,19 +30,19 @@ STEPS={
 9:('CONTROL','Advanced Interactivity',[
   'DAY 09 - ADVANCED INTERACTIVITY / X ACADEMY',
   'Continue from the validated Day08 model (same Day07 full-grain data).',
-  'Audit Visual / Page / Report filters; do not filter unrelated facts blindly.',
+  'Audit Visual / Page / Report filters with Sales by Branch, Region or Category.',
   'Sync a DimDate slicer on two pages; document exactly which pages it affects.',
   'Build a Show/Hide filter panel with Bookmarks: Display ON, Data OFF.',
-  'Create a Field Parameter using columns confirmed in your selected domain.',
+  'Create a Field Parameter from DimBranch[Region], DimBranch[Branch Name] and DimProduct[Category].',
   'Add an accurate Dynamic Title; test single and multiple selections.',
   'Test all interactions with filters preserved and log results in the QA sheet.',
   'Interactive buttons/parameters are classroom tasks, not pre-built promises.'
 ]),
 10:('CAPSTONE','From Data to Decision',[
   'DAY 10 - CAPSTONE / X ACADEMY',
-  'Complete one continuous business case, any chosen professional domain.',
+  'Complete the Nova Sales case: choose a branch, category or revenue trend that supports a sales decision.',
   'Required: 1 business decision, correct model, 4 KPIs, trend and 2 diagnostic visuals.',
-  'Required: DAX validated with expected source outcomes, working drillthrough or tooltip.',
+  'Required: validate Sales DAX directly against transactions; add a working drillthrough or tooltip.',
   'Required: 2 usable slicers, one controlled interaction and documented data limitations.',
   'Evidence: PBIX after Desktop QA, screenshots, numerical checks and insight/action.',
   'Optional extension: one AI-assisted HTML/SVG visual. Must match a native visual.',
@@ -92,13 +92,15 @@ def source_signature(project):
     tables={t['name']:t for t in obj['model']['tables']}
     # Reused model must preserve BOTH data partitions and DAX; compare full model checksum.
     sha=hashlib.sha256(p.read_bytes()).hexdigest()
-    assert set(tables)=={'FactSales','DimDate','DimBranch','DimProduct','DimCustomer','DimDepartment',
-                         'FactOperations','FactFinance','FactWorkforce'}
-    assert len(obj['model']['relationships'])==11
+    assert set(tables)==SALES_TABLES
+    assert {r['toTable'] for r in obj['model']['relationships']}==SALES_TABLES-{'FactSales'}
+    assert len(obj['model']['relationships'])==4
+    assert all(r['fromTable']=='FactSales' and r['crossFilteringBehavior']=='oneDirection'
+               for r in obj['model']['relationships'])
     return sha
 def make_capstone_pack(folder,out):
     from pathlib import Path
-    # Universal deliverables: no learner names, no assumed specialty.
+    # Package the sales project plus the existing assessment and QA resources.
     guide=ROOT/'week3/day10/CAPSTONE_GUIDE.md'
     rubric=ROOT/'week3/day10/CAPSTONE_RUBRIC.csv'
     qa=ROOT/'week3/day10/CAPSTONE_QA_CHECKLIST.md'
@@ -107,12 +109,12 @@ def make_capstone_pack(folder,out):
     stage.mkdir()
     shutil.copy2(out,stage/'01_CAPSTONE_START_PBIP.zip')
     for p in (guide,rubric,qa): shutil.copy2(p,stage/p.name)
-    # Domain examples are already available via the Day07 website; no TXT handout needed.
+    # No legacy domain samples or separate answer files in the learner bundle.
     pack_dir(stage,OUTPUTS[10])
 def main():
     assert START.is_file(),START
     manifest={'source':str(START.relative_to(ROOT)),'source_sha256':hashlib.sha256(START.read_bytes()).hexdigest(),
-              'days':{},'desktop_tested':False,'date':'2026-11-02'}
+              'scope':'sales-only','days':{},'desktop_tested':False,'date':'2026-12-06'}
     with TemporaryDirectory(prefix='course224_stage4_') as t:
         work=Path(t)
         for day in (8,9,10):

@@ -1,44 +1,74 @@
 #!/usr/bin/env python3
-"""Validate all Stage4 packages and the shared 9-table semantic model, no Desktop claims."""
+"""Validate Stage4 packages and byte-identical Day07 Sales model, no Desktop claims."""
 import json,zipfile,hashlib,io,csv,re,subprocess
 from pathlib import Path
-from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
-REPO=ROOT.parents[1]
 manifest=json.loads((ROOT/'datasets/STAGE4_BUILD_MANIFEST.json').read_text(encoding='utf-8'))
-assert len(manifest['days'])==3 and manifest['desktop_tested'] is False
-models=[]
+assert set(manifest['days'])=={'8','9','10'} and manifest['desktop_tested'] is False
+assert manifest['scope']=='sales-only'
+sales_tables={'FactSales','DimDate','DimBranch','DimProduct','DimCustomer'}
+model_path='Nova.SemanticModel/model.bim'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+start=ROOT/'week3/day7/downloads/Nova_Day07_SALES_PBIP.zip'
+assert manifest['source']==str(start.relative_to(ROOT))
+assert manifest['source_sha256']==sha(start.read_bytes())
+with zipfile.ZipFile(start) as z:
+    source_model=z.read(model_path)
+    source_pages=set(json.loads(z.read('Nova.Report/definition/pages/pages.json'))['pageOrder'])
+    source_measures={
+        m['name'] for t in json.loads(source_model)['model']['tables']
+        if t['name']=='FactSales' for m in t['measures']
+    }
+    assert {'Total Revenue','Transactions','Customers','Total Quantity','Revenue MoM %',
+            'Revenue YoY %','Revenue YTD'}.issubset(source_measures)
+excluded_names={'source_time_reference.csv','expected_results.csv','stage3_expected_results.csv',
+                'stage3_time_validation.csv','03_expected_results.csv'}
+forbidden=re.compile(rb'\b(?:FactOperations|FactFinance|FactWorkforce|DimDepartment|workforce|Operations|Finance|Planned Headcount|Staffing Gap|Budget Achievement)\b',re.I)
+def validate_names(archive):
+    files={Path(n).name.lower() for n in archive.namelist()}
+    assert files.isdisjoint(excluded_names),files&excluded_names
+
 for day,info in manifest['days'].items():
     archive=ROOT/info['file']
     assert archive.is_file()
     assert hashlib.sha256(archive.read_bytes()).hexdigest()==info['archive_sha256']
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-        model=json.loads(z.read('Nova.SemanticModel/model.bim'))
-        names={t['name'] for t in model['model']['tables']}
-        assert names=={'FactSales','DimDate','DimBranch','DimProduct','DimCustomer',
-                       'DimDepartment','FactOperations','FactFinance','FactWorkforce'}
-        assert len(model['model']['relationships'])==11
-        assert hashlib.sha256(z.read('Nova.SemanticModel/model.bim')).hexdigest()==info['model_sha256']
+        validate_names(z)
+        packed_model=z.read(model_path)
+        assert packed_model==source_model, f'Day {day} model differs from Day07 Sales'
+        model=json.loads(packed_model)['model']
+        names={t['name'] for t in model['tables']}
+        assert names==sales_tables
+        assert len(model['relationships'])==4
+        assert {r['toTable'] for r in model['relationships']}==sales_tables-{'FactSales'}
+        assert all(r['fromTable']=='FactSales' and r['crossFilteringBehavior']=='oneDirection'
+                   for r in model['relationships'])
+        assert sha(packed_model)==info['model_sha256']
         meta=json.loads(z.read('Nova.Report/definition/pages/pages.json'))
-        assert 'stage'+day in meta['pageOrder']
+        assert set(meta['pageOrder'])==source_pages|{'stage'+day}
+        for n in z.namelist():
+            if n.startswith('Nova.Report/') and n.endswith('.json'):
+                assert not forbidden.search(z.read(n)),(day,n)
         assert meta['activePageName']=='stage'+day
         assert 'Nova.pbip' in z.namelist()
         assert not any(n.lower().endswith('.txt') for n in z.namelist()), f'Day {day} includes instructional TXT'
         assert not any(n.lower().endswith('.pbix') for n in z.namelist())
         pages=[n for n in z.namelist() if n.endswith('/page.json')]
         assert len(pages)>=2
-        models.append(info['model_sha256'])
-assert len(set(models))==1,'Day8-10 semantic model must be byte-identical'
 cap=ROOT/'week3/day10/downloads/Day10_CAPSTONE.zip'
 with zipfile.ZipFile(cap) as z:
     assert z.testzip() is None
     assert {'01_CAPSTONE_START_PBIP.zip','CAPSTONE_GUIDE.md','CAPSTONE_RUBRIC.csv',
             'CAPSTONE_QA_CHECKLIST.md'}.issubset(set(z.namelist()))
-    assert 'SOURCE_TIME_REFERENCE.csv' not in z.namelist()
+    validate_names(z)
     assert not any(name.lower().endswith('.txt') for name in z.namelist()), 'Day10 capstone bundle includes instructional TXT'
-    with zipfile.ZipFile(io.BytesIO(z.read('01_CAPSTONE_START_PBIP.zip'))) as nested:
+    nested_bytes=z.read('01_CAPSTONE_START_PBIP.zip')
+    assert sha(nested_bytes)==manifest['days']['10']['archive_sha256']
+    with zipfile.ZipFile(io.BytesIO(nested_bytes)) as nested:
         assert nested.testzip() is None
+        validate_names(nested)
+        assert nested.read(model_path)==source_model
         assert not any(name.lower().endswith('.txt') for name in nested.namelist()), 'Day10 nested PBIP includes TXT'
         assert 'Nova.pbip' in nested.namelist()
 rubric=list(csv.DictReader((ROOT/'week3/day10/CAPSTONE_RUBRIC.csv').open(encoding='utf-8')))
@@ -57,10 +87,9 @@ for source in ['data.js','access.js','progress.js','videos.js']:
 for day in (8,9,10):
     block=site[site.index('id: '+str(day)+','):site.index('id: '+str(day+1)+',') if day<10 else len(site)]
     assert not any(n in block for n in ('MAHMOUD','SOMAYA','HISHAM','ENAS'))
-assert all((ROOT/'week3/day7/web'/n).is_file() for n in [
- 'PERFORMANCE_SCENARIO.html','OPERATIONS_SCENARIO.html','FINANCE_SCENARIO.html','WORKFORCE_SCENARIO.html'])
+assert (ROOT/'week3/day7/web/PERFORMANCE_SCENARIO.html').is_file()
 for file in ['week3/day10/student-missions.html','week3/day10/ai-visual-design-lab.html','week3/day8/web/Day08_Every_Visual_Earns_Its_Place.html','week3/day9/DAY09_STUDENT_MISSIONS.md','week3/day10/STUDENT_MISSIONS.md','concepts/index.html']:
     txt=(ROOT/file).read_text(encoding='utf-8')
     for name in ('محمود','سمية','هشام','إيناس','ايناس'):
         assert name not in txt,(file,name)
-print('STAGE4 QA PASSED: models identical, 100-point capstone, site refs, JavaScript, generic domain resources.')
+print('STAGE4 QA PASSED: identical Day07 Sales models (5 tables, 4 relationships), 100-point capstone, site links and JavaScript.')

@@ -4,3 +4,11 @@ exclude:
   - PowerBi/Course224/datasets/STAGE3_EXPECTED_RESULTS.csv
   - PowerBi/Course224/datasets/STAGE3_TIME_VALIDATION.csv
   - PowerBi/Course224/week3/day7/downloads/Day07_UNIVERSAL_SCENARIOS.zip
+  - PowerBi/Course224/week3/day7/downloads/Nova_Day07_START_PBIP.zip
+  - PowerBi/Course224/week3/day7/downloads/Nova.pbix
+  - PowerBi/Course224/week3/day7/web/OPERATIONS_SCENARIO.html
+  - PowerBi/Course224/week3/day7/web/FINANCE_SCENARIO.html
+  - PowerBi/Course224/week3/day7/web/WORKFORCE_SCENARIO.html
+  - PowerBi/Course224/week3/day10/examples/02_OPERATIONS_RING.dax
+  - PowerBi/Course224/week3/day10/examples/03_FINANCE_BULLET.dax
+  - PowerBi/Course224/week3/day10/examples/04_WORKFORCE_DIVERGING.dax
