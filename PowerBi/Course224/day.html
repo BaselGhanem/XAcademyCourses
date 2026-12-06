@@ -6,6 +6,11 @@
   <title>Day | Power BI Specialist</title>
   <link rel="stylesheet" href="styles.css">
   <style>
+    #day7DashboardPreview[hidden], #dayQuickDashboard[hidden]{display:none!important}
+    #day7DashboardPreview{scroll-margin-top:100px;padding:16px 0 8px}
+    .day7-dashboard-link{display:block;overflow:hidden;border:1px solid rgba(83,219,208,.35);border-radius:14px;background:#061c25}
+    .day7-dashboard-link:focus-visible{outline:3px solid #63e4d5;outline-offset:4px}
+    .day7-dashboard-link img{display:block;width:100%;height:auto}
     .day6-dax-panel[hidden],#dayQuickMeasures[hidden]{display:none!important}
     .day6-dax-panel{scroll-margin-top:100px}
     .day6-dax-note{padding:12px 14px;border-radius:10px;background:rgba(9,153,153,.09);border:1px solid rgba(9,153,153,.24);font-size:.8rem;overflow-wrap:anywhere}
@@ -55,6 +60,7 @@
       <div class="shell day-quick-nav" id="dayQuickNav">
         <span class="day-quick-label">وصول سريع</span>
         <a class="day-quick-link day-quick-video" id="dayQuickVideo" href="#recordingHeroWrap" hidden><span aria-hidden="true">▶</span> التسجيل</a>
+        <a class="day-quick-link" id="dayQuickDashboard" href="#day7DashboardPreview" hidden>الداشبورد المتوقع</a>
         <a class="day-quick-link day-quick-primary" href="#filesPanel">ملفات اليوم</a>
         <a class="day-quick-link" href="#buildPanel">خطوات التطبيق</a>
         <a class="day-quick-link" id="dayQuickMeasures" href="#day6MeasuresPanel" hidden>DAX Measures</a>
@@ -63,6 +69,28 @@
         <a class="day-quick-link" id="dayConceptLink" href="concepts/">مكتبة المفاهيم <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
+
+    <section id="day7DashboardPreview" aria-labelledby="day7DashboardTitle" hidden>
+      <div class="shell">
+        <article class="day4-comparison-card">
+          <div class="day4-comparison-topline">
+            <span class="panel-kicker">DAY 07 · EXPECTED DASHBOARD</span>
+            <span class="day4-comparison-chip">NOVA · SALES</span>
+          </div>
+          <div class="day4-comparison-heading">
+            <div>
+              <h2 id="day7DashboardTitle">الداشبورد المتوقع لليوم السابع</h2>
+              <p>هذه الصفحة اللي رح نبنيها في Power BI: أربع بطاقات، اتجاه المبيعات، فرق الفئات، ومصفوفة أداء الفروع.</p>
+            </div>
+            <a class="day4-comparison-open" href="week3/day7/images/day7-nova-sales-dashboard.webp" target="_blank" rel="noopener">عرض بالحجم الكامل <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="day7-dashboard-link" href="week3/day7/images/day7-nova-sales-dashboard.webp" target="_blank" rel="noopener" aria-describedby="day7DashboardCaption">
+            <img data-src="week3/day7/images/day7-nova-sales-dashboard.webp" alt="داشبورد Nova للمبيعات: إيراد أبريل 3.148 مليون دينار، نمو شهري موجب 1.22%، تغير سنوي سالب 1.53%، وإيراد تراكمي 12.534 مليون دينار، مع مقارنة الأشهر ومصفوفة الفروع." width="1672" height="941" decoding="async">
+          </a>
+          <p id="day7DashboardCaption" class="day4-comparison-caption">الكروت تعرض نتائج نموذج Nova المرجعية. الرسوم وتفاصيل الفروع نموذج بصري للتصميم؛ بيانات 2025 تدريبية. اضغط على الصورة للتكبير.</p>
+        </article>
+      </div>
+    </section>
 
     <section class="recording-hero-wrap" id="recordingHeroWrap" hidden>
       <div class="shell">
@@ -389,6 +417,13 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
       location.replace('dashboard.html');
     } else {
       document.body.classList.remove('access-pending');
+      if (day.id === 7) {
+        const preview = document.getElementById('day7DashboardPreview');
+        const image = preview.querySelector('img');
+        image.src = image.dataset.src;
+        preview.hidden = false;
+        document.getElementById('dayQuickDashboard').hidden = false;
+      }
 
     document.title = `Day ${day.id} - ${day.title} | Power BI Specialist`;
     document.getElementById('crumb').textContent = `Day ${String(day.id).padStart(2,'0')}`;
