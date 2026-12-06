@@ -467,7 +467,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     </section>
   </main>
 
-  <script src="data.js"></script>
+  <script src="data.js?v=20261206-refs"></script>
   <script src="progress.js"></script>
   <script src="videos.js"></script>
   <script src="access.js"></script>
@@ -665,7 +665,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
     if (day.id === 7) import("./day7-journey.js?v=1").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
-    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=2").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=2-refs").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 3) import("./guided-lesson.js?v=3").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 4) import("./guided-lesson.js?v=4").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 5) import("./guided-lesson.js?v=5").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);

@@ -27,7 +27,7 @@ See [IMPLEMENTATION_PHASES.md](IMPLEMENTATION_PHASES.md) for the exact four-stag
 Brand: #099999 · Learn. Analyse. Lead.
 
 ## Phase 2 result (2026-11-02)
-GitHub Actions rebuilt and verified **all 4 ZIP packages**, including exact row-level comparison of 160,000 Jan–Apr Day04 FactSales records to Day03. Folder Review is 160,000 before May and 200,000 after; DimDate is 730 typed Excel dates for 2025–2026. Jan–Apr net Revenue equals **12,534,018.65 JOD**, derived from the same transaction source. See `datasets/EXPECTED_RESULTS.csv` and `datasets/STAGE2_BUILD_MANIFEST.json`. The older Day04 40K infographic is hidden until it can be redesigned. Power BI Desktop execution tests remain outstanding and do not follow from source QA.
+GitHub Actions rebuilt and verified **all 4 ZIP packages**, including exact row-level comparison of 160,000 Jan–Apr Day04 FactSales records to Day03. Folder Review is 160,000 before May and 200,000 after; DimDate is 730 typed Excel dates for 2025–2026. Jan–Apr net Revenue equals **12,534,018.65 JOD**, derived from the same transaction source. See `datasets/STAGE2_BUILD_MANIFEST.json` for build metadata. The older Day04 40K infographic is hidden until it can be redesigned. Power BI Desktop execution tests remain outstanding and do not follow from source QA.
 
 ## Day 07 sales-only lesson
 

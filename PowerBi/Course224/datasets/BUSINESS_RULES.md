@@ -11,4 +11,4 @@ Synthetic training company, not specific trainees or professions.
 - **Different facts:** weekly Branch Performance web KPI and regional Budget PDF do not automatically reconcile with transaction Sales. Align granularity/time/business definitions first. Workforce Headcount snapshots are non-additive over time.
 - **Sampling:** Day04 Merge and Append REVIEW tasks are intentional subsets, separate from full Folder Review and FactSales.
 
-See `DATA_DICTIONARY.csv`, `DATA_LINEAGE.md`, and generated `EXPECTED_RESULTS.csv`. Power BI Desktop visual/filter QA is required in addition to dataset tests.
+See `DATA_DICTIONARY.csv` and `DATA_LINEAGE.md`. Power BI Desktop visual/filter QA is required in addition to dataset tests.

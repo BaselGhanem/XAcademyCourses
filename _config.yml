@@ -1,0 +1,6 @@
+# Keep build verification fixtures out of the public GitHub Pages site.
+exclude:
+  - PowerBi/Course224/datasets/EXPECTED_RESULTS.csv
+  - PowerBi/Course224/datasets/STAGE3_EXPECTED_RESULTS.csv
+  - PowerBi/Course224/datasets/STAGE3_TIME_VALIDATION.csv
+  - PowerBi/Course224/week3/day7/downloads/Day07_UNIVERSAL_SCENARIOS.zip

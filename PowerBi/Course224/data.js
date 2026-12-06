@@ -59,7 +59,6 @@ const DAYS = [
     visualGuide: { image: 'concepts/assets/day2-learner-overview.svg', title: 'Day 2 - Learner Visual Guide', note: 'Power Query: تنظيف القيم والأنواع والأخطاء والتحقق' },
     resources: [
       { name: 'Day 02 - Nova Cleaning Lab', type: 'ZIP', url: 'week1/day2/downloads/Day02_CLEAN_DATA.zip', note: '50K logical Branch-Day rows + intentional bad duplicates + 8K Dirty Customers + Nova Cleaning Checklist' },
-      { name: 'Cleaning Expected Results', type: 'Guide', url: 'datasets/EXPECTED_RESULTS.csv', note: 'إحصاءات موثقة للصفوف المتكررة والقيم غير الصالحة' },
     ]
   },
   {
@@ -79,7 +78,6 @@ const DAYS = [
     resources: [
       { name: 'Day 03 - Nova Automation Pack', type: 'ZIP', url: 'week1/day3/downloads/Day03_STOP_COPYING_FILES_LEARNER.zip', note: 'نفس 120K Rows من Day 1، الآن Jan–Mar × 40K + April refresh proof + Branch/Customer/Product Masters' },
       { name: 'Data Lineage', type: 'Guide', url: 'datasets/DATA_LINEAGE.md', note: 'تطابق معاملات Jan–Mar ثم April' },
-      { name: 'Expected Results', type: 'Guide', url: 'datasets/EXPECTED_RESULTS.csv', note: 'أعداد الصفوف والقيم المرجعية قبل Refresh وبعده' },
     ]
   },
   {
@@ -161,7 +159,7 @@ const DAYS = [
       'Select April 2026 and compare Revenue, Previous Month, Previous Year and YTD',
       'Build a monthly trend, a sales-by-category bar chart and a branch matrix',
       'Check that a Category or Branch filter still applies to the comparison measures',
-      'Clear Category and Branch filters and verify the April result against the reference CSV',
+      'Clear Category and Branch filters and verify April revenue directly from the source transactions',
       'Save as PBIX in Power BI Desktop after validation'
     ],
     challenge: 'حلل مبيعات أبريل 2026: ليش ممكن الإيراد يرتفع عن مارس ويكون أقل من أبريل 2025 بنفس الوقت؟ حدد فئة أو فرعا يستحق المتابعة ووضح السبب بالأرقام.',
@@ -171,7 +169,6 @@ const DAYS = [
       { name: 'Nova · Day 07 Sales Starter', type: 'ZIP', url: 'week3/day7/downloads/Nova_Day07_SALES_PBIP.zip', note: 'مشروع مبيعات فقط. بيانات 2025 اصطناعية للتدريب على المقارنة.' },
       { name: 'تمرين المبيعات ومعادلات DAX', type: 'WEB', url: 'week3/day7/web/PERFORMANCE_SCENARIO.html', note: 'تطبيق أبريل 2026، معادلات المقارنة، وتحدي للفئات والفروع.' },
       { name: 'صفحة مفاهيم اليوم السابع', type: 'WEB', url: 'concepts/index.html?day=7', note: 'نفس قالب الأيام السابقة: بطاقات، أمثلة DAX، وأخطاء شائعة.' },
-      { name: 'نتائج المبيعات المرجعية', type: 'Guide', url: 'datasets/STAGE3_TIME_VALIDATION.csv', note: 'قارن الإيراد وMoM وYoY وYTD مع نتائج محسوبة من المصدر.' }
     ]
 
   },
@@ -235,7 +232,7 @@ const DAYS = [
     hook: 'النتيجة ليست عدد الرسومات، بل تقرير صحيح يدعم قرارًا إداريًا يمكن الدفاع عنه.',
     mission: 'ابنِ تقرير Power BI متكاملًا حسب سؤال أعمال تختاره، مع إثبات الحسابات والتفاعلات. AI Visual خيار إضافي.',
     topics: ['Business Question', 'Data Grain', 'Model Integrity', 'DAX Verification', 'Executive Report UX', 'Interaction QA', '100-point Rubric', 'Optional AI Visual', 'Final Presentation'],
-    build: ['Open the Day10 Capstone PBIP starter', 'Define one business decision and its data limitations', 'Validate semantic model and 4 Measures', 'Create 4 KPI cards, trend and 2 diagnostic visuals', 'Add 2 slicers and one Tooltip or Drillthrough', 'Compare filtered metrics with source reference', 'Write one finding, one proposed action and one limitation', 'Save and reopen PBIX in Desktop', 'Optional AI HTML visual with native parity'],
+    build: ['Open the Day10 Capstone PBIP starter', 'Define one business decision and its data limitations', 'Validate semantic model and 4 Measures', 'Create 4 KPI cards, trend and 2 diagnostic visuals', 'Add 2 slicers and one Tooltip or Drillthrough', 'Verify filtered metrics against the underlying source data', 'Write one finding, one proposed action and one limitation', 'Save and reopen PBIX in Desktop', 'Optional AI HTML visual with native parity'],
     challenge: 'سلّم تقريرًا قابلًا للتقييم من 100 نقطة يثبت صحة البيانات والحسابات ويخدم قرارًا؛ أي تخصص مقبول مع بيانات موثقة.',
     deliverable: 'PBIX بعد اختبار Desktop مع Capstone Rubric، Screenshots، Data QA، وDecision Summary.',
     visualGuide: { image: 'week3/day10/assets/Day10_Studio_Roadmap.svg', title: 'Optional Day10 AI Extension', note: 'مسار تصميم AI اختياري بعد المشروع الأساسي' },

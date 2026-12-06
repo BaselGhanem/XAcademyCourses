@@ -107,7 +107,6 @@ def make_capstone_pack(folder,out):
     stage.mkdir()
     shutil.copy2(out,stage/'01_CAPSTONE_START_PBIP.zip')
     for p in (guide,rubric,qa): shutil.copy2(p,stage/p.name)
-    shutil.copy2(ROOT/'datasets/STAGE3_TIME_VALIDATION.csv',stage/'SOURCE_TIME_REFERENCE.csv')
     # Domain examples are already available via the Day07 website; no TXT handout needed.
     pack_dir(stage,OUTPUTS[10])
 def main():

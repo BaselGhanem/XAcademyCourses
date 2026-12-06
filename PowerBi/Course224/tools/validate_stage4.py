@@ -34,7 +34,8 @@ cap=ROOT/'week3/day10/downloads/Day10_CAPSTONE.zip'
 with zipfile.ZipFile(cap) as z:
     assert z.testzip() is None
     assert {'01_CAPSTONE_START_PBIP.zip','CAPSTONE_GUIDE.md','CAPSTONE_RUBRIC.csv',
-            'CAPSTONE_QA_CHECKLIST.md','SOURCE_TIME_REFERENCE.csv'}.issubset(set(z.namelist()))
+            'CAPSTONE_QA_CHECKLIST.md'}.issubset(set(z.namelist()))
+    assert 'SOURCE_TIME_REFERENCE.csv' not in z.namelist()
     assert not any(name.lower().endswith('.txt') for name in z.namelist()), 'Day10 capstone bundle includes instructional TXT'
     with zipfile.ZipFile(io.BytesIO(z.read('01_CAPSTONE_START_PBIP.zip'))) as nested:
         assert nested.testzip() is None

@@ -41,7 +41,6 @@
       challenge:`نظّف Customer Master باستخدام قائمة التدقيق فقط؛ قدم ما تغير، وما بقي استثناءً، ولماذا.`,
       resources:[
         {title:`Day 02 Cleaning Lab`,type:`ZIP`,url:`../week1/day2/downloads/Day02_CLEAN_DATA.zip`},
-        {title:`Expected Cleaning Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`}
       ]
     },
     3:{
@@ -63,7 +62,6 @@
       resources:[
         {title:`Day 03 Automation Pack`,type:`ZIP`,url:`../week1/day3/downloads/Day03_STOP_COPYING_FILES_LEARNER.zip`},
         {title:`Data Lineage`,type:`MD`,url:`../datasets/DATA_LINEAGE.md`},
-        {title:`Expected Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`}
       ]
     }
   };
@@ -228,7 +226,6 @@ function additionalTrainerPlans(){
         {title:`Day 04 Model Lab`,type:`ZIP`,url:`../week2/day4/downloads/Day04_MODEL_THE_BUSINESS.zip`},
         {title:`Day 04 Process Flow`,type:`SVG`,url:`../concepts/assets/day4-process-flow.svg`},
         {title:`Concept Studio`,type:`WEB`,url:`../concepts/index.html`},
-        {title:`Expected Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`},
         {title:`Data Lineage`,type:`MD`,url:`../datasets/DATA_LINEAGE.md`}
       ]
     },
@@ -281,7 +278,6 @@ function additionalTrainerPlans(){
         {title:`Power Query Custom Column`,type:`SVG`,url:`../concepts/assets/day5-power-query-custom-column.svg`},
         {title:`Day 05 Concept Studio`,type:`WEB`,url:`../concepts/index.html`},
         {title:`Day 05 Learner Visual Guide`,type:`SVG`,url:`../concepts/assets/day5-learner-overview.svg`},
-        {title:`Expected Results`,type:`CSV`,url:`../datasets/EXPECTED_RESULTS.csv`}
       ]
     },
     6:{
