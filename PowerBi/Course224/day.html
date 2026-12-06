@@ -29,6 +29,7 @@
     .day6-copy-status{min-height:1.3em;margin:10px 0 0;font-size:.78rem}
     @media(max-width:600px){.day6-dax-card{padding:12px}.day6-dax-card pre{padding:12px}}
   </style>
+  <link rel="stylesheet" href="day7-journey.css?v=1">
 </head>
 <body class="access-pending">
   <header class="topbar">
@@ -56,7 +57,7 @@
       </div>
     </section>
 
-    <nav class="day-quick-nav-wrap" aria-label="وصول سريع لمحتوى اليوم">
+    <nav class="day-quick-nav-wrap" id="day7LegacyNav" aria-label="وصول سريع لمحتوى اليوم">
       <div class="shell day-quick-nav" id="dayQuickNav">
         <span class="day-quick-label">وصول سريع</span>
         <a class="day-quick-link day-quick-video" id="dayQuickVideo" href="#recordingHeroWrap" hidden><span aria-hidden="true">▶</span> التسجيل</a>
@@ -69,6 +70,71 @@
         <a class="day-quick-link" id="dayConceptLink" href="concepts/">مكتبة المفاهيم <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
+
+    <section id="day7Journey" class="shell d7-journey" dir="rtl" aria-label="المسار التعليمي لليوم السابع" hidden>
+      <aside class="d7-journey-rail">
+        <nav class="d7-rail-card" aria-label="مراحل الدرس">
+          <span class="d7-label">مسار اليوم السابع</span>
+          <p class="d7-rail-title" id="day7DesktopCurrent"></p>
+          <div class="d7-meter" id="day7Meter" aria-hidden="true"></div>
+          <div class="d7-step-list"><button type="button" data-journey-step="0" aria-controls="day7-start"><span>01</span><span><strong>نظرة عامة</strong><small>شوف شو رح نبني</small></span></button><button type="button" data-journey-step="1" aria-controls="day7-setup"><span>02</span><span><strong>جهّز المشروع</strong><small>ملف البداية والمراجع</small></span></button><button type="button" data-journey-step="2" aria-controls="day7-understand"><span>03</span><span><strong>افهم الفكرة</strong><small>مفاهيم ومعادلات</small></span></button><button type="button" data-journey-step="3" aria-controls="day7-build"><span>04</span><span><strong>طبّق في Power BI</strong><small>خطوات بناء التقرير</small></span></button><button type="button" data-journey-step="4" aria-controls="day7-check"><span>05</span><span><strong>تحقّق من النتيجة</strong><small>التحدي والإتمام</small></span></button></div>
+          <button class="d7-review" id="day7ReviewToggle" type="button" aria-pressed="false">اعرض الدرس كاملا</button>
+        </nav>
+      </aside>
+      <div id="day7JourneyContent" class="d7-lesson-content">
+        <div class="d7-mobile">
+          <details id="day7StepMenu">
+            <summary id="day7MobileCurrent">مراحل اليوم السابع</summary>
+            <nav class="d7-step-list" aria-label="اختر مرحلة"><button type="button" data-journey-step="0" aria-controls="day7-start"><span>01</span><span><strong>نظرة عامة</strong><small>شوف شو رح نبني</small></span></button><button type="button" data-journey-step="1" aria-controls="day7-setup"><span>02</span><span><strong>جهّز المشروع</strong><small>ملف البداية والمراجع</small></span></button><button type="button" data-journey-step="2" aria-controls="day7-understand"><span>03</span><span><strong>افهم الفكرة</strong><small>مفاهيم ومعادلات</small></span></button><button type="button" data-journey-step="3" aria-controls="day7-build"><span>04</span><span><strong>طبّق في Power BI</strong><small>خطوات بناء التقرير</small></span></button><button type="button" data-journey-step="4" aria-controls="day7-check"><span>05</span><span><strong>تحقّق من النتيجة</strong><small>التحدي والإتمام</small></span></button></nav>
+          </details>
+        </div>
+        <section class="d7-stage" id="day7-start" aria-labelledby="day7-start-title" hidden>
+          <header class="d7-stage-heading">
+            <span class="d7-label">المرحلة 01</span>
+            <h2 id="day7-start-title" tabindex="-1">نظرة عامة</h2><p>شوف النتيجة المتوقعة، وبعدها ابدأ خطوة خطوة.</p>
+            <button type="button" class="d7-action d7-primary d7-start" id="day7StartJourney">ابدأ التطبيق ←</button>
+          </header>
+        </section>
+        <section class="d7-stage" id="day7-setup" aria-labelledby="day7-setup-title" hidden>
+          <header class="d7-stage-heading">
+            <span class="d7-label">المرحلة 02</span>
+            <h2 id="day7-setup-title" tabindex="-1">جهّز المشروع</h2><p>نزّل ملف Nova عشان تطبّق على نفس البيانات. باقي المراجع بتضل هون للرجوع إلها.</p>
+
+          </header>
+        </section>
+        <section class="d7-stage" id="day7-understand" aria-labelledby="day7-understand-title" hidden>
+          <header class="d7-stage-heading">
+            <span class="d7-label">المرحلة 03</span>
+            <h2 id="day7-understand-title" tabindex="-1">افهم الفكرة</h2><p>اقرأ الشرح المصوّر وافتح المعادلة اللي بدك إياها.</p>
+
+          </header>
+        </section>
+        <section class="d7-stage" id="day7-build" aria-labelledby="day7-build-title" hidden>
+          <header class="d7-stage-heading">
+            <span class="d7-label">المرحلة 04</span>
+            <h2 id="day7-build-title" tabindex="-1">طبّق في Power BI</h2><p>امشِ بالخطوات بنفس ترتيب بناء التقرير في Power BI.</p>
+
+          </header>
+        </section>
+        <section class="d7-stage" id="day7-check" aria-labelledby="day7-check-title" hidden>
+          <header class="d7-stage-heading">
+            <span class="d7-label">المرحلة 05</span>
+            <h2 id="day7-check-title" tabindex="-1">تحقّق من النتيجة</h2><p>راجع النتيجة، جرّب التحدي، وسجّل إتمام اليوم.</p>
+
+          </header>
+        </section>
+        <nav class="d7-foot" id="day7JourneyFoot" aria-label="متابعة المسار">
+          <button class="d7-action" id="day7PreviousStage" type="button">→ السابق</button>
+          <button class="d7-action d7-primary" id="day7NextStage" type="button">التالي ←</button>
+        </nav>
+        <details class="d7-extra" id="day7ShortcutMenu">
+          <summary>اختصارات وطرق عرض الدرس</summary>
+          <div id="day7OldShortcuts"></div>
+          <button class="d7-review d7-mobile d7-mobile-review" id="day7MobileReview" type="button" aria-pressed="false">اعرض الدرس كاملا</button>
+        </details>
+        <div id="day7CourseNavigation" class="d7-course-nav"></div>
+      </div>
+    </section>
 
     <section id="day7DashboardPreview" aria-labelledby="day7DashboardTitle" hidden>
       <div class="shell">
@@ -597,6 +663,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
       : '<a href="dashboard.html">العودة للمركز</a>';
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
+    if (day.id === 7) import("./day7-journey.js?v=1").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
     }
   </script>
 </body>
