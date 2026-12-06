@@ -1,23 +1,24 @@
 {
-  "source": "week3/day7/downloads/Nova_Day07_START_PBIP.zip",
-  "source_sha256": "960ee00c2ee96c1be7d60e8377e449751bb0dd2ff8a90a87a73df1dc3a7d4d2c",
+  "source": "week3/day7/downloads/Nova_Day07_SALES_PBIP.zip",
+  "source_sha256": "8f9c420201e32a978f1db81870decb94e50460bbbaa73dff567e1b8b557921e9",
+  "scope": "sales-only",
   "days": {
     "8": {
       "file": "week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip",
-      "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "9a9a47ba6ac99775917d2527898e0bd9d1bbdbae013309dba0f379c5ae357616"
+      "model_sha256": "73a0d118d96091389ccefe19cd0dd32dbbdc07e95a81bd31ea3066fbdba10462",
+      "archive_sha256": "558ee68b41e63568b00d913c9c593a642835330c758205dc7f73f50c805e221a"
     },
     "9": {
       "file": "week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip",
-      "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "5f09b436efeab0d636ce6ebf2b046bc1558567424c88fde68617ea48656533be"
+      "model_sha256": "73a0d118d96091389ccefe19cd0dd32dbbdc07e95a81bd31ea3066fbdba10462",
+      "archive_sha256": "663207fde116a4e57053da6425ed2c31733492f25fff2bd4c041b914c2028281"
     },
     "10": {
       "file": "week3/day10/downloads/Nova_Day10_CAPSTONE_START_PBIP.zip",
-      "model_sha256": "5821a83e2135c63aea2a4864f748eefadaa3b87f1e166d1025538f80520e3828",
-      "archive_sha256": "4d84da80aca71bd1cb0e88f4463bc73b7702e6fe45a84175221cbad56ddef5cd"
+      "model_sha256": "73a0d118d96091389ccefe19cd0dd32dbbdc07e95a81bd31ea3066fbdba10462",
+      "archive_sha256": "595b0a395d0b619dd0b59ac234ecf207570cd1106a864bfe9527daf3221ed040"
     }
   },
   "desktop_tested": false,
-  "date": "2026-11-02"
+  "date": "2026-12-06"
 }
