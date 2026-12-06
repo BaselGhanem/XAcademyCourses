@@ -8,13 +8,13 @@ const DAY_VIDEOS = {
   4: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQR8izOuVNWjRZxXBWAyT0rKAabcFa_LAV6azgVt9o-tdys" title="تسجيل اليوم الرابع" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   5: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQSmINwDFLsCTr9fQucaciQ-Abw-nRmalENCLrmH1HkL_lI" title="تسجيل اليوم الخامس" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   6: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQSiZdvMZM_MSqUXDQo852rWAVKTzsNydKQSWwAH1RknFJs" title="تسجيل اليوم السادس" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
-  7: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQQjxQg9CqBJTIZ_laB4hKQWAS5p3QlhLm96WEYqwMvAQes?width=1920&height=1080" width="1920" height="1080" frameborder="0" scrolling="no" allowfullscreen></iframe>`,
+  7: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQTyZyYtqgETSaXGRWezMjDlAWTeYpVjzKaUYWa_06-iiVU" title="تسجيل اليوم السابع" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   8: `<img src="https://1drv.ms/v/c/a1a27fad04d192e9/IQSVutXWpsTwTI2sQyLXolaAAcJrLJKta0vBW_oBjzTtiwU?width=1920&height=1080" width="1920" height="1080" />`,
   9: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQRmHrXlvimHR6962-2T8qPXASEJSGtyROyNF68-o2xqq9A" width="1920" height="1080" frameborder="0" scrolling="no" allowfullscreen></iframe>`,
   10: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQQBTzuirV7oR7H6eeHsRfitAUUEftN_DVwgBlrUdVw-OiY" width="1920" height="1080" frameborder="0" scrolling="no" allowfullscreen></iframe>`
 };
 
-const APPROVED_RECORDING_DAYS = new Set([1, 2, 3, 4, 5, 6]);
+const APPROVED_RECORDING_DAYS = new Set([1, 2, 3, 4, 5, 6, 7]);
 
 function isApprovedDayVideo(dayId) {
   return APPROVED_RECORDING_DAYS.has(Number(dayId));
