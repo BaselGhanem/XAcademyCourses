@@ -1,0 +1,30 @@
+name: Course224 Day 07 Sales Starter
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/course224-day7-sales.yml'
+      - 'PowerBi/Course224/tools/build_day7_sales.py'
+      - 'PowerBi/Course224/week3/day7/downloads/Nova_Day07_START_PBIP.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: course224-day7-sales
+jobs:
+  sales-starter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate the sales-only project
+        run: python3 PowerBi/Course224/tools/build_day7_sales.py
+      - name: Commit the validated learner download
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PowerBi/Course224/week3/day7/downloads/Nova_Day07_SALES_PBIP.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated Course224 Day 07 sales starter"
+            git push
+          fi
