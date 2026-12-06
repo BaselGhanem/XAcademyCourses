@@ -30,6 +30,7 @@
     @media(max-width:600px){.day6-dax-card{padding:12px}.day6-dax-card pre{padding:12px}}
   </style>
   <link rel="stylesheet" href="day7-journey.css?v=1">
+  <link rel="stylesheet" href="guided-lesson.css?v=1">
 </head>
 <body class="access-pending">
   <header class="topbar">
@@ -664,6 +665,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
     if (day.id === 7) import("./day7-journey.js?v=1").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
+    if (day.id === 1) import("./guided-lesson.js?v=1").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     }
   </script>
 </body>

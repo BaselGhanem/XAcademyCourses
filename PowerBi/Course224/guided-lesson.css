@@ -1,0 +1,21 @@
+.d-guided-lesson[hidden],.d-guided-lesson [hidden]{display:none!important}
+.d-guided-lesson .d-guided-start{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.d-guided-start > :not([data-start]){grid-column:1}
+.d-guided-start > [data-start]{grid-column:2;grid-row:1 / span 3;margin:0;white-space:nowrap}
+.d-guided-lesson #installPanel,#day1Journey #filesPanel,#day1Journey #recordingHeroWrap{scroll-margin-top:95px}
+.d-guided-lesson #installPanel{border-color:#40877f}
+.d-guided-lesson #installPanel .btn-primary{min-height:46px}
+.d-guided-lesson .d-guided-recording{padding:0 13px;background:#101b22;border:1px solid var(--d7-border);border-radius:13px}
+.d-guided-lesson .d-guided-recording[open]{padding-bottom:12px}
+.d-guided-lesson .d-guided-recording summary{padding-block:12px;color:var(--d7-teal);font-weight:700}
+.d-guided-lesson #visualGuidePanel img{display:block;height:auto;max-width:100%;border-radius:12px}
+.d-guided-lesson .d7-course-nav .day-nav{margin-top:3px}
+@media(max-width:430px){
+  .d-guided-lesson .d-guided-start{column-gap:8px}
+  .d-guided-start > [data-start]{font-size:.72rem;padding:7px 9px;min-height:44px}
+  .d-guided-start > p{line-height:1.45}
+}
+.d-guided-lesson .resource-list,.d-guided-lesson .steps{grid-template-columns:minmax(0,1fr)}
+.d-guided-lesson .resource,.d-guided-lesson .step,.d-guided-lesson .step > span:last-child{min-width:0}
+.d-guided-lesson .resource-copy small,.d-guided-lesson .step > span:last-child{overflow-wrap:anywhere}
+.d-guided-lesson .d-guided-recording .video-stage{max-width:100%}

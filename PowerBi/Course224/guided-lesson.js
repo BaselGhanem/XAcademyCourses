@@ -1,0 +1,167 @@
+const configs = {
+  1: {
+    label: 'مسار اليوم الأول',
+    start: 'ابدأ الدرس',
+    stages: [
+      ['start', 'تعرّف على Nova', 'قصة الشركة وهدف الدرس', 'قبل ما تفتح Power BI، افهم السؤال اللي بدنا نجاوب عليه من بيانات Nova.', ['.day-intro-grid']],
+      ['setup', 'جهّز جهازك وملفاتك', 'Power BI وملفات Nova', 'افتح Power BI Desktop وحمّل حزمة Nova. كل روابط اليوم موجودة هون.', ['#installPanel', '#filesPanel', '#liveSessionPanel']],
+      ['understand', 'افهم رحلة البيانات', 'المصادر وETL', 'شوف كيف بننتقل من مصادر متفرقة لبيانات جاهزة للتحليل.', ['#topicsPanel', '#visualGuidePanel', '#recordingHeroWrap']],
+      ['build', 'وصّل البيانات وابنِ التقرير', 'خطوات التطبيق', 'وصل المصادر، واعمل أول بطاقة إيراد ورسم وسلايسر.', ['#buildPanel']],
+      ['check', 'جرّب التحدي', 'المخرج وتسجيل الإتمام', 'استخدم التقرير لتختار الفرع أو المنطقة اللي تستحق متابعة.', ['#challengePanel', '#completeBox']]
+    ]
+  }
+};
+const one = (s, parent=document) => parent.querySelector(s);
+
+export function mountGuidedLesson(day) {
+  const cfg = configs[day];
+  const quickWrap = one('.day-quick-nav-wrap');
+  const quick = one('#dayQuickNav');
+  const previousLayout = one('.day-content-section');
+  const courseNav = one('#dayNav');
+  const conceptLink = one('#dayConceptLink');
+  if (!cfg || !quickWrap || !quick || !previousLayout || !courseNav || !conceptLink) return;
+  const groups = cfg.stages.map(item => item[4].map(sel => one(sel)));
+  if (groups.some(group => group.some(el => !el))) return;
+  const prefix = `day${day}`;
+  const idFor = stage => `${prefix}-${stage}`;
+  const railButtons = cfg.stages.map(([key,title,sub],i)=>`
+    <button type="button" data-step="${i}" aria-controls="${idFor(key)}">
+      <span>${String(i+1).padStart(2,'0')}</span><span><strong>${title}</strong><small>${sub}</small></span>
+    </button>`).join('');
+  const sections = cfg.stages.map(([key,title,,desc],i)=>`
+    <section class="d7-stage" id="${idFor(key)}" aria-labelledby="${idFor(key)}-title" hidden>
+      <header class="d7-stage-heading${i===0?' d-guided-start':''}">
+        <span class="d7-label">المرحلة ${String(i+1).padStart(2,'0')}</span>
+        <h2 id="${idFor(key)}-title" tabindex="-1">${title}</h2><p>${desc}</p>
+        ${i===0?`<button type="button" class="d7-action d7-primary" data-start>${cfg.start} ←</button>`:''}
+      </header>
+    </section>`).join('');
+  const root=document.createElement('section');
+  root.className='shell d7-journey d-guided-lesson';
+  root.id=`${prefix}Journey`;
+  root.dir='rtl';
+  root.hidden=true;
+  root.setAttribute('aria-label',cfg.label);
+  root.innerHTML=`
+    <aside class="d7-journey-rail">
+      <nav class="d7-rail-card" aria-label="مراحل الدرس">
+        <span class="d7-label">${cfg.label}</span>
+        <p class="d7-rail-title" data-count></p>
+        <div class="d7-meter" data-meter aria-hidden="true"></div>
+        <div class="d7-step-list">${railButtons}</div>
+        <button class="d7-review" data-review type="button" aria-pressed="false">اعرض الدرس كاملا</button>
+      </nav>
+    </aside>
+    <div class="d7-lesson-content">
+      <div class="d7-mobile">
+        <details data-menu>
+          <summary data-mobile-current>مراحل الدرس</summary>
+          <nav class="d7-step-list" aria-label="اختر مرحلة">${railButtons}</nav>
+        </details>
+      </div>
+      ${sections}
+      <nav class="d7-foot" data-foot aria-label="متابعة المسار">
+        <button class="d7-action" data-previous type="button">→ السابق</button>
+        <button class="d7-action d7-primary" data-next type="button">التالي ←</button>
+      </nav>
+      <details class="d7-extra" data-shortcuts>
+        <summary>اختصارات وطرق عرض الدرس</summary>
+        <button class="d7-review d7-mobile d7-mobile-review" data-review type="button" aria-pressed="false">اعرض الدرس كاملا</button>
+      </details>
+      <div class="d7-course-nav" data-course-nav></div>
+    </div>`;
+
+  const parts = [...root.querySelectorAll('.d7-stage')];
+  const shortcuts = one('[data-shortcuts]',root);
+  const updatedConceptLink=conceptLink;
+  updatedConceptLink.href=`concepts/index.html?day=${day}`;
+  updatedConceptLink.textContent='افتح الشرح المصوّر للمفاهيم ←';
+  updatedConceptLink.classList.add('d7-lesson-concepts');
+  one('#topicsPanel').append(updatedConceptLink);
+  one('[data-course-nav]',root).append(courseNav);
+  shortcuts.append(quick);
+  for (const [i, group] of groups.entries()) parts[i].append(...group);
+  const recording=one('#recordingHeroWrap',root);
+  if (recording && !recording.hidden) {
+    const wrapper=document.createElement('details');
+    wrapper.className='d7-extra d-guided-recording';
+    const summary=document.createElement('summary');
+    summary.textContent='شاهد تسجيل اليوم';
+    const video=one('iframe',recording);
+    if (video) video.loading='lazy';
+    recording.before(wrapper);
+    wrapper.append(summary,recording);
+  }
+  quickWrap.before(root);
+  quickWrap.hidden=true;
+  previousLayout.hidden=true;
+  document.body.classList.add('day7-journey-active');
+  root.hidden=false;
+
+  const controls=[...root.querySelectorAll('[data-step]')];
+  const reviews=[...root.querySelectorAll('[data-review]')];
+  const menu=one('[data-menu]',root);
+  const foot=one('[data-foot]',root);
+  const start=one('[data-start]',root);
+  const back=one('[data-previous]',root);
+  const next=one('[data-next]',root);
+  let active=0,all=false;
+  function readHash() {
+    let hash=location.hash.slice(1);
+    try { hash=decodeURIComponent(hash); } catch {}
+    if (hash===idFor('review')) return {all:true,index:active};
+    const direct=cfg.stages.findIndex(stage=>idFor(stage[0])===hash);
+    if (direct>=0) return {all:false,index:direct};
+    const target=document.getElementById(hash);
+    const i=target?parts.findIndex(panel=>panel.contains(target)):-1;
+    return i<0?{all:false,index:0}:{all:false,index:i,target};
+  }
+  function render({index,all:review,target}, move=false) {
+    active=index;all=review;
+    for(const [i,part] of parts.entries()) part.hidden=!all&&i!==active;
+    for(const control of controls) {
+      if(!all&&Number(control.dataset.step)===active) control.setAttribute('aria-current','step');
+      else control.removeAttribute('aria-current');
+    }
+    const count=`المرحلة ${active+1} من ${parts.length}`;
+    one('[data-count]',root).textContent=all?'وضع المراجعة':count;
+    one('[data-mobile-current]',root).textContent=all?'كل أقسام الدرس':`${count} · ${cfg.stages[active][1]}`;
+    one('[data-meter]',root).style.setProperty('--stage',all?100:(active+1)*100/parts.length);
+    for(const button of reviews) {
+      button.textContent=all?'ارجع للمسار الموجّه':'اعرض الدرس كاملا';
+      button.setAttribute('aria-pressed',String(all));
+    }
+    foot.hidden=all||active===0||active===parts.length-1;
+    if(!foot.hidden) next.textContent=`التالي: ${cfg.stages[active+1][1]} ←`;
+    if (target) {
+      const details=target.closest('details');
+      if(details) details.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    } else if(move) {
+      if(!all) {
+        one('h2',parts[active]).focus({preventScroll:true});
+        parts[active].scrollIntoView({block:'start',behavior:'instant'});
+      } else one('.d7-lesson-content',root).scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  function open(key) {
+    if(location.hash!==`#${key}`) history.pushState(null,'',`#${key}`);
+    render(readHash(),true);
+  }
+  function step(i) { if(cfg.stages[i]) open(idFor(cfg.stages[i][0])); }
+  controls.forEach(button=>button.addEventListener('click',()=>{menu.open=false;step(Number(button.dataset.step));}));
+  start.addEventListener('click',()=>step(1));
+  back.addEventListener('click',()=>step(active-1));
+  next.addEventListener('click',()=>step(active+1));
+  reviews.forEach(button=>button.addEventListener('click',()=>open(all?idFor(cfg.stages[active][0]):idFor('review'))));
+  quick.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link) return;
+    event.preventDefault();
+    shortcuts.open=false;
+    open(link.hash.slice(1));
+  });
+  window.addEventListener('hashchange',()=>render(readHash(),true));
+  render(readHash(),Boolean(location.hash));
+}
