@@ -66,7 +66,7 @@
     }
   };
   Object.assign(plans,additionalTrainerPlans());
-  const ready=new Set([1,2,3,4,5,6]);
+  const ready=new Set([1,2,3,4,5,6,7]);
   const sourceDays=typeof DAYS!==`undefined`?DAYS:[];
   const view=document.body.dataset.view;
   const id=Number(new URLSearchParams(location.search).get(`id`)||`1`);
@@ -308,6 +308,31 @@ function additionalTrainerPlans(){
         {title:`Visual Interactions`,type:`SVG`,url:`../concepts/assets/day6-visual-interactions.svg`},
         {title:`Day 06 - Process Flow`,type:`FLOW`,url:`../concepts/assets/day6-process-flow.svg`},
         {title:`Day 06 - Learner Page`,type:`WEB`,url:`../day.html?id=6`}
+      ]
+    },
+    7:{
+      phase:"APPLY",
+      intro:"نبني صفحة Nova لمقارنة مبيعات أبريل 2026 بمارس 2026 وبأبريل 2025. كل التطبيق على المبيعات، وبيانات 2025 تدريبية.",
+      question:"ليش ممكن إيراد أبريل يرتفع مقارنة بمارس ويتراجع مقارنة بأبريل من السنة الماضية؟",
+      case:"NOVA · SALES TIME INTELLIGENCE",
+      steps:[
+        {time:"00-10",title:"ربط اليوم السادس بالسياق الزمني",say:"نفس معادلة Total Revenue؛ اللي يتغير هو سياق الفلترة.",show:"اعرض بطاقة الإيراد وغيّر الفئة ثم الشهر.",practice:"توقع أثر تغيير الشهر قبل ما تختاره.",check:"يفرّق المتدرب بين تعديل المعادلة وتعديل سياقها."},
+        {time:"10-25",title:"تجهيز جدول التاريخ",say:"استخدم DimDate كمصدر للتواريخ، ولا تخلط أشهر سنوات مختلفة.",show:"افتح مشروع Nova، حدّد Date كجدول تاريخ، وافحص علاقة DimDate[Date] مع FactSales[Order Date] وفرز Year Month.",practice:"جهّز اختيار Year Month وحدد أبريل 2026.",check:"جدول تاريخ معتمد وشهور مرتبة زمنيا؛ 160 ألف معاملة لعام 2026 و160 ألف سجل تدريبي لعام 2025."},
+        {time:"25-45",title:"الشهر السابق والنمو الشهري",say:"DATEADD بترجع الفترة لشهر سابق، وDIVIDE بتحسب نمو الإيراد مقابل مارس.",show:"راجع Revenue PM وRevenue MoM %، وجرّب اختيار أكثر من شهر.",practice:"اختبر المقياسين مع أبريل 2026 ثم مع شهرين.",check:"يناير إلى أبريل هي حدود البيانات، وMoM يرجع فارغ في الحزمة عند تعدد الشهور أو عدم وجود فترة مقارنة."},
+        {time:"45-65",title:"نفس الشهر من السنة السابقة",say:"YoY يقارن أبريل بأبريل، مش بمجموع السنة الماضية.",show:"اعرض Revenue PY وRevenue YoY % مع SAMEPERIODLASTYEAR.",practice:"اختبر الفئة أو الفرع نفسه ضمن الفترتين.",check:"يبقى سياق الفئة والفرع ثابتًا عند مقارنة السنتين."},
+        {time:"65-80",title:"الإيراد التراكمي من بداية السنة",say:"YTD هو الإيراد من أول السنة لآخر تاريخ محدد.",show:"راجع Revenue YTD وRevenue PY YTD وRevenue YTD Growth %.",practice:"قارن يناير إلى أبريل 2026 مع نفس طول الفترة في 2025.",check:"لا يُقارن تراكمي أبريل بإيراد أبريل وحده أو بسنة كاملة."},
+        {time:"80-105",title:"بناء صفحة مبيعات Nova",say:"البطاقات للأجوبة السريعة، والتفاصيل بالاتجاه والفئات والفروع.",show:"اعرض 4 بطاقات، اتجاه شهري، رسم فئات ومصفوفة فروع. اضبط تفاعل سلايسر الشهر مع الاتجاه حسب الحاجة.",practice:"ابنِ الصفحة واختبر الفلاتر على البطاقات والتفاصيل.",check:"الأشهر في الاتجاه مرتبة والفئة والفرع يغيّران المقارنات كما هو مقصود."},
+        {time:"105-120",title:"التحدي والتحقق من المصدر",say:"المقارنة الشهرية والسنوية ممكن تعطوا إشارات مختلفة بدون تناقض.",show:"امسح فلتر الفئة والفرع وتحقق من أرقام أبريل من معاملات المصدر.",practice:"اختار فئة أو فرع يستحق متابعة، وقدّم إجراء مدعوم برقمين، ثم احفظ تقريرك.",check:"المتدرب يشرح الفرق بين الفترات، ويتأكد أن النتيجة تحت الفلاتر نفسها."}
+      ],
+      output:"صفحة مبيعات Nova فيها Revenue وMoM وYoY وYTD، اتجاه شهري، رسم الفئات ومصفوفة الفروع.",
+      criteria:"نفس سياق الفترة والفئة والفرع؛ تحقق من الرقم من المصدر، وراجع التفاعل قبل الحفظ كـ PBIX.",
+      challenge:"فسّر ليش نمو أبريل الشهري ممكن يكون موجب والسنوي سالب، وبعدين اختار فرع أو فئة يستحق المتابعة واشرح السبب بالأرقام.",
+      resources:[
+        {title:"ملف البداية للمبيعات فقط",type:"ZIP",url:"../week3/day7/downloads/Nova_Day07_SALES_PBIP.zip"},
+        {title:"معادلات DAX وشرح اليوم السابع",type:"DAX",url:"../day.html?id=7#day7-understand"},
+        {title:"تمرين تحليل مبيعات أبريل",type:"WEB",url:"../week3/day7/web/PERFORMANCE_SCENARIO.html"},
+        {title:"مفاهيم اليوم السابع",type:"WEB",url:"../concepts/index.html?day=7"},
+        {title:"صورة الداشبورد",type:"IMG",url:"../week3/day7/images/day7-nova-sales-dashboard.webp"}
       ]
     }
   };
