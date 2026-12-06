@@ -15,7 +15,7 @@ INTRO = [
     "160,000 original Jan–Apr 2026 rows + 160,000 synthetic Jan–Apr 2025 comparison rows.",
     "Mark DimDate[Date] as the date table. Use DimDate[Year Month] to choose one month.",
     "Build Revenue, MoM %, YoY % and YTD cards; add a trend and category/branch breakdowns.",
-    "Clear category and branch filters, then compare April results with the reference CSV.",
+    "Clear category and branch filters, then verify April revenue directly from the source transactions.",
     "Validate refresh and the report in Power BI Desktop before saving as PBIX.",
 ]
 
