@@ -17,7 +17,7 @@ PACKS={
 INTRO="""X ACADEMY / NOVA BUSINESS CASE / COURSE224
 Open to any discipline. Business functions are illustrative scenarios, not student identities.
 Source data are synthetic. Visual mockup values are not authoritative.
-See datasets/BUSINESS_RULES.md and EXPECTED_RESULTS.csv for agreed definitions.
+See datasets/BUSINESS_RULES.md for definitions. Verify your work against the original source data.
 """
 GUIDES={
   1:"DAY01: Connect CSV/TXT/XLSX/PDF/Web. Jan-Mar Sales contains 120,000 transactions. Weekly web KPIs and monthly transactions are separate sources and not automatically reconcilable.",
