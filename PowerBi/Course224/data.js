@@ -77,7 +77,6 @@ const DAYS = [
     visualGuide: { image: 'concepts/assets/day3-learner-overview.svg', title: 'Day 3 - Learner Visual Guide', note: 'Folder Connector وCombine وAppend وMerge وRefresh' },
     resources: [
       { name: 'Day 03 - Nova Automation Pack', type: 'ZIP', url: 'week1/day3/downloads/Day03_STOP_COPYING_FILES_LEARNER.zip', note: 'نفس 120K Rows من Day 1، الآن Jan–Mar × 40K + April refresh proof + Branch/Customer/Product Masters' },
-      { name: 'Data Lineage', type: 'Guide', url: 'datasets/DATA_LINEAGE.md', note: 'تطابق معاملات Jan–Mar ثم April' },
     ]
   },
   {
@@ -118,7 +117,6 @@ const DAYS = [
     visualGuide: { image: 'concepts/assets/day5-learner-overview.svg', title: 'Day 5 - Learner Visual Guide', note: 'Power Query Custom Column وDAX Measures وبناء التقرير' },
     resources: [
       { name: 'Day 05 - Calculate & Visualize Pack (PBIP)', type: 'ZIP', url: 'week2/day5/downloads/Day05_CALCULATE_VISUALIZE.zip', note: 'يتضمن مشروع PBIP بمبيعات Jan–Apr الكاملة (160K)، وتمارين Power Query وDAX والتقرير والتحدي؛ احفظ PBIX بعد التحقق داخل Desktop' },
-      { name: 'Day 05 - Concept Studio', type: 'WEB', url: 'concepts/index.html', note: 'Power Query Custom Column + Measure vs Column + Basic DAX Aggregations + DIVIDE' }
     ]
   },
   {
@@ -134,11 +132,9 @@ const DAYS = [
     build: ['Open the completed Day 5 PBIX reference', 'Prove that [Total Revenue] changes with Month / Region / Category without editing DAX', 'Define Filter Context as Measure + current filters = result', 'Create Discounted Revenue with CALCULATE', 'Create Full Price Revenue with CALCULATE', 'Create Retail Revenue using DimBranch[Channel]', 'Create Revenue All Categories with REMOVEFILTERS', 'Create Category Contribution % with DIVIDE', 'Build a Context Lab page with Cards + Region + Category Matrix + Trend', 'Use Month / Region / Category slicers', 'Test cross-filtering by clicking charts', 'Use Edit interactions and intentionally set one interaction to None', 'Explain the final result using Filter Context'],
     challenge: 'ابن Context Analysis من الملف المرجعي: Measures المطلوبة + 4 Cards + Category Contribution + Revenue by Region + 3 Slicers، ثم غير Interaction واحدة عمدا واشرح لماذا تغيرت كل نتيجة.',
     deliverable: 'Context Lab عملي يثبت فهم Filter Context وCALCULATE وREMOVEFILTERS وVisual Interactions، جاهز للانتقال إلى Time Intelligence في Day 7.',
-    visualGuide: null, // Legacy Day06 poster reflects older discount semantics; replace in Phase4.
+    visualGuide: { image: 'concepts/assets/day6-process-flow.svg', title: 'مسار التطبيق', note: 'Filter Context وCALCULATE وREMOVEFILTERS وContribution وInteractions' },
         resources: [
       { name: 'Nova.pbix', type: 'PBIX', url: 'week2/day6/downloads/Nova.pbix', note: 'ملف Power BI Desktop الأصلي من نهاية اليوم الخامس. حمّله وافتحه مباشرة لاستكمال تطبيقات اليوم السادس.' },
-      { name: 'Day 06 - Process Flow', type: 'FLOW', url: 'concepts/assets/day6-process-flow.svg', note: 'Review → Filter Context → CALCULATE → REMOVEFILTERS → Contribution → Interactions → Context Lab' },
-      { name: 'Day 06 - Concept Studio', type: 'WEB', url: 'concepts/index.html', note: 'Filter Context + CALCULATE + REMOVEFILTERS & Contribution + Visual Interactions' }
     ]
   },
   {
@@ -167,8 +163,6 @@ const DAYS = [
     visualGuide: null,
     resources: [
       { name: 'Nova · Day 07 Sales Starter', type: 'ZIP', url: 'week3/day7/downloads/Nova_Day07_SALES_PBIP.zip', note: 'مشروع مبيعات فقط. بيانات 2025 اصطناعية للتدريب على المقارنة.' },
-      { name: 'تمرين المبيعات ومعادلات DAX', type: 'WEB', url: 'week3/day7/web/PERFORMANCE_SCENARIO.html', note: 'تطبيق أبريل 2026، معادلات المقارنة، وتحدي للفئات والفروع.' },
-      { name: 'صفحة مفاهيم اليوم السابع', type: 'WEB', url: 'concepts/index.html?day=7', note: 'نفس قالب الأيام السابقة: بطاقات، أمثلة DAX، وأخطاء شائعة.' },
     ]
 
   },
@@ -186,16 +180,12 @@ const DAYS = [
     hook: '20 Visual في صفحة واحدة لا تعني Dashboard قوي.',
     mission: 'حوّل تقريرك إلى تجربة إدارية واضحة باستخدام KPI Hierarchy وTooltip وDrillthrough وNavigation.',
     topics: ['Visual Hierarchy', 'Chart Choice', 'White Space', 'Report Page Tooltip', 'Drillthrough', 'Page Navigation', 'Accessibility', 'Native Values QA'],
-    build: ['Open the final Day07 Nova.pbix when available; otherwise use the Day08 PBIP starter', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
+    build: ['Open Nova.pbix from the end of Day 07 in Power BI Desktop', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
     challenge: 'حسّن رسمين من تقرير مبيعات Nova بلا تغيير الأرقام، واشرح كيف ساعد التصميم على اختيار فئة أو فرع للمتابعة.',
     deliverable: 'Executive-ready report page plus a tested Tooltip, Drillthrough and evidence of value.',
     visualGuide: { title: 'نتيجة اليوم المتوقعة', image: 'concepts/assets/day8-expected-dashboard.svg?v=1', note: 'تصميم مقترح لتقرير المبيعات مع Tooltip وDrillthrough والتنقل. الأرقام توضيحية وليست نتائج فعلية من Nova.' },
     resources: [
-      { name: 'Nova.pbix', type: 'PBIX', url: null, pendingUrl: 'week3/day8/downloads/Nova.pbix', note: 'بانتظار رفع نسخة المدرب النهائية من اليوم السابع. سيتفعّل التحميل بعد نشر الملف.' },
-      { name: 'Day08 Nova Sales PBIP Starter', type: 'ZIP', url: 'week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip', note: 'بديل جاهز للتطبيق إلى حين رفع Nova.pbix؛ Tooltips وDrillthrough تُبنى أثناء الجلسة' },
-      { name: 'Report Design Lab', type: 'Guide', url: 'week3/day8/REPORT_DESIGN_LAB.md', note: 'خطة 120 دقيقة ونتائج قابلة للاختبار' },
-      { name: 'Visual Selection Cards', type: 'PDF', url: 'week3/day8/downloads/08_Visual_Selection_Cards.pdf', note: 'مرجع لاختيار نوع الرسم، وليس نتائج شركة فعلية' },
-      { name: 'Every Visual Earns Its Place', type: 'Challenge', url: 'week3/day8/web/Day08_Every_Visual_Earns_Its_Place.html', note: 'تحدي لإعادة تصميم رسوم مبيعات Nova مع الحفاظ على نفس الأرقام' }
+      { name: 'Nova.pbix', type: 'PBIX', url: 'week3/day8/downloads/Nova.pbix', note: 'نسخة المدرب النهائية من اليوم السابع. حمّل الملف وافتحه مباشرة في Power BI Desktop.' }
     ]
   },
   {
@@ -215,12 +205,10 @@ const DAYS = [
     build: ['Open Day09 PBIP from the verified Day07 source model', 'Compare Visual/Page/Report filter scopes', 'Sync DimDate slicer on two pages', 'Build Show/Hide filter panel with Display ON and Data OFF', 'Build Field Parameter from real fields', 'Create Dynamic Title for single and multi-select', 'Verify preserved slicer choices', 'Save As PBIX after Power BI Desktop testing'],
     challenge: 'أنتج لوحة واضحة الفلاتر يمكن تغيير منظورها دون تضليل المستخدم، ثم أثبت نتيجة واحدة رقميًا.',
     deliverable: 'Filter Panel + Sync Slicers + Field Parameter + Dynamic Title مع اختبارات واضحة.',
-    visualGuide: { image: 'week3/day9/assets/Day09_Plan_Poster.svg', title: 'Day 09 - Interactivity', note: 'Filter Scopes وBookmarks وField Parameters' },
+    visualGuide: null,
     resources: [
       { name: 'Day09 Nova Sales Interactivity PBIP', type: 'ZIP', url: 'week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip', note: 'نفس نموذج مبيعات Nova مع صفحة تعليمات؛ التفاعلات ليست مهيأة مسبقًا' },
-      { name: 'Nova Sales Student Missions', type: 'Guide', url: 'week3/day9/DAY09_STUDENT_MISSIONS.md', note: 'تمارين مبيعات تعتمد حقول Nova الفعلية' },
-      { name: 'Acceptance Checklist', type: 'Guide', url: 'week3/day9/DAY09_CHECKLIST.md', note: 'اختبارات التزامن والـBookmarks والفلاتر' },
-      { name: 'Nova Theme', type: 'Guide', url: 'week3/day9/Nova_Day09_Theme.json', note: 'Report Theme بلون X Academy' }
+      { name: 'Nova Theme', type: 'JSON', url: 'week3/day9/Nova_Day09_Theme.json', note: 'Report Theme بلون X Academy' }
     ]
   },
   {
@@ -231,20 +219,14 @@ const DAYS = [
     title: 'Capstone - From Data to Decision',
     titleAr: 'المشروع النهائي: من البيانات إلى القرار',
     hook: 'النتيجة ليست عدد الرسومات، بل تقرير صحيح يدعم قرارًا إداريًا يمكن الدفاع عنه.',
-    mission: 'ابنِ تقرير مبيعات متكاملًا من Nova حول سؤال تختاره عن الإيراد أو المنتجات أو الفروع، مع إثبات الحسابات والتفاعلات. AI Visual خيار إضافي.',
-    topics: ['Business Question', 'Data Grain', 'Model Integrity', 'DAX Verification', 'Executive Report UX', 'Interaction QA', '100-point Rubric', 'Optional AI Visual', 'Final Presentation'],
-    build: ['Open the Day10 Capstone PBIP starter', 'Define one sales decision and its data limitations', 'Validate semantic model and 4 Measures', 'Create 4 KPI cards, trend and 2 diagnostic visuals', 'Add 2 slicers and one Tooltip or Drillthrough', 'Verify filtered metrics against the underlying source data', 'Write one finding, one proposed action and one limitation', 'Save and reopen PBIX in Desktop', 'Optional AI HTML visual with native parity'],
-    challenge: 'سلّم تقرير مبيعات قابلًا للتقييم من 100 نقطة يثبت صحة الحسابات ويحدد فئة أو فرعًا يستحق المتابعة.',
+    mission: 'ابنِ تقرير مبيعات متكاملًا من Nova حول سؤال تختاره عن الإيراد أو المنتجات أو الفروع، مع إثبات الحسابات والتفاعلات. ',
+    topics: ['Business Question', 'Data Grain', 'Model Integrity', 'DAX Verification', 'Executive Report UX', 'Interaction QA', '100-point Rubric', 'Final Presentation'],
+    build: ['Open the Day10 Capstone PBIP starter', 'Define one sales decision and its data limitations', 'Validate semantic model and 4 Measures', 'Create 4 KPI cards, trend and 2 diagnostic visuals', 'Add 2 slicers and one Tooltip or Drillthrough', 'Verify filtered metrics against the underlying source data', 'Write one finding, one proposed action and one limitation', 'Save and reopen PBIX in Desktop'],
+    challenge: 'سلّم تقرير مبيعات يثبت صحة الحسابات ويحدد فئة أو فرعًا يستحق المتابعة. التقييم من 100 نقطة: النموذج والبيانات 25، دقة DAX والمقاييس 20، القرار التجاري 20، التصميم 15، التفاعل 10، التحقق والتسليم 10.',
     deliverable: 'PBIX بعد اختبار Desktop مع Capstone Rubric، Screenshots، Data QA، وDecision Summary.',
-    visualGuide: { image: 'week3/day10/assets/Day10_Studio_Roadmap.svg', title: 'Optional Day10 AI Extension', note: 'مسار تصميم AI اختياري بعد المشروع الأساسي' },
+    visualGuide: null,
     resources: [
       { name: 'Day10 Capstone Pack', type: 'ZIP', url: 'week3/day10/downloads/Day10_CAPSTONE.zip', note: 'PBIP لمبيعات Nova وRubric من 100 نقطة واختبارات QA' },
-      { name: 'Capstone Guide', type: 'Guide', url: 'week3/day10/CAPSTONE_GUIDE.md', note: 'متطلبات المشروع وتوزيع الـ120 دقيقة' },
-      { name: 'Capstone Rubric', type: 'Guide', url: 'week3/day10/CAPSTONE_RUBRIC.csv', note: 'ستة معايير مجموعها 100 نقطة' },
-      { name: 'Manual Desktop QA', type: 'Guide', url: 'week3/day10/CAPSTONE_QA_CHECKLIST.md', note: 'راجع التقرير وتحقق من التفاعل ودقة النتائج في Power BI Desktop' },
-      { name: 'AI Visual Design Lab - Optional', type: 'WEB', url: 'week3/day10/ai-visual-design-lab.html', note: 'Prompt Builder ومعاينة تعليمية، وليس مولّد DAX فعلي' },
-      { name: 'Sales Visual Missions - Optional', type: 'WEB', url: 'week3/day10/student-missions.html', note: 'تحديات اختيارية عن الإيراد والفروع والعملاء والمنتجات' },
-      { name: 'Reference DAX - Optional', type: 'Guide', url: 'week3/day10/examples/README.md', note: 'أمثلة يجب اختبارها داخل Power BI Desktop' }
     ]
   }
 ];

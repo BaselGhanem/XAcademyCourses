@@ -161,8 +161,8 @@
     const links=document.getElementById(`session-links`);
     plan.resources.forEach(resource=>{
       const a=document.createElement(`a`);
-      a.href=resource.url;a.target=`_blank`;a.rel=`noopener`;
-      a.innerHTML=`<span class="resource-icon">${escapeHtml(resource.type)}</span><span><strong>${escapeHtml(resource.title)}</strong><small>OPEN RESOURCE ↖</small></span>`;
+      a.href=resource.url;if(resource.type===`PBIX`){a.download=`Nova.pbix`;}else{a.target=`_blank`;a.rel=`noopener`;}
+      a.innerHTML=`<span class="resource-icon">${escapeHtml(resource.type)}</span><span><strong>${escapeHtml(resource.title)}</strong><small>${resource.type===`PBIX`?`DOWNLOAD PBIX`:`OPEN RESOURCE ↖`}</small></span>`;
       if(resource.pending){
         a.removeAttribute(`href`);a.setAttribute(`aria-disabled`,`true`);
         a.querySelector(`small`).textContent=`بانتظار رفع الملف`;
@@ -338,7 +338,6 @@ function additionalTrainerPlans(){
       resources:[
         {title:"ملف البداية للمبيعات فقط",type:"ZIP",url:"../week3/day7/downloads/Nova_Day07_SALES_PBIP.zip"},
         {title:"معادلات DAX وشرح اليوم السابع",type:"DAX",url:"../day.html?id=7#day7-understand"},
-        {title:"تمرين تحليل مبيعات أبريل",type:"WEB",url:"../week3/day7/web/PERFORMANCE_SCENARIO.html"},
         {title:"مفاهيم اليوم السابع",type:"WEB",url:"../concepts/index.html?day=7"},
         {title:"صورة الداشبورد",type:"IMG",url:"../week3/day7/images/day7-nova-sales-dashboard.webp"}
       ]
@@ -353,7 +352,7 @@ function additionalTrainerPlans(){
           "time": "00–15",
           "title": "قرار المبيعات وتدقيق رسمين",
           "say": "ابدأ بالقرار، مش بنوع الرسم: أي فرع أو فئة تستحق متابعة ولماذا؟ قيّم كل رسم: أبقيه، عدّله، أو احذفه.",
-          "show": "افتح Nova.pbix عند توفره أو مشروع Day 08 PBIP البديل، واحفظ نسخة عمل. ثبت نفس شهر وفرع في التقرير، خذ لقطة قبل التعديل، وقارن رسمين حسب السؤال الذي يجيبان عنه.",
+          "show": "افتح Nova.pbix من نهاية اليوم السابع واحفظ نسخة عمل. ثبت نفس شهر وفرع في التقرير، خذ لقطة قبل التعديل، وقارن رسمين حسب السؤال الذي يجيبان عنه.",
           "practice": "يكتب المتدرب سؤال مبيعات واحدا ويحدد رسمين وسبب إبقاء كل واحد أو تغييره أو حذفه.",
           "check": "في سؤال واضح ولقطة قبل؛ الاختيارات مبنية على القرار، مش على شكل الرسم."
         },
@@ -410,13 +409,8 @@ function additionalTrainerPlans(){
       "criteria": "قيم المبيعات متطابقة تحت نفس سياق الفلترة؛ انتقال الفرع والفترة مقصود ومختبر؛ زر Back يعمل؛ الرسوم والأزرار مقروءة.",
       "challenge": "حسّن رسمين من تقرير مبيعات Nova، واستخدم Tooltip وDrillthrough لتدعم قرار متابعة فرع أو فئة. أثبت أن التصميم تغيّر لكن الأرقام بقيت مطابقة.",
       "resources": [
-        { "title": "Nova.pbix - نسخة اليوم السابع", "type": "PBIX", "url": "../week3/day8/downloads/Nova.pbix", "pending": true },
+        { "title": "Nova.pbix - نسخة اليوم السابع", "type": "PBIX", "url": "../week3/day8/downloads/Nova.pbix" },
         { "title": "Day 08 Expected Outcome", "type": "IMG", "url": "../concepts/assets/day8-expected-dashboard.svg" },
-        {
-          "title": "Day 08 Nova Sales PBIP Starter",
-          "type": "ZIP",
-          "url": "../week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip"
-        },
         {
           "title": "Day 08 Report Design Lab",
           "type": "MD",
@@ -426,11 +420,6 @@ function additionalTrainerPlans(){
           "title": "Sales Visual Selection Cards",
           "type": "PDF",
           "url": "../week3/day8/downloads/08_Visual_Selection_Cards.pdf"
-        },
-        {
-          "title": "Every Visual Earns Its Place",
-          "type": "WEB",
-          "url": "../week3/day8/web/Day08_Every_Visual_Earns_Its_Place.html"
         },
         {
           "title": "Day 08 Concept Studio",
@@ -512,11 +501,6 @@ function additionalTrainerPlans(){
           "url": "../week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip"
         },
         {
-          "title": "Nova Sales Student Missions",
-          "type": "MD",
-          "url": "../week3/day9/DAY09_STUDENT_MISSIONS.md"
-        },
-        {
           "title": "Day 09 Acceptance Checklist",
           "type": "MD",
           "url": "../week3/day9/DAY09_CHECKLIST.md"
@@ -581,11 +565,11 @@ function additionalTrainerPlans(){
         },
         {
           "time": "97–110",
-          "title": "نتيجة وتوصية وحدود + خيار AI",
-          "say": "اكتب نتيجة رقمية، وتوصية محددة، وحدا أو قيدا واحدا. ما اكتمل التقرير الأصلي؟ خليه أولويتك ولا تبدأ الـAI.",
-          "show": "صغ القرار على أساس الفرع أو الفئة والفترة المدروسة. إن خلصت المتطلبات، جرّب HTML/SVG Visual اختياري يقارن نفس المقياس مع Native Visual تحت نفس الفلاتر، وبنسخة ثابتة مقروءة.",
-          "practice": "يكتب المتدرب ملخص قرار قصير؛ اختياريا يختبر مطابقة الـAI Visual للـNative عند تغيير الفلتر وعند نتيجة فارغة.",
-          "check": "التوصية ليست ادعاء سببي؛ والـAI ليس شرط تسليم ولا بديل عن الأرقام أو الـNative Visual."
+          "title": "نتيجة وتوصية وحدود",
+          "say": "اكتب نتيجة رقمية، وتوصية محددة، وحدا أو قيدا واحدا.",
+          "show": "صغ القرار على أساس الفرع أو الفئة والفترة المدروسة، وقارن النتيجة مع المصدر تحت نفس الفلاتر.",
+          "practice": "يكتب المتدرب ملخص قرار قصير مع قيمة موثقة وقيد واضح.",
+          "check": "التوصية ليست ادعاء سببي، وهي مدعومة بالأرقام ضمن سياق الفلترة."
         },
         {
           "time": "110–120",
@@ -597,7 +581,7 @@ function additionalTrainerPlans(){
         }
       ],
       "output": "ملف PBIX قابل للفتح مع صفحة Nova Sales، أربع بطاقات واتجاه ورسمين تشخيصيين، سلايسرين وTooltip أو Drillthrough، ولقطات وأدلة رقمية وملخص قرار.",
-      "criteria": "100 نقطة: النموذج والبيانات 25، DAX ودقة القياس 20، قرار المبيعات 20، التصميم والإتاحة 15، التفاعل 10، والتحقق والتسليم 10. AI Visual إضافة اختيارية.",
+      "criteria": "100 نقطة: النموذج والبيانات 25، DAX ودقة القياس 20، قرار المبيعات 20، التصميم والإتاحة 15، التفاعل 10، والتحقق والتسليم 10.",
       "challenge": "اعرض توصية واضحة لفرع أو فئة من مبيعات Nova، وأثبتها بنتيجة مفلترة حسب الفترة والمصدر، وناقش قيدا واحدا من البيانات قبل تسليم التقرير.",
       "resources": [
         {
@@ -620,16 +604,6 @@ function additionalTrainerPlans(){
           "type": "MD",
           "url": "../week3/day10/CAPSTONE_QA_CHECKLIST.md"
         },
-        {
-          "title": "Sales Visual Missions · Optional",
-          "type": "WEB",
-          "url": "../week3/day10/student-missions.html"
-        },
-        {
-          "title": "AI Visual Design Lab · Optional",
-          "type": "WEB",
-          "url": "../week3/day10/ai-visual-design-lab.html"
-        }
       ]
     }
   };
