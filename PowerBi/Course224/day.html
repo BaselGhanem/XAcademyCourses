@@ -467,7 +467,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     </section>
   </main>
 
-  <script src="data.js?v=20261206-sales"></script>
+  <script src="data.js?v=20261207-day8"></script>
   <script src="progress.js"></script>
   <script src="videos.js?v=20261206-day7"></script>
   <script src="access.js"></script>
@@ -475,7 +475,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     const student = CourseProgress.isAuthenticated() ? CourseProgress.getProfile()?.name : null;
     const params = new URLSearchParams(location.search);
     const day = getDay(params.get('id') || 1);
-    if (day?.id === 7) document.getElementById('dayConceptLink').href = 'concepts/index.html?day=7';
+    if ([7,8].includes(day?.id)) document.getElementById('dayConceptLink').href = `concepts/index.html?day=${day.id}`;
 
     if (!student) {
       location.replace('login.html');
@@ -628,12 +628,26 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     const typeIcon = {PBIX:'PBI',Excel:'XLSX',PDF:'PDF',ZIP:'ZIP',Challenge:'LAB',Guide:'DOC',WEB:'WEB',FLOW:'FLOW',IMAGE:'IMG'};
     document.getElementById('resources').innerHTML = day.resources.map(r => {
       const available = Boolean(r.url);
-      return `<${available ? 'a' : 'div'} class="resource ${available ? '' : 'pending'}" ${available ? `href="${r.url}" target="_blank" rel="noopener"` : ''}>
+      const pendingFile = r.pendingUrl && !available;
+      return `<${available ? 'a' : 'div'} class="resource ${available ? '' : 'pending'}" ${pendingFile ? `data-pending-file="${r.pendingUrl}"` : ''} ${available ? `href="${r.url}" target="_blank" rel="noopener"` : ''}>
         <span class="resource-icon">${typeIcon[r.type] || r.type}</span>
         <span class="resource-copy"><strong dir="ltr">${r.name}</strong><small>${r.note}</small></span>
-        <span class="resource-action">${available ? 'فتح ↗' : 'قيد الإعداد'}</span>
+        <span class="resource-action">${available ? 'فتح ↗' : pendingFile ? 'بانتظار الرفع' : 'قيد الإعداد'}</span>
       </${available ? 'a' : 'div'}>`;
     }).join('');
+
+    if (day.id === 8) {
+      const pending = document.querySelector(`[data-pending-file]`);
+      if (pending) {
+        const file = pending.dataset.pendingFile;
+        fetch(file,{method:`HEAD`,cache:`no-store`}).then(response=>{
+          if(!response.ok||(response.headers.get(`content-type`)||``).includes(`text/html`))return;
+          const link=document.createElement(`a`);link.className=`resource`;link.href=file;link.download=`Nova.pbix`;link.innerHTML=pending.innerHTML;
+          link.querySelector(`.resource-copy small`).textContent=`نسخة المدرب النهائية من اليوم السابع - ملف Power BI Desktop الأصلي.`;
+          link.querySelector(`.resource-action`).textContent=`تحميل PBIX`;pending.replaceWith(link);
+        }).catch(()=>{});
+      }
+    }
 
     function getCompleted(){ return CourseProgress.getCompleted(); }
     function updateCompleteUI(){
@@ -670,7 +684,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     if (day.id === 4) import("./guided-lesson.js?v=4").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 5) import("./guided-lesson.js?v=5").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 6) import("./guided-lesson.js?v=6").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 8) import("./guided-lesson.js?v=8-sales").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 8) import("./guided-lesson.js?v=8-ready").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 9) import("./guided-lesson.js?v=9-sales").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     if (day.id === 10) import("./guided-lesson.js?v=10-sales").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     }

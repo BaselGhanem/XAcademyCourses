@@ -87,7 +87,7 @@ body.day5-deck .deck-summary-content{overflow:hidden!important}
 <footer class="xp-footer">© X ACADEMY · COURSE224 / TRAINER <span>LEARN · ANALYSE · LEAD</span></footer>
 </main></div></div>
 <script src="../data.js?v=20261206-refs"></script>
-<script src="assets/trainer224.js?v=20261206-trainer-decks" defer></script>
+<script src="assets/trainer224.js?v=20261207-day8" defer></script>
 <script>
 document.addEventListener(`DOMContentLoaded`,()=>{
  const sessionId=Number(new URLSearchParams(location.search).get(`id`)||`1`);
@@ -117,6 +117,11 @@ document.addEventListener(`DOMContentLoaded`,()=>{
    tools.innerHTML=`<a href="../week3/day7/downloads/Nova_Day07_SALES_PBIP.zip" target="_blank" rel="noopener">ملف Nova</a><a href="../concepts/index.html?day=7" target="_blank" rel="noopener">شرح المفاهيم</a><a href="../day.html?id=7#day7-understand" target="_blank" rel="noopener">معادلات DAX</a>`;
    top.append(tools);
    document.body.classList.add(`day6-deck`,`day7-deck`);
+ }
+ if(sessionId===8){
+   const tools=document.createElement(`div`);tools.className=`deck-quick-tools`;
+   tools.innerHTML=`<a href="../concepts/index.html?day=8" target="_blank" rel="noopener">Concept Studio</a><a href="../concepts/assets/day8-expected-dashboard.svg" target="_blank" rel="noopener">Expected Outcome</a><a href="../day.html?id=8" target="_blank" rel="noopener">Learner Page</a>`;
+   top.append(tools);document.body.classList.add(`day6-deck`);
  }
  const controls=document.createElement(`div`);controls.className=`deck-controls`;
  controls.innerHTML=`<button type="button" data-prev>PREVIOUS</button><span aria-live="polite" data-count></span><button type="button" data-next>NEXT</button>`;

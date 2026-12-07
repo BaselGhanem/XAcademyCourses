@@ -163,6 +163,14 @@
       const a=document.createElement(`a`);
       a.href=resource.url;a.target=`_blank`;a.rel=`noopener`;
       a.innerHTML=`<span class="resource-icon">${escapeHtml(resource.type)}</span><span><strong>${escapeHtml(resource.title)}</strong><small>OPEN RESOURCE ↖</small></span>`;
+      if(resource.pending){
+        a.removeAttribute(`href`);a.setAttribute(`aria-disabled`,`true`);
+        a.querySelector(`small`).textContent=`بانتظار رفع الملف`;
+        fetch(resource.url,{method:`HEAD`,cache:`no-store`}).then(response=>{
+          if(!response.ok||(response.headers.get(`content-type`)||``).includes(`text/html`))return;
+          a.href=resource.url;a.download=`Nova.pbix`;a.removeAttribute(`aria-disabled`);a.querySelector(`small`).textContent=`DOWNLOAD PBIX`;
+        }).catch(()=>{});
+      }
       links.append(a);
     });
     const note=document.getElementById(`trainer-notes`);
@@ -345,7 +353,7 @@ function additionalTrainerPlans(){
           "time": "00–15",
           "title": "قرار المبيعات وتدقيق رسمين",
           "say": "ابدأ بالقرار، مش بنوع الرسم: أي فرع أو فئة تستحق متابعة ولماذا؟ قيّم كل رسم: أبقيه، عدّله، أو احذفه.",
-          "show": "افتح Day 08 PBIP واحفظ نسخة عمل. ثبت نفس شهر وفرع في التقرير، خذ لقطة قبل التعديل، وقارن رسمين حسب السؤال الذي يجيبان عنه.",
+          "show": "افتح Nova.pbix عند توفره أو مشروع Day 08 PBIP البديل، واحفظ نسخة عمل. ثبت نفس شهر وفرع في التقرير، خذ لقطة قبل التعديل، وقارن رسمين حسب السؤال الذي يجيبان عنه.",
           "practice": "يكتب المتدرب سؤال مبيعات واحدا ويحدد رسمين وسبب إبقاء كل واحد أو تغييره أو حذفه.",
           "check": "في سؤال واضح ولقطة قبل؛ الاختيارات مبنية على القرار، مش على شكل الرسم."
         },
@@ -402,6 +410,8 @@ function additionalTrainerPlans(){
       "criteria": "قيم المبيعات متطابقة تحت نفس سياق الفلترة؛ انتقال الفرع والفترة مقصود ومختبر؛ زر Back يعمل؛ الرسوم والأزرار مقروءة.",
       "challenge": "حسّن رسمين من تقرير مبيعات Nova، واستخدم Tooltip وDrillthrough لتدعم قرار متابعة فرع أو فئة. أثبت أن التصميم تغيّر لكن الأرقام بقيت مطابقة.",
       "resources": [
+        { "title": "Nova.pbix - نسخة اليوم السابع", "type": "PBIX", "url": "../week3/day8/downloads/Nova.pbix", "pending": true },
+        { "title": "Day 08 Expected Outcome", "type": "IMG", "url": "../concepts/assets/day8-expected-dashboard.svg" },
         {
           "title": "Day 08 Nova Sales PBIP Starter",
           "type": "ZIP",

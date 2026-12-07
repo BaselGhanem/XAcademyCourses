@@ -186,12 +186,13 @@ const DAYS = [
     hook: '20 Visual في صفحة واحدة لا تعني Dashboard قوي.',
     mission: 'حوّل تقريرك إلى تجربة إدارية واضحة باستخدام KPI Hierarchy وTooltip وDrillthrough وNavigation.',
     topics: ['Visual Hierarchy', 'Chart Choice', 'White Space', 'Report Page Tooltip', 'Drillthrough', 'Page Navigation', 'Accessibility', 'Native Values QA'],
-    build: ['Open the Day08 PBIP built from the same Day07 semantic model', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
+    build: ['Open the final Day07 Nova.pbix when available; otherwise use the Day08 PBIP starter', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
     challenge: 'حسّن رسمين من تقرير مبيعات Nova بلا تغيير الأرقام، واشرح كيف ساعد التصميم على اختيار فئة أو فرع للمتابعة.',
     deliverable: 'Executive-ready report page plus a tested Tooltip, Drillthrough and evidence of value.',
-    visualGuide: null,
+    visualGuide: { title: 'نتيجة اليوم المتوقعة', image: 'concepts/assets/day8-expected-dashboard.svg?v=1', note: 'تصميم مقترح لتقرير المبيعات مع Tooltip وDrillthrough والتنقل. الأرقام توضيحية وليست نتائج فعلية من Nova.' },
     resources: [
-      { name: 'Day08 Nova Sales PBIP Starter', type: 'ZIP', url: 'week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip', note: 'مشروع البداية مع نموذج مبيعات Day07؛ Tooltips وDrillthrough تُبنى أثناء الجلسة' },
+      { name: 'Nova.pbix', type: 'PBIX', url: null, pendingUrl: 'week3/day8/downloads/Nova.pbix', note: 'بانتظار رفع نسخة المدرب النهائية من اليوم السابع. سيتفعّل التحميل بعد نشر الملف.' },
+      { name: 'Day08 Nova Sales PBIP Starter', type: 'ZIP', url: 'week3/day8/downloads/Nova_Day08_Executive_360_PBIR.zip', note: 'بديل جاهز للتطبيق إلى حين رفع Nova.pbix؛ Tooltips وDrillthrough تُبنى أثناء الجلسة' },
       { name: 'Report Design Lab', type: 'Guide', url: 'week3/day8/REPORT_DESIGN_LAB.md', note: 'خطة 120 دقيقة ونتائج قابلة للاختبار' },
       { name: 'Visual Selection Cards', type: 'PDF', url: 'week3/day8/downloads/08_Visual_Selection_Cards.pdf', note: 'مرجع لاختيار نوع الرسم، وليس نتائج شركة فعلية' },
       { name: 'Every Visual Earns Its Place', type: 'Challenge', url: 'week3/day8/web/Day08_Every_Visual_Earns_Its_Place.html', note: 'تحدي لإعادة تصميم رسوم مبيعات Nova مع الحفاظ على نفس الأرقام' }
