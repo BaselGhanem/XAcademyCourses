@@ -3,20 +3,31 @@ const loc = (value, lang) => typeof value === `string` ? value : value?.[lang] |
 const icon = (name) => `<img class="studio-icon" src="./assets/icons/${name}.svg" alt="" aria-hidden="true">`;
 export function studioOverview({course,cohort,lang,meta,hours,fee,available,compact=false}) {
   const t = (ar,en) => C(lang,ar,en);
-  const powerbi = course.id === `powerbi`;
+  const ai = course.id === `building-systems-with-ai`;
   return `<div class="studio-hero ${compact ? `hero-compact` : ``}">
     <div class="studio-copy">
-      <div class="studio-eyebrow">ANALYTICS STUDIO <span> / X ACADEMY</span></div>
+      <div class="studio-eyebrow">${ai ? `SYSTEMS STUDIO` : `ANALYTICS STUDIO`} <span> / X ACADEMY</span></div>
       <div class="studio-course"><img src="${course.logo}" alt="">${loc(course.title,lang)}</div>
-      <h1>${t(`حول بياناتك<br>الى <em>قرارات.</em>`,`Turn your data<br>into <em>decisions.</em>`)}</h1>
+      <h1>${ai ? t(`حول إجراءات العمل<br>الى <em>نظام.</em>`,`Turn work processes<br>into <em>a system.</em>`) : t(`حول بياناتك<br>الى <em>قرارات.</em>`,`Turn your data<br>into <em>decisions.</em>`)}</h1>
       <p>${loc(course.intro,lang)}</p>
       ${cohort ? `<div class="studio-facts"><div>${icon(`clock`)}<b>${hours ?? `-`} ${t(`ساعة`,`hours`)}</b><small>${t(`تدريب عملي`,`Hands-on training`)}</small></div><div>${icon(`calendar3`)}<b>${cohort.sessions?.length || 0} ${t(`جلسات`,`sessions`)}</b><small>${t(`خطوة بخطوة`,`Step by step`)}</small></div><div>${icon(`wallet2`)}${fee}</div></div><div class="studio-cohort">${icon(`calendar-event`)}<span><b>${loc(cohort.name,lang)}</b><small>${meta.start || ``} - ${meta.end || ``}</small></span></div>` : `<p class="studio-unavailable">${t(`سيعلن عن الموعد القادم عند فتح التسجيل.`,`The next schedule will be announced when registration opens.`)}</p>`}
     </div>
     ${compact ? `` : studioReport({course,lang})}
   </div>`;
 }
+function studioWorkflow(lang) {
+  const t = (ar,en) => C(lang,ar,en);
+  const stages = [
+    [t(`01 | إنشاء الطلب`,`01 | Create a request`), t(`يعبئ موظف المشتريات نموذج طلب يتضمن الصنف والكمية وسبب الطلب. يفحص النظام الحقول المطلوبة قبل الارسال.`,`A requester adds an item, quantity and reason. The system checks required fields before submission.`)],
+    [t(`02 | المراجعة والموافقة`,`02 | Review and approval`), t(`يطلع المسؤول المخول على الطلب ويوافق عليه أو يرجعه مع ملاحظة. يسجل النظام القرار ووقته.`,`An authorized reviewer approves the request or returns it with a note. The system records the decision and its timestamp.`)],
+    [t(`03 | متابعة الحالة`,`03 | Track the status`), t(`يتابع صاحب الطلب نتيجته من شاشة واحدة، ويقدر الفريق يشوف الطلبات اللي بعدها بانتظار قرار.`,`The requester sees the outcome in one view, and the team can identify requests still awaiting a decision.`)]
+  ];
+  return `<div class="studio-showcase"><section class="studio-dashboard" aria-label="${t(`معاينة نظام الطلبات والموافقات`,`Request and approval system preview`)}"><div class="demo-top"><div><b>Building Systems with AI</b><span>${t(`مشروع الدورة`,`Course project`)}</span></div></div><div class="demo-charts" style="display:block">${stages.map(([title,body],i)=>`<details class="demo-chart"${i===0?` open`:``}><summary>${title}</summary><p>${body}</p></details>`).join(``)}</div><p class="demo-hint">${t(`مثال توضيحي بالبيانات التدريبية. افتح كل مرحلة لتشوف شو بصير فيها.`,`Illustrative workflow with sample data. Open each stage to see how it works.`)}</p></section></div>`;
+}
+
 export function studioReport({course,lang}) {
   const t=(ar,en)=>C(lang,ar,en);
+  if (course.id === `building-systems-with-ai`) return studioWorkflow(lang);
   const powerbi=course.id === `powerbi`;
   return `    <div class="studio-showcase">
       <section class="studio-dashboard" aria-label="${t(`تقرير مبيعات تجريبي تفاعلي`,`Interactive sample sales report`)}">
@@ -30,6 +41,7 @@ export function studioReport({course,lang}) {
 }
 export function studioProject({course,lang}) {
   const t=(ar,en)=>C(lang,ar,en);
+  if (course.id === `building-systems-with-ai`) return studioWorkflow(lang);
   return `  <section class="studio-project"><img src="./assets/img/hero-workspace.webp" alt="${t(`مساحة عمل توضيحية تعرض تقرير تحليل بيانات`,`Illustrative workspace showing an analytics report`)}" loading="lazy"><div><span class="studio-eyebrow">${t(`من التعلم الى التطبيق`,`FROM LEARNING TO DOING`)}</span><h2>${t(`شوف النتيجة.<br>وافهم كيف تبنيها.`,`See the result.<br>Learn how to build it.`)}</h2><p>${loc(course.promise,lang)}</p></div></section>`;
 }
 export function studioTrainer({lang}) {

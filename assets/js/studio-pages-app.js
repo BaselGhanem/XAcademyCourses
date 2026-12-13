@@ -1,4 +1,4 @@
-import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=6";
+import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=7";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, getDocs, getDoc, doc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, brand } from './firebase-config.js';
