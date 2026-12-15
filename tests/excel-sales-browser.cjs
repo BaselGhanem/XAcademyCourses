@@ -2,7 +2,7 @@ const test=require('node:test'), assert=require('node:assert/strict');
 const {createServer}=require('node:http'), {readFileSync}=require('node:fs'), path=require('node:path');
 const {chromium}=require('playwright');
 const base=path.resolve(__dirname,'..');
-const types={'.js':'text/javascript','.html':'text/html','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml'};
+const types={'.js':'text/javascript','.html':'text/html','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 test('responsive Excel journey with matched sessions and distinct sales examples',async()=>{
  const {salesPreviewMetrics:a}=await import('../assets/js/excel-sales.js');
  assert.deepEqual([a('all').forecast,a('all').daily,a('all').forecastAchievement],[54600,1360,109]);
@@ -12,7 +12,22 @@ test('responsive Excel journey with matched sessions and distinct sales examples
  course.title={ar:'ذكاء المبيعات بـ Excel',en:'Excel Sales Intelligence'};
  course.promise={ar:'لا تستنى نهاية الشهر لتعرف اذا رح تحقق التارجت.',en:'Know where you stand against target before the month ends.'};
  course.intro={ar:'بتزور عملاءك كل يوم وبتبذل مجهود، بس التارجت بعده بعيد؟ بدورة Excel من X Academy، رح تشتغل على بيانات مبيعات وتتعلم كيف تعرف مين من عملائك تراجعت مبيعاته، واي صنف عندك فيه فرصة نمو، ووين عم تخسر مبيعاتك. بعدها بتوزع التارجت على عملائك، وبتبني Sales Forecast من ارقامك الفعلية، وبتحسب قديش لازم تبيع كل يوم حتى تلحق هدفك.',en:'Visiting customers every day but still falling short of target? Work with sales data to spot declining accounts, find product growth opportunities, and see where you are losing sales. Then allocate targets, build a forecast from actual sales, and calculate what you need to sell each day to close the gap.'};
- course.outcomes.ar=['العملاء المتراجعين','فرص نمو الاصناف','توزيع التارجت','توقع المبيعات','المطلوب يوميا'];
+ course.outcomes.ar=['تعرف مين من عملائك تراجعت مبيعاته ووين عم تخسر مبيعاتك','تحدد اي صنف عندك فيه فرصة نمو','توزع التارجت على عملائك حسب بياناتهم','تعمل Sales Forecast مبني على مبيعاتك الفعلية','تتوقع نسبة تحقيق التارجت وتحسب قديش لازم تبيع كل يوم'];
+ course.outcomes.en=['Spot declining sales accounts','Find products with room to grow','Allocate customer targets','Build a sales forecast','Calculate the daily sales needed'];
+ course.modules.ar=[
+  {title:'المحور الأول: احتراف الدوال والمعادلات المتقدمة',detail:'بناء صيغ برمجية معقدة لحل مشكلات البيانات الصعبة.'},
+  {title:'المحور الثاني: تنظيف وإعداد البيانات باستخدام Power Query',detail:'دمج وتحويل البيانات الضخمة من مصادر متعددة.'},
+  {title:'المحور الثالث: التلخيص والتحليل عبر Pivot Tables',detail:'استخراج الأنماط والاتجاهات من البيانات.'},
+  {title:'المحور الرابع: تصميم لوحات القيادة التفاعلية (Dashboards)',detail:'تحويل الأرقام إلى رسومات بيانية ديناميكية.'},
+  {title:'المحور الخامس: أتمتة الأعمال وربط التقارير',detail:'تسريع العمل اليومي وتقليل الجهد التكراري.'}
+ ];
+ course.modules.en=[
+  {title:'Advanced formulas and functions',detail:'Build robust formulas.'},
+  {title:'Cleaning data with Power Query',detail:'Merge and transform different sources.'},
+  {title:'Analysis with PivotTables',detail:'Find patterns in sales.'},
+  {title:'Interactive dashboards',detail:'Build a useful visual report.'},
+  {title:'Report automation',detail:'Refresh without repeating manual steps.'}
+ ];
  const run=structuredClone(DEFAULT_COHORTS.find(x=>x.courseId==='excel'));
  run.name={ar:'مجموعة يناير 2027 - اونلاين',en:'January 2027 - Online'};
  run.sessions=[3,5,7,10,12,14,17,19,21,24].map((d,i)=>({day:['الأحد','الثلاثاء','الخميس'][i%3],date:String(d).padStart(2,'0')+'-01-2027',time:'7:00 مساءً - 9:00 مساءً'}));
@@ -23,7 +38,7 @@ test('responsive Excel journey with matched sessions and distinct sales examples
  let browser;
  try {
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']});
- const variants=[{width:1440,height:900,lang:'ar'},{width:1366,height:768,lang:'en'},{width:390,height:844,lang:'ar'},{width:320,height:600,lang:'en'},{width:568,height:360,lang:'ar'}];
+ const variants=[{width:1440,height:900,lang:'ar'},{width:1366,height:768,lang:'en'},{width:1366,height:714,lang:'ar'},{width:1024,height:600,lang:'ar'},{width:390,height:844,lang:'ar'},{width:320,height:600,lang:'en'},{width:568,height:360,lang:'ar'}];
  for(const {width,height,lang} of variants){
   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});await p.clock.setFixedTime(new Date('2026-12-15T12:45:00Z'));
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -66,6 +81,33 @@ test('responsive Excel journey with matched sessions and distinct sales examples
   assert.deepEqual(destinations,['https://www.linkedin.com/in/baselghanem/','https://www.instagram.com/xacademy.jo/','https://wa.me/962797816377']);
   await p.locator('.xa-trainer-photo img').evaluate(img=>img.decode());
   if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-trainer-${width}.png`,animations:'disabled'});
+  await go('outcomes');
+  const font=await p.locator('.xl-learning h2').evaluate(async e=>{await document.fonts.ready; return {family:getComputedStyle(e).fontFamily,ready:document.fonts.check('800 24px "Almarai Excel"',e.textContent)}});
+  assert.match(font.family,/Almarai Excel/);assert(font.ready);
+  if(width>800){
+   assert.match(await p.locator('.guided-progress').innerText(),/4/);
+   assert.equal(await p.locator('.xl-outcome-grid article').count(),5);
+   assert(await p.locator('.stage-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'desktop outcomes fit at '+width+'x'+height);
+  }else{
+   const tabs=p.getByRole('tab');
+   assert.equal(await tabs.count(),5);assert.equal(await p.getByRole('tabpanel').count(),1);
+   await tabs.nth(4).click();assert.match(await p.getByRole('tabpanel').innerText(),/اليوم|today|day/i);
+   await tabs.nth(4).press('Home');assert.equal(await tabs.nth(0).getAttribute('aria-selected'),'true');
+  }
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-learning-results-${width}-${height}.png`,animations:'disabled'});
+  await go('curriculum');
+  if(width>800){
+   assert.match(await p.locator('.guided-progress').innerText(),/5/);
+   assert.equal(await p.locator('.xl-module-grid li').count(),5);
+   assert(await p.locator('.stage-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'desktop curriculum fits at '+width+'x'+height);
+  }else{
+   const lessons=p.locator('.xl-mobile-lessons details');
+   assert.equal(await lessons.count(),5);
+   await lessons.nth(2).locator('summary').click();
+   assert.equal(await p.locator('.xl-mobile-lessons details[open]').count(),1);
+   assert.equal(await lessons.nth(2).getAttribute('open'),'');
+  }
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-learning-plan-${width}-${height}.png`,animations:'disabled'});
   await go('schedule');
   assert.equal(await p.locator('.xa-calendar time').count(),10);
   assert.equal(await p.locator('.xa-calendar .fee-card').count(),1);

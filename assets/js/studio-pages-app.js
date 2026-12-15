@@ -1,3 +1,4 @@
+import { renderExcelOutcomes, renderExcelCurriculum, bindExcelLearning } from "./excel-learning.js?v=1";
 import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=2";
 import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=8";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
@@ -10,6 +11,7 @@ const db = getFirestore(firebaseApp);
 const app = document.getElementById('app');
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let compactLayout = matchMedia(`(max-width: 800px), (max-height: 720px)`).matches;
+let excelHandheld = matchMedia(`(max-width: 800px)`).matches;
 
 const T = {
   ar: {
@@ -893,12 +895,12 @@ function coursesView() {
 
 function buildSteps() {
   const course = state.course || {};
-  const steps = [`overview`, ...(compactLayout ? [`demo`] : []), `project`, `trainer`];
+  const steps = [`overview`, ...((course.id===`excel` ? excelHandheld : compactLayout) ? [`demo`] : []), `project`, `trainer`];
   const outcomes = course.outcomes?.[state.lang] || course.outcomes?.ar || [];
   const modules = course.modules?.[state.lang] || course.modules?.ar || [];
   const cert = certificateInfo(course);
 
-  if (outcomes.length) steps.push(...(compactLayout ? outcomes.map((_,index)=>`outcomes-${index}`) : [`outcomes`]));
+  if (outcomes.length) steps.push(...(compactLayout && course.id!==`excel` ? outcomes.map((_,index)=>`outcomes-${index}`) : [`outcomes`]));
   if (modules.length) steps.push('curriculum');
 
   const registrationAvailable = course.visibility === 'open' && state.cohort && isPublicRun(state.cohort);
@@ -961,7 +963,7 @@ function stageContent(key) {
       <div class="schedule-list-v11 session-page">${(cohort?.sessions || []).slice(page*5,(page+1)*5).map((session,index)=>`
         <div class="schedule-session-v11"><span>${String(page*5+index+1).padStart(2,`0`)}</span><b>${session.day || ``}</b><small>${session.date || ``}</small><em>${session.time || ``}</em></div>`).join(``)}</div>`;
   }
-  if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) && course.id === `excel`) return excelSalesOverview({course,cohort,lang:state.lang,meta:scheduleMeta(cohort),hours:durationHours(),compact:compactLayout});
+  if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) && course.id === `excel`) return excelSalesOverview({course,cohort,lang:state.lang,meta:scheduleMeta(cohort),hours:durationHours(),compact:excelHandheld});
 
   if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname)) return studioOverview({course, cohort, lang: state.lang, meta: scheduleMeta(cohort), hours: durationHours(), fee: feeMarkup(cohort, true), available: buildSteps().includes(`register`), compact: compactLayout});
 
@@ -996,6 +998,7 @@ function stageContent(key) {
 
   if (key === `outcomes` || key.startsWith(`outcomes-`)) {
     const outcomes = course.outcomes?.[state.lang] || course.outcomes?.ar || [];
+    if(course.id===`excel`) return renderExcelOutcomes({lang:state.lang,items:outcomes,handheld:excelHandheld});
     const allRows = outcomes.map((item, index) => ({ before: experience.before[index] || copy(`قبل`, `Before`), after: experience.after[index] || item, source: item, number:index+1 }));
     const rows = key === `outcomes` ? allRows : allRows.slice(Number(key.split(`-`)[1]),Number(key.split(`-`)[1])+1);
     return `
@@ -1018,6 +1021,7 @@ function stageContent(key) {
 
   if (key === `curriculum`) {
     const modules = course.modules?.[state.lang] || course.modules?.ar || [];
+    if(course.id===`excel`) return renderExcelCurriculum({lang:state.lang,items:modules,handheld:excelHandheld});
     return `
       <span class="section-kicker">${copy(`خريطة التعلم`, `LEARNING MAP`)}</span>
       <h2>${copy(`كل مرحلة تبني التي بعدها`, `Every stage earns the next one`)}</h2>
@@ -1271,9 +1275,11 @@ function fitCurrentScreen() {
   const keyboard = document.activeElement?.matches?.(`input`) && viewport && viewport.height < window.innerHeight * .78;
   document.body.classList.toggle(`studio-keyboard`,Boolean(keyboard));
   const nextCompact=matchMedia(`(max-width: 800px), (max-height: 720px)`).matches;
-  if(nextCompact !== compactLayout) {
+  const nextHandheld=matchMedia(`(max-width: 800px)`).matches;
+  if(nextCompact !== compactLayout || nextHandheld !== excelHandheld) {
     const key=buildSteps()[state.step];
     compactLayout=nextCompact;
+    excelHandheld=nextHandheld;
     const newSteps=buildSteps();
     state.step=Math.max(0,newSteps.indexOf(mapStudioStep(key,newSteps)));
     if(state.view === `journey`) render();
@@ -1302,7 +1308,7 @@ function renderMain() {
   fitCurrentScreen();
   if ((/\/catalog(?:-preview)?\.html$/).test(location.pathname)) {
     bindStudio(state.lang);
-    if (state.course?.id === `excel`) bindExcelSales(state.lang);
+    if (state.course?.id === `excel`) {bindExcelSales(state.lang);bindExcelLearning(main,state.lang);}
   }
   const focusTarget = main.querySelector(`.stage-inner`);
   const stepIdentity = `${state.view}:${state.course?.id || ``}:${state.step}:${state.lang}`;
