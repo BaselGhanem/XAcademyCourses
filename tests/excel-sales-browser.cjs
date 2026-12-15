@@ -53,11 +53,22 @@ test('responsive Excel journey with matched sessions and distinct sales examples
   });
   await p.goto('http://127.0.0.1:'+server.address().port+'/catalog.html?course=excel');
   await p.locator('.xs-hero').waitFor();
-  if(lang==='en'){await p.getByRole('button',{name:'EN',exact:true}).click();await p.getByText('Excel Sales Intelligence',{exact:true}).waitFor();}
+  if(lang==='en'){await p.getByRole('button',{name:'EN',exact:true}).click();if(width<=800)await p.getByRole('heading',{name:/Read your sales today/}).waitFor();else await p.getByText('Excel Sales Intelligence',{exact:true}).waitFor();}
   const checkOverflow=async()=>assert(await p.locator('.stage-inner').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'no horizontal overflow at '+width);
   await checkOverflow();
   assert.equal(await p.locator('.xs-hero .fee-card').count(),0);
   const next=p.locator('[data-action=next]'); await next.waitFor();
+  if(width<=800){
+   assert.equal(await p.locator('.xs-mobile-opening').count(),1);
+   assert.equal(await p.locator('.xs-name,.xs-skills,.xs-mobile-teaser,.xs-facts').count(),0);
+   assert((await p.locator('.xs-opening-intro').innerText()).length<110);
+   assert.match(await next.innerText(),/جرب تقرير المبيعات|Try the sales report/);
+   assert(await p.locator('.stage-inner').evaluate(el=>el.scrollHeight<=el.clientHeight+1),'opening fits without scrolling at '+width+'x'+height);
+  }else{
+   assert.equal(await p.locator('.xs-mobile-opening').count(),0);
+   assert.equal(await p.locator('.xs-name,.xs-facts').count(),2);
+  }
+
   if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-overview-${width}.png`,animations:'disabled'});
   if(await p.locator('[data-step=overview] .xs-compact').count()) await next.click();
   await p.locator('[data-xs-region]').waitFor();

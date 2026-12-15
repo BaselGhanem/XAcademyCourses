@@ -1,5 +1,5 @@
 import { renderExcelOutcomes, renderExcelCurriculum, bindExcelLearning } from "./excel-learning.js?v=1";
-import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=2";
+import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=3";
 import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=8";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, getDocs, getDoc, doc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -351,6 +351,7 @@ function studioStepName(key) {
   return names[key] || txt(`next`);
 }
 function nextStepLabel(key) {
+  if(key === `overview` && state.course?.id === `excel` && excelHandheld) return copy(`جرب تقرير المبيعات`,`Try the sales report`);
   if(key === `register`) return copy(`راجع طلبك`,`Review request`);
   const steps=buildSteps();
   const next=steps[steps.indexOf(key)+1];

@@ -48,14 +48,20 @@ export function bindExcelSales(lang){
 }
 export function excelSalesOverview({course,cohort,lang,meta,hours,compact}){
   const t=(a,e)=>lang==='ar'?a:e;
-  return `<div class="xs-hero ${compact?'xs-compact':''}"><div class="xs-copy">
+  if(compact) return `<section class="xs-hero xs-compact xs-mobile-opening" aria-labelledby="xs-mobile-opening-title">
+    <div class="xs-opening-art" aria-hidden="true"><svg viewBox="0 0 70 48" fill="none"><path d="M4 42h62M6 33l13-8 12 4 13-13 8 4 14-14" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="6" r="3.5" fill="currentColor"/></svg></div>
+    <h1 id="xs-mobile-opening-title">${t('لا تستنى آخر الشهر.<br><em>اقرا مبيعاتك اليوم.</em>','Don’t wait for month-end.<br><em>Read your sales today.</em>')}</h1>
+    <p class="xs-opening-intro">${t('تعلم كيف تكتشف وين عم تخسر مبيعات، وتتوقع تحقيق التارجت من ارقامك الفعلية.','Find where sales are slipping and forecast target attainment from your actual numbers.')}</p>
+    ${cohort?`<p class="xs-opening-facts">${cohort.sessions?.length || 0} ${t('جلسات اونلاين','online sessions')}${hours?` <i aria-hidden="true"></i> ${hours} ${t('ساعة','hours')}`:''}</p>`:''}
+  </section>`;
+  return `<div class="xs-hero"><div class="xs-copy">
     <div class="xs-overline"><span></span> X ACADEMY / SALES SERIES</div>
     <p class="xs-name">${esc(localized(course.title,lang))}</p>
     <h1>${t('لا تستنى آخر الشهر.<br><em>اقرا مبيعاتك اليوم.</em>','Don’t wait for month-end.<br><em>Read your sales today.</em>')}</h1>
     <p class="xs-intro">${esc(localized(course.intro,lang))}</p>
     <div class="xs-skills"><span>01 ${t('فرص البيع','Opportunities')}</span><span>02 ${t('التارجت','Targets')}</span><span>03 Forecast</span></div>
     ${cohort?`<div class="xs-facts"><div><b>${cohort.sessions?.length || 0} ${t('جلسات','sessions')}</b><small>${hours || 0} ${t('ساعة اونلاين','online hours')}</small></div><div><b dir="ltr">${esc(meta.start)} – ${esc(meta.end)}</b><small>${t('المجموعة القادمة','Next cohort')}</small></div></div>`:''}
-  </div>${compact?`<aside class="xs-mobile-teaser"><span>01</span><div><b>${t('جرب تقرير المبيعات','Try the sales report')}</b><small>${t('بالخطوة الجاية: غير المنطقة وشوف كيف بيتغير التوقع.','Next: change region and see the forecast update.')}</small></div></aside>`:excelSalesPreview(lang)}</div>`;
+  </div>${excelSalesPreview(lang)}</div>`;
 }
 export function excelSalesProject(lang){
  const t=(a,e)=>lang==='ar'?a:e;
