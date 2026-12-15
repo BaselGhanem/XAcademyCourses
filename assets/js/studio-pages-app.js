@@ -1,3 +1,4 @@
+import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=1";
 import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=7";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, getDocs, getDoc, doc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -267,22 +268,28 @@ function copy(ar, en) {
 function experienceFor(course = {}) {
   if (course.id === `excel`) {
     return {
-      decision: copy(`إذا كان يومك مليان ملفات، معادلات، تنظيف بيانات وتقارير متكررة — فهذا المسار صُمم لك.`, `If your day is full of files, formulas, data cleanup, and repetitive reporting, this path is built for you.`),
-      signal: copy(`من العمل اليدوي إلى السيطرة`, `From manual work to control`),
+      decision: localized(course.fit),
+      signal: copy(`من الزيارة للقرار`, `FROM SALES CALL TO DECISION`),
       scenarios: [
-        copy(`تكرر نفس الخطوات كل أسبوع أو شهر`, `You repeat the same steps every week or month`),
-        copy(`تضيع وقتك بين Lookup وتنظيف وتجميع البيانات`, `You lose time on lookups, cleanup, and consolidating data`),
-        copy(`تريد أن يتحول Excel من ملف إلى أداة قرار`, `You want Excel to become a decision tool, not just a file`)
+        copy(`بتزور عملاءك بس التارجت بعده بعيد`, `You visit customers but are still behind target`),
+        copy(`بدك تعرف وين في فرصة نمو`, `You want to know where to grow`),
+        copy(`بدك تتوقع النتيجة قبل نهاية الشهر`, `You want to forecast attainment before month-end`)
       ],
       pipeline: [
-        { label: copy(`بيانات خام`, `Raw data`), code: `01` },
-        { label: copy(`منطق ذكي`, `Smart logic`), code: `02` },
-        { label: copy(`تحليل`, `Analysis`), code: `03` },
-        { label: copy(`قرار`, `Decision`), code: `04` }
+        {label:copy(`العملاء`,`Accounts`),code:`01`},
+        {label:copy(`الاصناف`,`Products`),code:`02`},
+        {label:copy(`التارجت`,`Targets`),code:`03`},
+        {label:`Forecast`,code:`04`}
       ],
-      before: [copy(`عمل يدوي`, `Manual work`), copy(`صفوف كثيرة`, `Thousands of rows`), copy(`تقرير ثابت`, `Static report`)],
-      after: [copy(`Workflow أسرع وأقل تكرارًا`, `A faster, repeatable workflow`), copy(`مؤشرات واضحة خلال دقائق`, `Clear metrics in minutes`), copy(`Dashboard قابل للتحديث`, `A refreshable dashboard`)],
-      outcomeTag: copy(`التحول`, `THE SHIFT`),
+      before: [
+        copy(`وين خسرت مبيعات؟`,`Where did I lose sales?`),
+        copy(`اي صنف عنده فرصة؟`,`Which product can grow?`),
+        copy(`كيف اوزع التارجت؟`,`How should I allocate targets?`),
+        copy(`وين رح اخلص الشهر؟`,`Where will I finish the month?`),
+        copy(`قديش لازم ابيع اليوم؟`,`How much do I need to sell today?`)
+      ],
+      after: [],
+      outcomeTag: copy(`من التقرير للقرار`, `FROM REPORT TO DECISION`),
       accent: `excel`
     };
   }
@@ -831,7 +838,7 @@ function courseCard(course) {
   const logo = course.logo || (course.id === `excel` ? `./assets/img/excel-mark.svg` : course.id === `powerbi` ? `./assets/img/powerbi-mark.svg` : `./assets/img/course-default-mark.svg`);
   const experience = experienceFor(course);
   const why = course.id === `excel`
-    ? copy(`للشغل اليومي، التحليل السريع، والأتمتة داخل Excel`, `For day-to-day work, fast analysis, and Excel automation`)
+    ? localized(course.promise)
     : course.id === `powerbi`
       ? copy(`لربط البيانات، بناء Model، وتقارير تفاعلية`, `For connected data, modeling, and interactive reporting`)
       : localized(course.fit);
@@ -927,8 +934,8 @@ function stageContent(key) {
   const cohort = state.cohort;
   const experience = experienceFor(course);
 
-  if(key === `demo`) return studioReport({course,lang:state.lang});
-  if(key === `project`) return studioProject({course,lang:state.lang});
+  if(key === `demo`) return course.id === `excel` ? excelSalesPreview(state.lang) : studioReport({course,lang:state.lang});
+  if(key === `project`) return course.id === `excel` ? excelSalesProject(state.lang) : studioProject({course,lang:state.lang});
   if(key === `trainer`) return studioTrainer({lang:state.lang});
   if(key.startsWith(`sessions-`)) {
     const page=Number(key.split(`-`)[1]);
@@ -938,6 +945,8 @@ function stageContent(key) {
       <div class="schedule-list-v11 session-page">${(cohort?.sessions || []).slice(page*5,(page+1)*5).map((session,index)=>`
         <div class="schedule-session-v11"><span>${String(page*5+index+1).padStart(2,`0`)}</span><b>${session.day || ``}</b><small>${session.date || ``}</small><em>${session.time || ``}</em></div>`).join(``)}</div>`;
   }
+  if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) && course.id === `excel`) return excelSalesOverview({course,cohort,lang:state.lang,meta:scheduleMeta(cohort),hours:durationHours(),fee:feeMarkup(cohort,true),compact:compactLayout});
+
   if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname)) return studioOverview({course, cohort, lang: state.lang, meta: scheduleMeta(cohort), hours: durationHours(), fee: feeMarkup(cohort, true), available: buildSteps().includes(`register`), compact: compactLayout});
 
   if (key === `overview`) {
@@ -1274,7 +1283,10 @@ function renderMain() {
   main.innerHTML = state.view === `home` ? homeView() : state.view === `courses` ? coursesView() : journeyView();
   bind();
   fitCurrentScreen();
-  if ((/\/catalog(?:-preview)?\.html$/).test(location.pathname)) bindStudio(state.lang);
+  if ((/\/catalog(?:-preview)?\.html$/).test(location.pathname)) {
+    bindStudio(state.lang);
+    if (state.course?.id === `excel`) bindExcelSales(state.lang);
+  }
   const focusTarget = main.querySelector(`.stage-inner`);
   const stepIdentity = `${state.view}:${state.course?.id || ``}:${state.step}:${state.lang}`;
   if (focusTarget && stepIdentity !== renderedJourneyStep) {
