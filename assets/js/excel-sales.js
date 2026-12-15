@@ -46,7 +46,7 @@ export function bindExcelSales(lang){
     filter?.addEventListener('change',()=>{report.querySelector('[data-xs-result]').innerHTML=snapshot(filter.value,lang)});
   });
 }
-export function excelSalesOverview({course,cohort,lang,meta,hours,fee,compact}){
+export function excelSalesOverview({course,cohort,lang,meta,hours,compact}){
   const t=(a,e)=>lang==='ar'?a:e;
   return `<div class="xs-hero ${compact?'xs-compact':''}"><div class="xs-copy">
     <div class="xs-overline"><span></span> X ACADEMY / SALES SERIES</div>
@@ -54,7 +54,7 @@ export function excelSalesOverview({course,cohort,lang,meta,hours,fee,compact}){
     <h1>${t('لا تستنى آخر الشهر.<br><em>اقرا مبيعاتك اليوم.</em>','Don’t wait for month-end.<br><em>Read your sales today.</em>')}</h1>
     <p class="xs-intro">${esc(localized(course.intro,lang))}</p>
     <div class="xs-skills"><span>01 ${t('فرص البيع','Opportunities')}</span><span>02 ${t('التارجت','Targets')}</span><span>03 Forecast</span></div>
-    ${cohort?`<div class="xs-facts"><div><b>${cohort.sessions?.length || 0} ${t('جلسات','sessions')}</b><small>${hours || 0} ${t('ساعة اونلاين','online hours')}</small></div><div><b dir="ltr">${esc(meta.start)} – ${esc(meta.end)}</b><small>${t('المجموعة القادمة','Next cohort')}</small></div>${fee}</div>`:''}
+    ${cohort?`<div class="xs-facts"><div><b>${cohort.sessions?.length || 0} ${t('جلسات','sessions')}</b><small>${hours || 0} ${t('ساعة اونلاين','online hours')}</small></div><div><b dir="ltr">${esc(meta.start)} – ${esc(meta.end)}</b><small>${t('المجموعة القادمة','Next cohort')}</small></div></div>`:''}
   </div>${compact?`<aside class="xs-mobile-teaser"><span>01</span><div><b>${t('جرب تقرير المبيعات','Try the sales report')}</b><small>${t('بالخطوة الجاية: غير المنطقة وشوف كيف بيتغير التوقع.','Next: change region and see the forecast update.')}</small></div></aside>`:excelSalesPreview(lang)}</div>`;
 }
 export function excelSalesProject(lang){

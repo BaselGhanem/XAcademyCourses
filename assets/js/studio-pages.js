@@ -44,10 +44,22 @@ export function studioProject({course,lang}) {
   if (course.id === `building-systems-with-ai`) return studioWorkflow(lang);
   return `  <section class="studio-project"><img src="./assets/img/hero-workspace.webp" alt="${t(`مساحة عمل توضيحية تعرض تقرير تحليل بيانات`,`Illustrative workspace showing an analytics report`)}" loading="lazy"><div><span class="studio-eyebrow">${t(`من التعلم الى التطبيق`,`FROM LEARNING TO DOING`)}</span><h2>${t(`شوف النتيجة.<br>وافهم كيف تبنيها.`,`See the result.<br>Learn how to build it.`)}</h2><p>${loc(course.promise,lang)}</p></div></section>`;
 }
-export function studioTrainer({lang}) {
+export function studioTrainer({lang,whatsapp}) {
   const t=(ar,en)=>C(lang,ar,en);
-  return `  <section class="studio-trainer"><div><span class="studio-eyebrow">${t(`مدربك في هذه الرحلة`,`YOUR TRAINER`)}</span><h2>Basel Ghanem</h2><p>${t(`Senior Sales Analyst في Dar Al-Dawaa، ومدرب ومستشار في X Academy. خبرة عملية في تحليل البيانات تتحول الى تدريب مرتبط باسئلة العمل.`,`Senior Sales Analyst at Dar Al-Dawaa and trainer and consultant at X Academy. Practical analytics experience, connected to real business questions.`)}</p></div><div><strong>4,000+</strong><span>${t(`متدرب دربهم باسل`,`professionals trained by Basel`)}</span><small>Excel · Power BI · Data Analytics</small></div></section>`;
+  const social=[
+    {name:'LinkedIn',url:'https://www.linkedin.com/in/baselghanem/',icon:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10v.1m4 10v-7m0 3a3 3 0 0 1 6 0v4"/>'},
+    {name:'Instagram',url:'https://www.instagram.com/xacademy.jo/',icon:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'},
+    {name:'WhatsApp',url:whatsapp,icon:'<path d="M4 19l1-3a8 8 0 1 1 3 3z"/><path d="M9 8c-.6 3 1.7 5.8 4.8 6.4l1.6-1.3-2-1.1-1 .9c-1.1-.5-1.8-1.2-2.2-2.2l.7-.9-1-1.9z"/>'}
+  ];
+  return `<section class="xa-trainer-profile" aria-label="${t('عن المدرب','About the trainer')}">
+    <div class="xa-trainer-name"><span class="studio-eyebrow">${t('مدربك في الدورة','YOUR TRAINER')}</span><h2>${t('باسل غانم','Basel Ghanem')}</h2><p>Senior Sales Analyst <b>·</b> X Academy</p></div>
+    <figure class="xa-trainer-photo"><img src="./assets/img/basel-ghanem-trainer.webp" alt="${t('باسل غانم','Basel Ghanem')}" width="500" height="685"></figure>
+    <div class="xa-trainer-story"><p>${t('محلل مبيعات اول في دار الدواء ومدرب في X Academy. التدريب مبني على اسئلة من الشغل اليومي، من متابعة التارجت لتحويل تقرير المبيعات لخطة واضحة.','Senior Sales Analyst at Dar Al Dawa and X Academy trainer. The training starts with questions from day-to-day work, from tracking targets to turning a sales report into an action plan.')}</p>
+    <div class="xa-trainer-stat"><div><strong dir="ltr" aria-hidden="true">4,000+</strong> <span aria-hidden="true">${t('متدرب','learners')}</span><span class="xa-trainer-sr">${t('اكثر من 4000 متدرب','More than 4,000 learners')}</span></div><small>${t('تدريب عملي على حالات من الشغل','Hands-on training with real work scenarios')}</small></div></div>
+    <nav class="xa-trainer-social" aria-label="${t('روابط التواصل مع المدرب والاكاديمية','Trainer and academy links')}">${social.filter(x=>x.url).map(x=>`<a href="${x.url}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${x.icon}</svg><span>${x.name}</span></a>`).join('')}</nav>
+  </section>`;
 }
+
 let charts = [];
 const demoData = {
   amman: [7800,9100,8700,10800,9900,12600,11900,14000,13200,14900,16300,18100],

@@ -1,0 +1,95 @@
+/* Course details: fixed journey controls and flexible content. */
+.analytics-studio .xa-trainer-profile{
+ display:grid;grid-template:"name photo" auto "story photo" auto "links photo" auto / minmax(0,1.35fr) minmax(185px,.75fr);gap:14px clamp(20px,6vw,78px);
+ align-items:center;max-width:1000px;width:100%;margin:auto;padding:clamp(12px,2.4vw,32px);
+ border:1px solid #76c6b52f;border-radius:18px;background:radial-gradient(ellipse at 16% 65%,#183e3a75,transparent 68%),#101f2a;
+}
+.xa-trainer-name{grid-area:name;min-width:0}
+.analytics-studio .stage-inner .xa-trainer-name h2{font-size:clamp(1.65rem,4.4vw,3.45rem);line-height:1.22;margin:6px 0}
+.xa-trainer-name p{font-size:clamp(.65rem,1.4vw,.84rem);margin:0;color:#b5d5d4;line-height:1.4}
+.xa-trainer-name p b{color:#64d1b9}
+.xa-trainer-photo{grid-area:photo;margin:0;height:clamp(188px,43vh,375px);width:100%;min-width:0;border-radius:13px;overflow:hidden;position:relative;background:#142f34}
+.xa-trainer-photo img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.xa-trainer-story{grid-area:story;display:grid;gap:12px;min-width:0}
+.xa-trainer-story>p{margin:0;color:#c9dce4;font-size:clamp(.81rem,1.55vw,1rem);line-height:1.7}
+.xa-trainer-stat{border-inline-start:2px solid #70dbc6;padding-inline-start:10px;display:grid;gap:4px;color:#d6e9e9}
+.xa-trainer-stat strong{display:inline-block;font-size:clamp(1.3rem,3vw,2rem);color:#91e2d1;line-height:1.1}
+.xa-trainer-stat small,.xa-trainer-stat span{font-size:.79rem}
+.xa-trainer-stat .xa-trainer-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.xa-trainer-social{grid-area:links;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.xa-trainer-social a{display:inline-flex;min-height:42px;align-items:center;gap:5px;border:1px solid #87c5bb58;border-radius:8px;padding:4px 9px;color:#ecfffb;background:#fff1;text-decoration:none;font-size:.74rem;direction:ltr}
+.xa-trainer-social a:is(:hover,:focus-visible){border-color:#96f3dd;outline-color:#96f3dd;background:#286056}
+.xa-trainer-social svg{width:16px;height:16px;flex:none}
+.analytics-studio .stage[data-step=trainer] .stage-inner{overflow:auto!important;justify-content:flex-start}
+.analytics-studio .xa-calendar{max-width:920px;width:100%;margin:auto;min-width:0}
+.xa-calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.analytics-studio .stage-inner .xa-calendar-head h2{margin:3px 0;line-height:1.25;font-size:clamp(1.35rem,3.7vw,2.5rem)}
+.xa-calendar-head p{margin:3px 0;color:#c2d8d9;font-size:clamp(.68rem,1.5vw,.89rem)}
+.xa-calendar-head .fee-card{margin:0;width:auto;min-width:max-content;padding:7px 10px;flex-shrink:0}
+.xa-calendar-head .fee-card strong{font-size:clamp(.9rem,2.1vw,1.45rem)}
+.xa-calendar-head .fee-card span{font-size:.65rem}
+.xa-calendar-time{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:clamp(.64rem,1.5vw,.86rem);color:#bfe0d6;border-block:1px solid #7fcbb332;padding:7px 0;margin:10px 0}
+.xa-calendar-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.xa-calendar-list li{display:flex;min-width:0;align-items:center;gap:7px;padding:8px;border:1px solid #80c8b442;border-radius:8px;background:#142b2c;color:#f0fcf6}
+.xa-calendar-list li>span{width:23px;flex:none;display:grid;place-items:center;aspect-ratio:1;border-radius:5px;background:#294c48;color:#a0ecd4;font:600 .64rem "IBM Plex Mono",monospace}
+.xa-calendar-list li>div{min-width:0;display:grid;gap:2px;justify-items:start}
+.xa-calendar-list b{font-size:.73rem;line-height:1.3}
+.xa-calendar-list time{font:500 .69rem/1.45 "IBM Plex Mono",monospace;color:#d1e2e7;white-space:nowrap}
+.analytics-studio .xs-hero .xs-facts{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+.analytics-studio .certificate-preview-v11.has-image{position:relative;height:min(42dvh,360px);min-height:0!important;aspect-ratio:auto;background:#0b1524;border-color:#5e7889}
+.analytics-studio .xa-certificate-full{position:absolute;display:block;inset:6px;min-height:0;min-width:0}
+.analytics-studio .certificate-preview-v11 .xa-certificate-full img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain!important;object-position:center!important;background:transparent}
+.analytics-studio .xa-certificate-full:focus-visible{outline:2px solid #94ead9;outline-offset:2px}
+.analytics-studio .registration-form-v11 .form-field{min-width:0}
+.analytics-studio .registration-form-v11 .form-field input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;height:48px;padding:7px 12px!important;font-size:16px!important;line-height:1.5!important;text-indent:0;letter-spacing:normal}
+.analytics-studio .registration-form-v11 .form-field input::placeholder{line-height:1.5;letter-spacing:normal;opacity:1}
+.analytics-studio .registration-form-v11 .compact-phone{display:flex;min-width:0;gap:6px}
+.analytics-studio .registration-form-v11 .compact-phone>input{flex:1 1 0;min-width:0;width:0}
+.analytics-studio .registration-form-v11 .compact-phone .country-box{min-width:0;flex:0 0 auto}
+@media(max-width:760px){
+ .analytics-studio .xa-trainer-profile{grid-template:"name photo" auto "story story" auto "links links" auto / minmax(0,1fr) minmax(78px,.5fr);gap:10px;padding:12px}
+ .xa-trainer-photo{height:clamp(94px,25vw,155px)}.xa-trainer-story{gap:8px}
+ .xa-calendar-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .xa-calendar-list li{padding:4px 5px;gap:5px}
+ .xa-calendar-list li>div{gap:0}.xa-calendar-list b{font-size:.64rem}.xa-calendar-list time{font-size:.62rem}
+ .xa-calendar-list li>span{width:19px;font-size:.55rem}
+ .analytics-studio .certificate-preview-v11.has-image{height:min(46dvh,330px)}
+}
+@media(max-height:540px){
+ .analytics-studio .xa-trainer-profile{gap:6px;padding:8px}.xa-trainer-photo{height:min(78px,19vh)}
+ .xa-trainer-story>p{font-size:.75rem;line-height:1.4}.xa-trainer-social a{min-height:34px}
+ .analytics-studio .certificate-preview-v11.has-image{height:min(35dvh,170px)}
+ .xa-calendar-list{gap:3px}.xa-calendar-list li{padding-block:3px}.xa-calendar-time{margin:5px 0;padding:4px 0}
+}
+@media(max-height:540px) and (min-width:520px){.xa-calendar-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.analytics-studio .stage[data-step=certificate] .certificate-v11:has(.xa-certificate-full){
+ flex:1 1 0!important;min-height:0;max-height:360px;align-items:center;
+}
+.analytics-studio .stage[data-step=certificate] .certificate-v11:has(.xa-certificate-full) .certificate-preview-v11{
+ align-self:stretch;height:100%;max-height:360px;
+}
+@media(max-width:800px),(max-height:720px){
+ .analytics-studio .stage[data-step=certificate] .certificate-v11:has(.xa-certificate-full){grid-template-rows:minmax(0,1fr);max-height:330px}
+ .analytics-studio .stage[data-step=certificate] .stage-inner>.lead{margin-bottom:3px}
+}
+@media(max-height:540px){
+ .analytics-studio .stage[data-step=certificate] .stage-inner h2{font-size:20px;margin:2px 0}
+ .analytics-studio .stage[data-step=certificate] .stage-inner>.lead{font-size:.73rem;line-height:1.4}
+}
+.analytics-studio .stage[data-step=register] .stage-inner{overflow-y:auto!important;overflow-x:hidden!important;justify-content:flex-start}
+.analytics-studio .stage[data-step=register] .stage-inner>*{flex-shrink:0}
+@media(max-height:450px){
+ .analytics-studio .stage[data-step=schedule]:has(.xa-calendar) .stage-inner{padding-block:4px!important}
+ .analytics-studio .stage-inner .xa-calendar-head h2{font-size:1rem;margin:2px 0}
+ .xa-calendar-head .section-kicker{display:none}
+ .xa-calendar-head .fee-card{padding:4px 7px}.xa-calendar-head .fee-card strong{font-size:.88rem}
+ .xa-calendar-time{margin:3px 0;padding:3px 0}
+ .xa-calendar-list li{padding:2px 4px}.xa-calendar-list li>span{width:16px}
+}
+@media(max-width:800px) and (max-height:700px){
+ .analytics-studio .stage[data-step=register] .stage-inner{padding-block:9px!important}
+ .analytics-studio .stage[data-step=register] .stage-inner h2{font-size:24px;margin:4px 0 6px}
+ .analytics-studio .stage[data-step=register] .stage-inner>.lead{font-size:.78rem;line-height:1.45;margin:0 0 8px}
+ .analytics-studio .registration-form-v11{gap:7px}
+ .analytics-studio .registration-form-v11 .form-field{gap:4px}
+}

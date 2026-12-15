@@ -23,7 +23,7 @@ test('responsive Excel journey with matched sessions and distinct sales examples
  let browser;
  try {
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN,args:['--no-sandbox','--disable-dev-shm-usage']});
- const variants=[{width:1440,height:900,lang:'ar'},{width:1366,height:768,lang:'en'},{width:390,height:844,lang:'ar'},{width:320,height:600,lang:'en'}];
+ const variants=[{width:1440,height:900,lang:'ar'},{width:1366,height:768,lang:'en'},{width:390,height:844,lang:'ar'},{width:320,height:600,lang:'en'},{width:568,height:360,lang:'ar'}];
  for(const {width,height,lang} of variants){
   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});await p.clock.setFixedTime(new Date('2026-12-15T12:45:00Z'));
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -41,6 +41,7 @@ test('responsive Excel journey with matched sessions and distinct sales examples
   if(lang==='en'){await p.getByRole('button',{name:'EN',exact:true}).click();await p.getByText('Excel Sales Intelligence',{exact:true}).waitFor();}
   const checkOverflow=async()=>assert(await p.locator('.stage-inner').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'no horizontal overflow at '+width);
   await checkOverflow();
+  assert.equal(await p.locator('.xs-hero .fee-card').count(),0);
   const next=p.locator('[data-action=next]'); await next.waitFor();
   if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-overview-${width}.png`,animations:'disabled'});
   if(await p.locator('[data-step=overview] .xs-compact').count()) await next.click();
@@ -54,9 +55,42 @@ test('responsive Excel journey with matched sessions and distinct sales examples
   await p.locator('.xs-coach img').evaluate(img=>img.decode());
   await checkOverflow();
   if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-report-${width}.png`,animations:'disabled'});
-  for(let j=0;j<19 && !await p.locator('[data-step=sessions-0]').count();j++) await next.click();
-  assert.match(await p.locator('[data-step=sessions-0]').innerText(),/03-01-2027/);
-  await next.click(); assert.match(await p.locator('[data-step=sessions-1]').innerText(),/24-01-2027/);
+  const go=async key=>{
+    for(let j=0;j<22&&!await p.locator(`[data-step=${key}]`).count();j++)await next.click();
+    await p.locator(`[data-step=${key}]`).waitFor();
+    await checkOverflow();
+  };
+  await go('trainer');
+  assert.equal(await p.locator('.xa-trainer-social a').count(),3);
+  const destinations=await p.locator('.xa-trainer-social a').evaluateAll(els=>els.map(a=>a.href));
+  assert.deepEqual(destinations,['https://www.linkedin.com/in/baselghanem/','https://www.instagram.com/xacademy.jo/','https://wa.me/962797816377']);
+  await p.locator('.xa-trainer-photo img').evaluate(img=>img.decode());
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-trainer-${width}.png`,animations:'disabled'});
+  await go('schedule');
+  assert.equal(await p.locator('.xa-calendar time').count(),10);
+  assert.equal(await p.locator('.xa-calendar .fee-card').count(),1);
+  assert.equal(await p.locator('.xa-calendar time').first().innerText(),'03-01-2027');
+  assert.equal(await p.locator('.xa-calendar time').last().innerText(),'24-01-2027');
+  assert(await p.locator('.stage-inner').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'calendar fits without scrolling at '+width+'x'+height);
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-calendar-${width}.png`,animations:'disabled'});
+  await next.click();
+  assert.equal(await p.locator('[data-step=certificate]').count(),1,'no separate date steps');
+  const cert=p.locator('.xa-certificate-full img');
+  await cert.evaluate(img=>img.decode());
+  const crop=await cert.evaluate(img=>{
+    const r=img.getBoundingClientRect(), frame=img.closest('.certificate-preview-v11').getBoundingClientRect(), stage=img.closest('.stage').getBoundingClientRect();
+    return {fit:getComputedStyle(img).objectFit,fits:r.top>=Math.max(frame.top,stage.top)-1&&r.bottom<=Math.min(frame.bottom,stage.bottom)+1&&r.left>=frame.left-1&&r.right<=frame.right+1};
+  });
+  assert.deepEqual(crop,{fit:'contain',fits:true});
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-certificate-${width}.png`,animations:'disabled'});
+  await go('register');
+  for(const [id,value] of [['reg-name','ليان عبدالله'],['reg-mobile','791234567'],['reg-title','مندوب مبيعات']]){
+    const field=p.locator('#'+id);await field.fill(value);
+    assert.equal(await field.evaluate(e=>e.value),value);
+    assert(await field.evaluate(e=>e.clientWidth>=95&&parseFloat(getComputedStyle(e).lineHeight)>=22));
+  }
+  assert.equal(await p.locator('.registration-context-v11 .fee-card').count(),0);
+  if(process.env.XC_SHOTS)await p.screenshot({path:`${process.env.XC_SHOTS}/xc-register-${width}.png`,animations:'disabled'});
   assert.deepEqual(errors,[]);await p.close();
  }
  }finally{await browser?.close();server.close()}

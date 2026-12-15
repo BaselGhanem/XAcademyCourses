@@ -1,5 +1,5 @@
-import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=1";
-import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=7";
+import { excelSalesOverview, excelSalesPreview, excelSalesProject, bindExcelSales } from "./excel-sales.js?v=2";
+import { studioOverview, studioReport, studioProject, studioTrainer, bindStudio } from "./studio-pages.js?v=8";
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getFirestore, collection, getDocs, getDoc, doc, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, brand } from './firebase-config.js';
@@ -904,7 +904,7 @@ function buildSteps() {
   const registrationAvailable = course.visibility === 'open' && state.cohort && isPublicRun(state.cohort);
   if (registrationAvailable) {
     steps.push(`schedule`);
-    for(let i=0;i<Math.ceil((state.cohort.sessions?.length || 0)/5);i++) steps.push(`sessions-${i}`);
+    if(!useExcelCalendar(course,state.cohort)) for(let i=0;i<Math.ceil((state.cohort.sessions?.length || 0)/5);i++) steps.push(`sessions-${i}`);
   }
   if (cert.enabled) steps.push(`certificate`, ...(compactLayout ? [`certificate-details`] : []));
 
@@ -913,6 +913,22 @@ function buildSteps() {
   steps.push('register');
   if (isFull()) return [...steps, 'waiting'];
   return [...steps, 'review', 'confirmation'];
+}
+
+function useExcelCalendar(course,cohort) {
+  const sessions=datedSessions(cohort);
+  return course?.id === `excel` && sessions.length > 0 && sessions.length <= 10
+    && sessions.length === cohort.sessions?.length && new Set(sessions.map(item=>String(item.time||'').trim())).size === 1;
+}
+
+function renderExcelCalendar(cohort, meta, hours) {
+  const sessions=datedSessions(cohort);
+  const localTime=state.lang === `ar` ? meta.time : meta.time.replace(/مساء[ً]?/g,'PM').replace(/صباح(?:ا|اً|ً)?/g,'AM');
+  return `<section class="xa-calendar">
+    <header class="xa-calendar-head"><div><span class="section-kicker">${copy('مجموعة التدريب','TRAINING COHORT')}</span><h2>${copy('المواعيد والرسوم','Schedule and fee')}</h2><p>${escapeHtml(localized(cohort.name))}</p></div>${feeMarkup(cohort,true)}</header>
+    <div class="xa-calendar-time"><b>${sessions.length} ${copy('جلسات','sessions')} · ${hours || '—'} ${copy('ساعة','hours')}</b><span>${escapeHtml(localTime)} · ${copy('بتوقيت عمان','Amman time')}</span></div>
+    <ol class="xa-calendar-list" aria-label="${copy('كل مواعيد الجلسات','All session dates')}">${sessions.map((item,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><b>${scheduleDayName(item.parsedDate)}</b><time dir="ltr" datetime="${item.date.split('-').reverse().join('-')}">${escapeHtml(item.date)}</time></div></li>`).join('')}</ol>
+  </section>`;
 }
 
 function feeMarkup(cohort, compact = false) {
@@ -936,7 +952,7 @@ function stageContent(key) {
 
   if(key === `demo`) return course.id === `excel` ? excelSalesPreview(state.lang) : studioReport({course,lang:state.lang});
   if(key === `project`) return course.id === `excel` ? excelSalesProject(state.lang) : studioProject({course,lang:state.lang});
-  if(key === `trainer`) return studioTrainer({lang:state.lang});
+  if(key === `trainer`) return studioTrainer({lang:state.lang,whatsapp:brand.whatsapp});
   if(key.startsWith(`sessions-`)) {
     const page=Number(key.split(`-`)[1]);
     return `<span class="section-kicker">${copy(`جدول التدريب`,`TRAINING CALENDAR`)}</span>
@@ -945,7 +961,7 @@ function stageContent(key) {
       <div class="schedule-list-v11 session-page">${(cohort?.sessions || []).slice(page*5,(page+1)*5).map((session,index)=>`
         <div class="schedule-session-v11"><span>${String(page*5+index+1).padStart(2,`0`)}</span><b>${session.day || ``}</b><small>${session.date || ``}</small><em>${session.time || ``}</em></div>`).join(``)}</div>`;
   }
-  if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) && course.id === `excel`) return excelSalesOverview({course,cohort,lang:state.lang,meta:scheduleMeta(cohort),hours:durationHours(),fee:feeMarkup(cohort,true),compact:compactLayout});
+  if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname) && course.id === `excel`) return excelSalesOverview({course,cohort,lang:state.lang,meta:scheduleMeta(cohort),hours:durationHours(),compact:compactLayout});
 
   if (key === `overview` && (/\/catalog(?:-preview)?\.html$/).test(location.pathname)) return studioOverview({course, cohort, lang: state.lang, meta: scheduleMeta(cohort), hours: durationHours(), fee: feeMarkup(cohort, true), available: buildSteps().includes(`register`), compact: compactLayout});
 
@@ -1026,6 +1042,7 @@ function stageContent(key) {
   if (key === `schedule`) {
     const meta = scheduleMeta(cohort);
     const hours = durationHours();
+    if(useExcelCalendar(course,cohort)) return renderExcelCalendar(cohort,meta,hours);
     return `
       <span class="section-kicker">${copy(`قبل أن تحجز`, `BEFORE YOU BOOK`)}</span>
       <h2>${txt(`scheduleInvestment`)}</h2>
@@ -1058,7 +1075,7 @@ function stageContent(key) {
       <p class="lead">${cert.note}</p>
       <div class="certificate-v11">
         <div class="certificate-preview-v11 ${actualImage ? `has-image` : `is-generic`}">
-          ${actualImage ? `<img src="${cert.imageUrl}" alt="${cert.title}">` : `
+          ${actualImage ? `<a class="xa-certificate-full" href="${escapeHtml(cert.imageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${copy('افتح صورة الشهادة بالحجم الكامل','Open the full-size certificate')}"><img src="${escapeHtml(cert.imageUrl)}" alt="${escapeHtml(cert.title)}"></a>` : `
             <div class="credential-abstract">
               <span>X ACADEMY</span>
               <small>${copy(`صورة توضيحية للشهادة`, `CERTIFICATE PREVIEW`)}</small>
@@ -1100,14 +1117,14 @@ function stageContent(key) {
           <span>${localized(course.shortTitle)}</span>
           <b>${localized(course.title)}</b>
           <p>${localized(cohort?.name) || ``}</p>
-          ${feeMarkup(cohort, true)}
+          ${course.id === `excel` ? `` : feeMarkup(cohort, true)}
           <small>${txt(`privacy`)}</small>
         </div>
         <div class="registration-form registration-form-v11" id="registration-form">
-          <label class="form-field"><span>${state.lang === `ar` ? `الاسم` : `Name`}</span><input id="reg-name" type="text" autocomplete="name" value="${escapeHtml(state.form.name || ``)}" placeholder="${txt(`namePh`)}"></label>
+          <label class="form-field"><span>${state.lang === `ar` ? `الاسم` : `Name`}</span><input id="reg-name" type="text" dir="auto" autocomplete="name" value="${escapeHtml(state.form.name || ``)}" placeholder="${copy('الاسم الكامل','Full name')}"></label>
           <label class="form-field"><span>${txt(`email`)}</span><input id="reg-email" type="email" autocomplete="email" value="${escapeHtml(state.form.email || ``)}" placeholder="${txt(`emailPh`)}" dir="ltr"></label>
-          <div class="form-field phone-form-field"><span>${txt(`mobile`)}</span><div class="phone-row compact-phone"><div class="country-box"><button class="country-btn" id="country-btn" type="button" aria-expanded="${state.countryOpen}" aria-haspopup="listbox">${flagImage(state.country)}<b>${state.country.code}</b><span class="country-name">${state.lang === `ar` ? state.country.ar : state.country.en}</span></button>${state.countryOpen ? countryPicker() : ``}</div><input id="reg-mobile" aria-label="${txt(`mobile`)}" class="phone-input" inputmode="tel" autocomplete="tel-national" value="${escapeHtml(state.form.mobile || ``)}" placeholder="${txt(`phonePh`)}" dir="ltr"></div></div>
-          <label class="form-field"><span>${txt(`jobTitle`)}</span><input id="reg-title" type="text" autocomplete="organization-title" value="${escapeHtml(state.form.title || ``)}" placeholder="${txt(`titlePh`)}"></label>
+          <div class="form-field phone-form-field"><span>${txt(`mobile`)}</span><div class="phone-row compact-phone"><div class="country-box"><button class="country-btn" id="country-btn" type="button" aria-expanded="${state.countryOpen}" aria-haspopup="listbox">${flagImage(state.country)}<b>${state.country.code}</b><span class="country-name">${state.lang === `ar` ? state.country.ar : state.country.en}</span></button>${state.countryOpen ? countryPicker() : ``}</div><input id="reg-mobile" aria-label="${txt(`mobile`)}" class="phone-input" inputmode="tel" autocomplete="tel-national" value="${escapeHtml(state.form.mobile || ``)}" placeholder="${copy('79 123 4567','79 123 4567')}" dir="ltr"></div></div>
+          <label class="form-field"><span>${txt(`jobTitle`)}</span><input id="reg-title" type="text" dir="auto" autocomplete="organization-title" value="${escapeHtml(state.form.title || ``)}" placeholder="${copy('مثال: مندوب مبيعات','e.g. Sales Representative')}"></label>
           <div class="error" id="field-error" role="alert" aria-live="polite"></div>
         </div>
       </div>
@@ -1129,7 +1146,7 @@ function stageContent(key) {
           <div class="review-line"><small>Email</small><b>${escapeHtml(state.form.email || ``)}</b></div>
         </div>
         <div class="review-action-v11">
-          ${feeMarkup(cohort)}
+          ${course.id === `excel` ? `` : feeMarkup(cohort)}
           <div class="next-note next-note-v11"><small>${txt(`paymentBoxTitle`)}</small><b>${copy(`أرسل الطلب الآن، وأكمل التسجيل مع مسؤول X Academy.`, `Submit now, then complete registration with X Academy.`)}</b><p>${publicPaymentMessage(cohort)}</p></div>
         </div>
       </div>
