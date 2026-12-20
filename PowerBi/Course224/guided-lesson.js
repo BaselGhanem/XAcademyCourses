@@ -5,7 +5,7 @@ const configs = {
     stages: [
       ['start', 'تعرّف على Nova', 'قصة الشركة وهدف الدرس', 'قبل ما تفتح Power BI، افهم السؤال اللي بدنا نجاوب عليه من بيانات Nova.', ['.day-intro-grid']],
       ['setup', 'جهّز جهازك وملفاتك', 'Power BI وملفات Nova', 'افتح Power BI Desktop وحمّل حزمة Nova. كل روابط اليوم موجودة هون.', ['#installPanel', '#filesPanel', '#liveSessionPanel']],
-      ['understand', 'افهم رحلة البيانات', 'المصادر وETL', 'شوف كيف بننتقل من مصادر متفرقة لبيانات جاهزة للتحليل.', ['#topicsPanel', '#visualGuidePanel', '#recordingHeroWrap']],
+      ['understand', 'افهم رحلة البيانات', 'المصادر وETL', 'شوف كيف بننتقل من مصادر متفرقة لبيانات جاهزة للتحليل.', ['#topicsPanel', '#visualGuidePanel']],
       ['build', 'وصّل البيانات وابنِ التقرير', 'خطوات التطبيق', 'وصل المصادر، واعمل أول بطاقة إيراد ورسم وسلايسر.', ['#buildPanel']],
       ['check', 'جرّب التحدي', 'المخرج وتسجيل الإتمام', 'استخدم التقرير لتختار الفرع أو المنطقة اللي تستحق متابعة.', ['#challengePanel', '#completeBox']]
     ]
@@ -16,7 +16,7 @@ const configs = {
     stages: [
       ['start', 'شخّص مشكلة البيانات', 'حالة Nova وهدف الدرس', 'قبل ما تغيّر أي قيمة، حدّد شو بيمثّل كل صف: فرع واحد في يوم واحد.', ['.day-intro-grid']],
       ['setup', 'جهّز مختبر التنظيف', 'حزمة Nova وملفات التمرين', 'نزّل حزمة التمرين وافتح ملف الفروع. بعد التنظيف، جرّب التحديث وتأكد من عدد الصفوف.', ['#filesPanel', '#installPanel', '#liveSessionPanel']],
-      ['understand', 'افهم أدوات Power Query', 'أنواع البيانات والأخطاء والتكرارات', 'راجع دليل التنظيف المصوّر، وشوف كيف تميّز الخطأ والقيمة الناقصة والتكرار.', ['#topicsPanel', '#visualGuidePanel', '#recordingHeroWrap']],
+      ['understand', 'افهم أدوات Power Query', 'أنواع البيانات والأخطاء والتكرارات', 'راجع دليل التنظيف المصوّر، وشوف كيف تميّز الخطأ والقيمة الناقصة والتكرار.', ['#topicsPanel', '#visualGuidePanel']],
       ['build', 'نظّف وجرّب التحديث', 'من فحص المصدر إلى Applied Steps', 'نظّف التواريخ والنصوص، ووثّق الاستثناءات. بالنهاية اعمل Refresh للتأكد إن الخطوات قابلة للتكرار.', ['#buildPanel']],
       ['check', 'طبّق على بيانات العملاء', 'التحدي والتحقق من النتيجة', 'نظّف Customer Master باستخدام قائمة التحقق، وبعدين سجّل إتمام الدرس.', ['#challengePanel', '#completeBox']]
     ]
@@ -27,7 +27,7 @@ const configs = {
     stages: [
       ['start', 'ليش نوقف النسخ واللصق؟', 'مشكلة Nova وهدف اليوم', 'Nova بتستلم ملف مبيعات كل شهر. اليوم رح تبني طريقة تتحدث بمجرد إضافة الملف الجديد للمجلد.', ['.day-intro-grid']],
       ['setup', 'جهّز ملفات المختبر', 'ملفات الشهور والجداول المرجعية', 'نزّل حزمة Nova وجهّز ملفات يناير إلى مارس وجداول الفروع والعملاء والمنتجات. خلي ملف أبريل خارج المجلد لمرحلة الاختبار.', ['#filesPanel', '#liveSessionPanel']],
-      ['understand', 'اختَر الأداة المناسبة', 'Append وFrom Folder وMerge', 'شوف الفرق بالرسومات: متى تجمع الصفوف، ومتى تجمع ملفات مجلد كامل، ومتى تضيف أعمدة بالربط على مفتاح مشترك.', ['#topicsPanel', '#visualGuidePanel', '#pqComparePanel', '#recordingHeroWrap']],
+      ['understand', 'اختَر الأداة المناسبة', 'Append وFrom Folder وMerge', 'شوف الفرق بالرسومات: متى تجمع الصفوف، ومتى تجمع ملفات مجلد كامل، ومتى تضيف أعمدة بالربط على مفتاح مشترك.', ['#topicsPanel', '#visualGuidePanel', '#pqComparePanel']],
       ['build', 'اجمع الملفات واربط الجداول', 'Combine Files وMerge', 'اجمع ملفات يناير إلى مارس، واحتفظ باسم الملف المصدر. اربط الجداول المرجعية وتأكد إن الربط ما ضاعف الصفوف.', ['#buildPanel']],
       ['check', 'اختبر أبريل بضغطة Refresh', 'من 120,000 إلى 160,000 صف', 'ضيف ملف أبريل للمجلد واعمل Refresh. تأكد إن العدد وصل 160,000 صف من غير نسخ ولصق أو تعديل أي خطوة.', ['#challengePanel', '#completeBox']]
     ]
@@ -38,7 +38,7 @@ const configs = {
     stages: [
       ['start', 'ليش Nova بحاجة لنموذج؟', 'من جداول جاهزة لنموذج مبيعات', 'بيانات Nova صارت جاهزة للتحديث، بس لسه بدنا نربطها بطريقة تخلي كل فلتر يعطي النتيجة الصح.', ['.day-intro-grid']],
       ['setup', 'جهّز مختبر النموذج', 'ملفات Excel وبيانات Nova', 'نزّل حزمة اليوم. جهّز ملفات يناير إلى أبريل وجداول المنتجات والعملاء والفروع والتاريخ قبل التطبيق.', ['#filesPanel', '#liveSessionPanel']],
-      ['understand', 'افهم الفرق بين الدمج والعلاقة', 'Merge وAppend وStar Schema', 'راجع متى تجمع صفوف أو تضيف أعمدة في Power Query، ومتى تترك الجداول منفصلة وتربطها داخل نموذج Power BI.', ['#topicsPanel', '#day4ComparisonSection', '#visualGuidePanel', '#recordingHeroWrap']],
+      ['understand', 'افهم الفرق بين الدمج والعلاقة', 'Merge وAppend وStar Schema', 'راجع متى تجمع صفوف أو تضيف أعمدة في Power Query، ومتى تترك الجداول منفصلة وتربطها داخل نموذج Power BI.', ['#topicsPanel', '#day4ComparisonSection', '#visualGuidePanel']],
       ['build', 'ابنِ النموذج النجمي', 'FactSales و4 جداول أبعاد', 'حدد شو بيمثل الصف بكل جدول، وافحص المفاتيح. راجع العلاقات اللي اقترحها Auto Detect، وبعدين أضف الناقص وتحقق من اتجاه الفلترة.', ['#buildPanel']],
       ['check', 'اختبر علاقات النموذج', 'من المفاتيح لنتائج الفلاتر', 'تأكد إن علاقات العملاء والتاريخ بتفلتر FactSales صح، وقارن إيراد المعاملات قبل وبعد استخدام فلاتر الأبعاد.', ['#challengePanel', '#completeBox']]
     ]
@@ -49,7 +49,7 @@ const configs = {
     stages: [
       ['start', 'شوف التقرير اللي رح تبنيه', 'أول لوحة مبيعات لـ Nova', 'ابدأ من النتيجة: أربع بطاقات مؤشرات، واتجاه المبيعات، ومقارنات بين الفئات والفروع. الصورة مرجع للتصميم، مش لأرقام النموذج.', ['.day-intro-grid', '#day5ExpectedOutcome']],
       ['setup', 'جهّز مشروع Nova', 'حزمة PBIP وبيانات المبيعات', 'نزّل ملفات اليوم، وافتح مشروع Power BI واعمل Refresh للنموذج اللي فيه 160 ألف معاملة.', ['#filesPanel', '#liveSessionPanel']],
-      ['understand', 'متى تستخدم عمود ومتى Measure؟', 'حسابات الصف وDAX', 'فرّق بين قيمة بتحسبها لكل صف داخل Power Query ومؤشر بتحسبه حسب الفلاتر في التقرير. الشرح المصوّر والتسجيل هون.', ['#topicsPanel', '#visualGuidePanel', '#recordingHeroWrap']],
+      ['understand', 'متى تستخدم عمود ومتى Measure؟', 'حسابات الصف وDAX', 'فرّق بين قيمة بتحسبها لكل صف داخل Power Query ومؤشر بتحسبه حسب الفلاتر في التقرير. الشرح المصوّر والتسجيل هون.', ['#topicsPanel', '#visualGuidePanel']],
       ['build', 'احسب واعرض المبيعات', 'من الأعمدة للبطاقات والرسوم', 'ضيف أعمدة المبيعات والخصم، وابنِ المقاييس. بعدها وزّع المؤشرات والرسوم، واضبط ترتيب الشهور وفلاتر الشهر والفرع والفئة.', ['#buildPanel']],
       ['check', 'جرّب الفلاتر واشرح النتيجة', 'تحدي لوحة المبيعات', 'غيّر اختيار الفلاتر وراقب المؤشرات. اشرح كيف تغير الرقم مع إن معادلة DAX نفسها ما تغيرت.', ['#challengePanel', '#completeBox']]
     ]
@@ -60,7 +60,7 @@ const configs = {
     stages: [
       ["start","ليش الرقم بتغيّر؟","نفس المقياس، فلاتر مختلفة","ابدأ من تقرير اليوم الخامس: غيّر الشهر أو المنطقة أو الفئة ولاحظ كيف تتغير النتيجة بدون تعديل المعادلة.",[".day-intro-grid"]],
       ["setup","جهّز ملف المختبر","ملف Nova.pbix","افتح ملف Nova الجاهز من نهاية اليوم الخامس قبل ما تضيف أي مقياس.",["#filesPanel","#liveSessionPanel"]],
-      ["understand","افهم الفلتر داخل DAX","CALCULATE وREMOVEFILTERS","راجع كيف تضيف فلتر أو تستبدله أو تزيله، وشوف الصيغ الجاهزة للنسخ مع شرح كل مقياس.",["#visualGuidePanel","#topicsPanel","#day6MeasuresPanel","#recordingHeroWrap"]],
+      ["understand","افهم الفلتر داخل DAX","CALCULATE وREMOVEFILTERS","راجع كيف تضيف فلتر أو تستبدله أو تزيله، وشوف الصيغ الجاهزة للنسخ مع شرح كل مقياس.",["#visualGuidePanel","#topicsPanel","#day6MeasuresPanel"]],
       ["build","ابنِ صفحة تحليل السياق","المقاييس والرسوم والسلايسرات","طبّق المقاييس على بطاقات ورسوم، وبيّن حصة كل فئة من الإجمالي قبل ما تختبر تفاعل الرسوم.",["#buildPanel"]],
       ["check","غيّر تفاعل رسم واحد","اختبار Edit Interactions","عطّل تأثير رسم واحد عمدا، ثم وضّح ليش بعض الأرقام تغيرت وليش الرسم اللي اخترته ضل ثابت.",["#challengePanel","#completeBox"]]
     ]
@@ -72,7 +72,7 @@ const configs = {
       ["start","مراجعة شاملة للأيام 1–7","Phase 01 — Comprehensive Review","ابدأ من الصفر باستخدام بيانات Cheezy الجديدة ثم انتقل إلى تصميم التقرير.",[".day-intro-grid"]],
       ["setup","حمّل بيانات Cheezy","Cheezy Sales Dataset","حمّل الملف المضغوط وفك الضغط وافتح تقرير Power BI فارغ.",["#filesPanel","#liveSessionPanel"]],
       ["understand","راجع مهارات الأيام السابقة","Power Query وModeling وDAX وTime Intelligence","راجع استيراد البيانات وتنظيفها والعلاقات وجدول التاريخ والمقاييس والسياق الزمني.",["#topicsPanel"]],
-      ["build","طبّق المراجعة ثم طوّر التقرير","Phase 02 — Report Design & UX","ابنِ نموذج Cheezy وتقرير المبيعات أولاً ثم طبّق Visual Hierarchy وTooltip وDrillthrough وNavigation.",["#buildPanel","#visualGuidePanel","#recordingHeroWrap"]],
+      ["build","طبّق المراجعة ثم طوّر التقرير","Phase 02 — Report Design & UX","ابنِ نموذج Cheezy وتقرير المبيعات أولاً ثم طبّق Visual Hierarchy وTooltip وDrillthrough وNavigation.",["#buildPanel","#visualGuidePanel"]],
       ["check","اختبر التقرير قبل وبعد","تصميم أوضح، نفس الأرقام","تحقق من المقاييس والفلاتر ثم اعرض أثر التصميم على القرار.",["#challengePanel","#completeBox"]]
     ]
   },
@@ -82,7 +82,7 @@ const configs = {
     stages: [
       ["start","حدد وين المستخدم بضيع","فلاتر واضحة واختيارات محفوظة","تخيّل مدير مبيعات فلتر الشهر وبعدين تنقل بين صفحات الفروع والفئات: شو لازم يظل محفوظ، وشو لازم يتغير؟",[".day-intro-grid"]],
       ["setup","جهّز مشروع التفاعل","مشروع Nova","افتح ملف البداية وطبّق التفاعلات داخل التقرير.",["#filesPanel","#liveSessionPanel"]],
-      ["understand","افهم نطاق كل فلتر","من الرسم للصفحة للتقرير","فرّق بين نطاقات الفلاتر، وشوف ليش الـBookmark اللي هدفه إظهار لوحة الفلاتر ما لازم يغيّر البيانات.",["#topicsPanel","#recordingHeroWrap"]],
+      ["understand","افهم نطاق كل فلتر","من الرسم للصفحة للتقرير","فرّق بين نطاقات الفلاتر، وشوف ليش الـBookmark اللي هدفه إظهار لوحة الفلاتر ما لازم يغيّر البيانات.",["#topicsPanel"]],
       ["build","ابنِ أدوات التحكم","المزامنة والـBookmarks والعنوان","زامن سلايسر التاريخ، واعمل لوحة فلاتر تنفتح وتنسكر بدون إعادة ضبط الاختيارات. بعدها جرّب Field Parameter وعنوان يتغير مع الاختيار.",["#buildPanel"]],
       ["check","اختبر الاختيار قبل وبعد","نفس الفلاتر، نتيجة يمكن إثباتها","غيّر طريقة العرض والتنقل وافتح لوحة الفلاتر وسكّرها. تأكد إن اختياراتك ظلت محفوظة وقارن قيمة واحدة بالأرقام.",["#challengePanel","#completeBox"]]
     ]
@@ -93,7 +93,7 @@ const configs = {
     stages: [
       ["start","اختَر القرار اللي بدك تدعمه","سؤال واحد وحدود واضحة","ابدأ بسؤال مبيعات من Nova. حدّد مين رح يستخدم التقرير وأي فئة أو فرع القرار رح يؤثر عليه.",[".day-intro-grid"]],
       ["setup","جهّز ملفات المشروع","نموذج البداية ومعايير الـ100 نقطة","نزّل حزمة المشروع وراجع معايير التقييم الموضحة في نهاية اليوم.",["#filesPanel","#liveSessionPanel"]],
-      ["understand","خطّط لإثبات صحة التقرير","مصدر موثّق ومقاييس قابلة للتحقق","حدّد شو بيمثل الصف، وكيف رح تقارن المقاييس مع المصدر، وكيف رح تختبر إن الفلاتر بتأثر على الرسوم بالطريقة المقصودة.",["#topicsPanel","#recordingHeroWrap"]],
+      ["understand","خطّط لإثبات صحة التقرير","مصدر موثّق ومقاييس قابلة للتحقق","حدّد شو بيمثل الصف، وكيف رح تقارن المقاييس مع المصدر، وكيف رح تختبر إن الفلاتر بتأثر على الرسوم بالطريقة المقصودة.",["#topicsPanel"]],
       ["build","ابنِ التقرير واختبره","من النموذج للتفاعل والقرار","ابنِ المؤشرات والرسوم، وجرّب الفلاتر وصفحة التفاصيل أو التلميح. احفظ ملف PBIX وافتحه من جديد قبل التسليم.",["#buildPanel"]],
       ["check","سلّم نتيجة وتوصية وحدّ من حدودها","التسليم النهائي","سلّم التقرير والأدلة والتوصية وراجع معايير التقييم قبل الإتمام.",["#challengePanel","#completeBox"]]
     ]
@@ -170,17 +170,6 @@ export function mountGuidedLesson(day) {
   one('[data-course-nav]',root).append(courseNav);
   shortcuts.append(quick);
   for (const [i, group] of groups.entries()) parts[i].append(...group);
-  const recording=one('#recordingHeroWrap',root);
-  if (recording && !recording.hidden) {
-    const wrapper=document.createElement('details');
-    wrapper.className='d7-extra d-guided-recording';
-    const summary=document.createElement('summary');
-    summary.textContent='شاهد تسجيل اليوم';
-    const video=one('iframe',recording);
-    if (video) video.loading='lazy';
-    recording.before(wrapper);
-    wrapper.append(summary,recording);
-  }
   quickWrap.before(root);
   quickWrap.hidden=true;
   previousLayout.hidden=true;
@@ -198,6 +187,7 @@ export function mountGuidedLesson(day) {
   function readHash() {
     let hash=location.hash.slice(1);
     try { hash=decodeURIComponent(hash); } catch {}
+    if (hash===`recordingHeroWrap`) return {all:false,index:active,target:document.getElementById(hash)};
     if (hash===idFor('review')) return {all:true,index:active};
     const direct=cfg.stages.findIndex(stage=>idFor(stage[0])===hash);
     if (direct>=0) return {all:false,index:direct};
