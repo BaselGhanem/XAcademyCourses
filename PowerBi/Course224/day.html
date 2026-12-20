@@ -58,6 +58,25 @@
       </div>
     </section>
 
+    <section class="recording-hero-wrap" id="recordingHeroWrap" hidden>
+      <div class="shell">
+        <article class="recording-hero-panel">
+          <div class="recording-hero-head">
+            <div class="recording-hero-copy">
+              <div class="recording-label-row">
+                <span class="panel-kicker">SESSION RECORDING</span>
+                <span class="recording-live-badge"><i></i> AVAILABLE NOW</span>
+              </div>
+              <h2>تسجيل الجلسة</h2>
+              <p>شاهد الجلسة كاملة أو ارجع لأي جزء تحتاج مراجعته.</p>
+            </div>
+            <div class="recording-day-badge">DAY <span id="recordingDayNumber"></span></div>
+          </div>
+          <div class="video-stage" id="videoBox"></div>
+        </article>
+      </div>
+    </section>
+
     <nav class="day-quick-nav-wrap" id="day7LegacyNav" aria-label="وصول سريع لمحتوى اليوم">
       <div class="shell day-quick-nav" id="dayQuickNav">
         <span class="day-quick-label">وصول سريع</span>
@@ -159,24 +178,7 @@
       </div>
     </section>
 
-    <section class="recording-hero-wrap" id="recordingHeroWrap" hidden>
-      <div class="shell">
-        <article class="recording-hero-panel">
-          <div class="recording-hero-head">
-            <div class="recording-hero-copy">
-              <div class="recording-label-row">
-                <span class="panel-kicker">SESSION RECORDING</span>
-                <span class="recording-live-badge"><i></i> AVAILABLE NOW</span>
-              </div>
-              <h2>تسجيل الجلسة</h2>
-              <p>شاهد الجلسة كاملة أو ارجع لأي جزء تحتاج مراجعته.</p>
-            </div>
-            <div class="recording-day-badge">DAY <span id="recordingDayNumber"></span></div>
-          </div>
-          <div class="video-stage" id="videoBox"></div>
-        </article>
-      </div>
-    </section>
+
 
 
     <section class="day4-comparison-wrap" id="day4ComparisonSection" aria-labelledby="day4ComparisonTitle" hidden>
@@ -469,7 +471,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
 
   <script src="data.js?v=20261220-cheezy"></script>
   <script src="progress.js"></script>
-  <script src="videos.js?v=20261206-day7"></script>
+  <script src="videos.js?v=20261220-day8"></script>
   <script src="access.js"></script>
   <script>
     const student = CourseProgress.isAuthenticated() ? CourseProgress.getProfile()?.name : null;
@@ -679,15 +681,15 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
       : '<a href="dashboard.html">العودة للمركز</a>';
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
-    if (day.id === 7) import("./day7-journey.js?v=1").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
-    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 3) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 4) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 5) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 6) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 8) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 9) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 10) import("./guided-lesson.js?v=20261220-cheezy").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 7) import("./day7-journey.js?v=20261220-recording-first").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
+    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 3) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 4) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 5) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 6) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 8) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 9) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 10) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     }
   </script>
 </body>
