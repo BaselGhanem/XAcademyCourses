@@ -175,17 +175,17 @@ const DAYS = [
       { date: '2026-12-06', weekday: 'الأحد', hours: 1 }
     ],
     phase: 'DESIGN',
-    title: 'Build a Report People Want to Use',
-    titleAr: 'ابنِ Report الناس فعلاً تريد استخدامه',
-    hook: '20 Visual في صفحة واحدة لا تعني Dashboard قوي.',
-    mission: 'حوّل تقريرك إلى تجربة إدارية واضحة باستخدام KPI Hierarchy وTooltip وDrillthrough وNavigation.',
-    topics: ['Visual Hierarchy', 'Chart Choice', 'White Space', 'Report Page Tooltip', 'Drillthrough', 'Page Navigation', 'Accessibility', 'Native Values QA'],
-    build: ['Open Nova.pbix from the end of Day 07 in Power BI Desktop', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
-    challenge: 'حسّن رسمين من تقرير مبيعات Nova بلا تغيير الأرقام، واشرح كيف ساعد التصميم على اختيار فئة أو فرع للمتابعة.',
+    title: 'Comprehensive Review & Report Design',
+    titleAr: 'مراجعة شاملة ثم تصميم التقرير',
+    hook: 'ابدأ من الصفر باستخدام بيانات Cheezy الجديدة.',
+    mission: 'المرحلة الأولى: مراجعة شاملة للأيام 1–7. المرحلة الثانية: تصميم التقرير باستخدام KPI Hierarchy وTooltip وDrillthrough وNavigation.',
+    topics: ['Comprehensive Review (Days 1–7)', 'Power Query & Data Modeling', 'DAX & Filter Context', 'Time Intelligence', 'Visual Hierarchy', 'Chart Choice', 'White Space', 'Report Page Tooltip', 'Drillthrough', 'Page Navigation', 'Accessibility', 'Native Values QA'],
+    build: ['Phase 01 — Download and extract Cheezy Sales Dataset; start with a blank Power BI report', 'Import CSV files; inspect grain, types, nulls, duplicates and keys', 'Review Merge, Append and Refresh where applicable', 'Build Star Schema and Date Table; validate relationships', 'Create sales measures; apply CALCULATE and REMOVEFILTERS', 'Build MoM, YoY and YTD measures and sales visuals', 'Phase 02 — Report Design & UX', 'Audit two visuals: Keep / Change / Remove', 'Arrange 4 KPIs, trend and diagnostic visuals', 'Build a Report Page Tooltip', 'Create Drillthrough details with a Back button', 'Add Page Navigation', 'Test filter transfer and native values in Desktop', 'Present one documented before/after'],
+    challenge: 'حسّن رسمين من تقرير مبيعات Cheezy بلا تغيير الأرقام، واشرح كيف ساعد التصميم على اختيار فئة أو فرع للمتابعة.',
     deliverable: 'Executive-ready report page plus a tested Tooltip, Drillthrough and evidence of value.',
-    visualGuide: { title: 'نتيجة اليوم المتوقعة', image: 'concepts/assets/day8-expected-dashboard.svg?v=1', note: 'تصميم مقترح لتقرير المبيعات مع Tooltip وDrillthrough والتنقل. الأرقام توضيحية وليست نتائج فعلية من Nova.' },
+    visualGuide: { title: 'نتيجة اليوم المتوقعة', image: 'concepts/assets/day8-expected-dashboard.svg?v=1', note: 'تصميم مقترح لتقرير المبيعات مع Tooltip وDrillthrough والتنقل. الأرقام توضيحية وليست نتائج فعلية من Cheezy.' },
     resources: [
-      { name: 'Nova.pbix', type: 'PBIX', url: 'week3/day8/downloads/Nova.pbix', note: 'نسخة المدرب النهائية من اليوم السابع. حمّل الملف وافتحه مباشرة في Power BI Desktop.' }
+      { name: 'Cheezy Sales Dataset.zip', type: 'ZIP', url: 'week3/day8/downloads/Cheezy_Sales_Dataset%20(2).zip', note: 'حمّل بيانات المراجعة الشاملة وفك الضغط وابدأ من تقرير Power BI فارغ.' }
     ]
   },
   {
