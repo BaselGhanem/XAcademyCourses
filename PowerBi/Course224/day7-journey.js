@@ -17,7 +17,7 @@ export function mountDay7Journey() {
   if (panels.some(panel=>!panel)) return;
 
   // Move the original components, preserving their state and event handlers.
-  panels[0].append(node('day7DashboardPreview'),intro,node('recordingHeroWrap'));
+  panels[0].append(node('day7DashboardPreview'),intro);
   panels[1].append(node('filesPanel'),node('liveSessionPanel'),node('installPanel'));
   panels[2].append(node('topicsPanel'),node('day7MeasuresPanel'),node('visualGuidePanel'));
   panels[3].append(node('buildPanel'));
@@ -64,6 +64,7 @@ export function mountDay7Journey() {
   function stateFromHash() {
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch {}
+    if (id === `recordingHeroWrap`) return {all:false,index,target:node(id)};
     if (id === 'day7-review') return {all:true,index};
     const direct = lesson.findIndex(step=>step.id===id);
     if (direct>=0) return {all:false,index:direct};
