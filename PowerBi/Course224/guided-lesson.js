@@ -67,13 +67,13 @@ const configs = {
   },
   8: {
     label: "مسار اليوم الثامن",
-    start: "ابدأ مراجعة التقرير",
+    start: "ابدأ المراجعة الشاملة",
     stages: [
-      ["start","حدّد شو المستخدم لازم يشوف أول","القرار قبل الزينة","راجع صفحة التقرير من منظور المدير: شو أهم رقم؟ وشو الرسم اللي ما بيساعده يقرر؟",[".day-intro-grid","#visualGuidePanel"]],
-      ["setup","جهّز نسخة قبل التعديل","ملف Nova.pbix","حمّل Nova.pbix وافتحه مباشرة في Power BI Desktop، وحدد رسمين للمراجعة قبل ما تغيّر شكلهم.",["#filesPanel","#liveSessionPanel"]],
-      ["understand","خطّط للتفاصيل والتنقل","Tooltip وDrillthrough وNavigation","قرّر شو لازم يكون ظاهر مباشرة، وشو يكفي يظهر عند المرور، وشو يستاهل صفحة تفاصيل كاملة.",["#topicsPanel","#recordingHeroWrap"]],
-      ["build","ابنِ تجربة التقرير","ترتيب المؤشرات وصفحة تفاصيل","رتّب بطاقات المؤشرات، واعمل Tooltip وصفحة Drillthrough وزر رجوع. بعدها جرّب انتقال الفلاتر بين الصفحات.",["#buildPanel"]],
-      ["check","اعرض الفرق قبل وبعد","تصميم أوضح، نفس الأرقام","اعرض الرسمين قبل وبعد التعديل، وتأكّد إن القيم نفسها، وبيّن القرار اللي صار أسهل.",["#challengePanel","#completeBox"]]
+      ["start","مراجعة شاملة للأيام 1–7","Phase 01 — Comprehensive Review","ابدأ من الصفر باستخدام بيانات Cheezy الجديدة ثم انتقل إلى تصميم التقرير.",[".day-intro-grid"]],
+      ["setup","حمّل بيانات Cheezy","Cheezy Sales Dataset","حمّل الملف المضغوط وفك الضغط وافتح تقرير Power BI فارغ.",["#filesPanel","#liveSessionPanel"]],
+      ["understand","راجع مهارات الأيام السابقة","Power Query وModeling وDAX وTime Intelligence","راجع استيراد البيانات وتنظيفها والعلاقات وجدول التاريخ والمقاييس والسياق الزمني.",["#topicsPanel"]],
+      ["build","طبّق المراجعة ثم طوّر التقرير","Phase 02 — Report Design & UX","ابنِ نموذج Cheezy وتقرير المبيعات أولاً ثم طبّق Visual Hierarchy وTooltip وDrillthrough وNavigation.",["#buildPanel","#visualGuidePanel","#recordingHeroWrap"]],
+      ["check","اختبر التقرير قبل وبعد","تصميم أوضح، نفس الأرقام","تحقق من المقاييس والفلاتر ثم اعرض أثر التصميم على القرار.",["#challengePanel","#completeBox"]]
     ]
   },
   9: {
