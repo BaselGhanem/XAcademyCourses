@@ -365,8 +365,8 @@
     </div>
   </dialog>
 
-  <script src="../data.js"></script>
-  <script src="../videos.js?v=20261206-day7"></script>
+  <script src="../data.js?v=20261221-day9"></script>
+  <script src="../videos.js?v=20261220-day8"></script>
   <script src="../access.js"></script>
   <script>
     const categoryMap = {
@@ -1622,6 +1622,222 @@ SUMX (
         }
       },
       {
+        "id": 81,
+        "title": "Decomposition Tree",
+        "titleAr": "شجرة تحليل الإيراد",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "قسّم المقياس حسب أبعاد متعددة بشكل تفاعلي.",
+        "memory": "Total Revenue → Region → Branch → Category",
+        "why": "قسّم المقياس حسب أبعاد متعددة بشكل تفاعلي.",
+        "notice": "Analyze = Total Revenue؛ Explain by = Region, Branch Name, Category.",
+        "mistake": "التقسيم يوضح المساهمة ولا يثبت السببية.",
+        "explain": "Analyze = Total Revenue؛ Explain by = Region, Branch Name, Category.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "التقسيم يوضح المساهمة ولا يثبت السببية.",
+        "visualCaption": "شجرة تحليل الإيراد",
+        "visual": {
+          "steps": [
+            "Total Revenue",
+            "Region",
+            "Branch",
+            "Category"
+          ]
+        }
+      },
+      {
+        "id": 82,
+        "title": "Small Multiples",
+        "titleAr": "مقارنة الاتجاهات في لوحات صغيرة",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "كرر نفس الرسم لكل منطقة ضمن شبكة.",
+        "memory": "Year Month → Total Revenue → Region → Comparable panels",
+        "why": "كرر نفس الرسم لكل منطقة ضمن شبكة.",
+        "notice": "Line chart: Year Month + Total Revenue؛ Small multiples = Region.",
+        "mistake": "وحّد نطاق المحور والفترة لتجنب المقارنات المضللة.",
+        "explain": "Line chart: Year Month + Total Revenue؛ Small multiples = Region.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "وحّد نطاق المحور والفترة لتجنب المقارنات المضللة.",
+        "visualCaption": "مقارنة الاتجاهات في لوحات صغيرة",
+        "visual": {
+          "steps": [
+            "Year Month",
+            "Total Revenue",
+            "Region",
+            "Comparable panels"
+          ]
+        }
+      },
+      {
+        "id": 83,
+        "title": "Custom KPI Cards",
+        "titleAr": "بطاقات مؤشرات متقدمة",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "استخدم Card الأصلية لعرض القيمة ومؤشرات مرجعية.",
+        "memory": "Measure → Card → Reference label → Verify",
+        "why": "استخدم Card الأصلية لعرض القيمة ومؤشرات مرجعية.",
+        "notice": "أضف Total Revenue وRevenue YoY % كمرجع حيث تدعم البطاقة ذلك.",
+        "mistake": "لا تستبدل القيمة الفعلية بنص ثابت.",
+        "explain": "أضف Total Revenue وRevenue YoY % كمرجع حيث تدعم البطاقة ذلك.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "لا تستبدل القيمة الفعلية بنص ثابت.",
+        "visualCaption": "بطاقات مؤشرات متقدمة",
+        "visual": {
+          "steps": [
+            "Measure",
+            "Card",
+            "Reference label",
+            "Verify"
+          ]
+        }
+      },
+      {
+        "id": 84,
+        "title": "Reset All Filters",
+        "titleAr": "إعادة الفلاتر للحالة الافتراضية",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "استعد حالة محددة باستخدام Bookmark مع Data ON.",
+        "memory": "Default state → Bookmark Data ON → Reset button → Verify scope",
+        "why": "استعد حالة محددة باستخدام Bookmark مع Data ON.",
+        "notice": "اضبط السلايسرات للحالة المطلوبة ثم احفظ Bookmark واربط الزر.",
+        "mistake": "لا تفترض أن الزر يمسح كل فلاتر التقرير؛ اختبر نطاقه.",
+        "explain": "اضبط السلايسرات للحالة المطلوبة ثم احفظ Bookmark واربط الزر.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "لا تفترض أن الزر يمسح كل فلاتر التقرير؛ اختبر نطاقه.",
+        "visualCaption": "إعادة الفلاتر للحالة الافتراضية",
+        "visual": {
+          "steps": [
+            "Default state",
+            "Bookmark Data ON",
+            "Reset button",
+            "Verify scope"
+          ]
+        }
+      },
+      {
+        "id": 85,
+        "title": "Mobile Layout",
+        "titleAr": "تصميم التقرير للهاتف",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "رتّب عناصر التقرير في مساحة عرض الهاتف.",
+        "memory": "Desktop report → Mobile layout → Arrange visuals → Test",
+        "why": "رتّب عناصر التقرير في مساحة عرض الهاتف.",
+        "notice": "View → Mobile layout؛ اسحب البطاقات والرسوم ورتبها عمودياً.",
+        "mistake": "اختبر القراءة والتفاعل؛ لا تكتفِ بتصغير صفحة الكمبيوتر.",
+        "explain": "View → Mobile layout؛ اسحب البطاقات والرسوم ورتبها عمودياً.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "اختبر القراءة والتفاعل؛ لا تكتفِ بتصغير صفحة الكمبيوتر.",
+        "visualCaption": "تصميم التقرير للهاتف",
+        "visual": {
+          "steps": [
+            "Desktop report",
+            "Mobile layout",
+            "Arrange visuals",
+            "Test"
+          ]
+        }
+      },
+      {
+        "id": 86,
+        "title": "Publish to Power BI Service",
+        "titleAr": "نشر التقرير",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "انشر PBIX إلى Workspace مصرح بها.",
+        "memory": "PBIX → Publish → Workspace → Report + semantic model",
+        "why": "انشر PBIX إلى Workspace مصرح بها.",
+        "notice": "احفظ الملف ثم Publish واختر Workspace وافتح التقرير المنشور.",
+        "mistake": "النشر يتطلب حساباً وصلاحيات مناسبة؛ لا يعني مشاركة عامة.",
+        "explain": "احفظ الملف ثم Publish واختر Workspace وافتح التقرير المنشور.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "النشر يتطلب حساباً وصلاحيات مناسبة؛ لا يعني مشاركة عامة.",
+        "visualCaption": "نشر التقرير",
+        "visual": {
+          "steps": [
+            "PBIX",
+            "Publish",
+            "Workspace",
+            "Report + semantic model"
+          ]
+        }
+      },
+      {
+        "id": 87,
+        "title": "Export Data",
+        "titleAr": "تصدير بيانات الرسم",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "صدّر البيانات المتاحة من الرسم ضمن إعدادات التقرير.",
+        "memory": "Visual → Export data → Excel file → Validate",
+        "why": "صدّر البيانات المتاحة من الرسم ضمن إعدادات التقرير.",
+        "notice": "Visual menu → Export data؛ اختر النوع المتاح وقارن القيم.",
+        "mistake": "التصدير يخضع للصلاحيات والإعدادات وقد يقتصر على بيانات ملخصة.",
+        "explain": "Visual menu → Export data؛ اختر النوع المتاح وقارن القيم.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "التصدير يخضع للصلاحيات والإعدادات وقد يقتصر على بيانات ملخصة.",
+        "visualCaption": "تصدير بيانات الرسم",
+        "visual": {
+          "steps": [
+            "Visual",
+            "Export data",
+            "Excel file",
+            "Validate"
+          ]
+        }
+      },
+      {
+        "id": 88,
+        "title": "Analyze in Excel",
+        "titleAr": "تحليل النموذج الدلالي في Excel",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "أنشئ PivotTable متصلة بالنموذج المنشور.",
+        "memory": "Semantic model → Analyze in Excel → PivotTable → Refresh",
+        "why": "أنشئ PivotTable متصلة بالنموذج المنشور.",
+        "notice": "استخدم Analyze in Excel عند توفر Build permission والإعدادات المناسبة.",
+        "mistake": "الاتصال ليس نسخة ثابتة من البيانات؛ الصلاحيات تظل مطبقة.",
+        "explain": "استخدم Analyze in Excel عند توفر Build permission والإعدادات المناسبة.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "الاتصال ليس نسخة ثابتة من البيانات؛ الصلاحيات تظل مطبقة.",
+        "visualCaption": "تحليل النموذج الدلالي في Excel",
+        "visual": {
+          "steps": [
+            "Semantic model",
+            "Analyze in Excel",
+            "PivotTable",
+            "Refresh"
+          ]
+        }
+      },
+      {
+        "id": 89,
+        "title": "Edit Interactions",
+        "titleAr": "التحكم بتفاعلات الرسومات",
+        "category": "analysis",
+        "kind": "flow",
+        "blurb": "حدد تأثير رسم على الرسومات الأخرى.",
+        "memory": "Select visual → Edit interactions → Choose effect → Verify",
+        "why": "حدد تأثير رسم على الرسومات الأخرى.",
+        "notice": "Format → Edit interactions؛ اختر Filter أو Highlight أو None حسب المتاح.",
+        "mistake": "وثّق أي رسم يتجاهل فلتر المستخدم عمداً.",
+        "explain": "Format → Edit interactions؛ اختر Filter أو Highlight أو None حسب المتاح.",
+        "tip": "طبّق على Nova واختبر نفس سياق الفلترة قبل وبعد.",
+        "warning": "وثّق أي رسم يتجاهل فلتر المستخدم عمداً.",
+        "visualCaption": "التحكم بتفاعلات الرسومات",
+        "visual": {
+          "steps": [
+            "Select visual",
+            "Edit interactions",
+            "Choose effect",
+            "Verify"
+          ]
+        }
+      },
+      {
         "id": 75,
         "title": "Decision-First Analysis",
         "titleAr": "ابدأ من القرار لا من الرسم",
@@ -1933,8 +2149,8 @@ SUMX (
       5:[50,51,52,53],
       6:[54,55,56,57],
       7:[19,58,59,60,61,62,64],
-      8:[65,66,67,68,69],
-      9:[70,71,72,73,74],
+      8:[65,66,67,68,69,73],
+      9:[81,82,83,70,72,71,84,74,89,85,86,87,88],
       10:[75,76,77,78,79,80]
     };
 
