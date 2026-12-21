@@ -469,7 +469,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     </section>
   </main>
 
-  <script src="data.js?v=20261220-cheezy"></script>
+  <script src="data.js?v=20261221-day9"></script>
   <script src="progress.js"></script>
   <script src="videos.js?v=20261220-day8"></script>
   <script src="access.js"></script>
@@ -613,6 +613,23 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
       document.getElementById('visualGuideLink').href = day.visualGuide.image;
     }
 
+    if (day.id === 9) {
+      const roadmap = document.createElement(`section`);
+      roadmap.className = `shell`;
+      roadmap.style.cssText = `margin-block:18px 24px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))`;
+      roadmap.setAttribute(`aria-label`, `خريطة اليوم التاسع`);
+      const phases = [[`01`,`Advanced Visualization`,`30 MIN`,`Decomposition Tree · Small Multiples · KPI Cards`],[`02`,`Advanced Interactivity`,`40 MIN`,`Sync · Bookmarks · Reset · Titles`],[`03`,`Mobile Experience`,`15 MIN`,`Mobile Layout`],[`04`,`Publishing & Integration`,`35 MIN`,`Service · Export · Excel · QA`]];
+      for (const [number,title,time,detail] of phases) {
+        const card = document.createElement(`article`);
+        card.style.cssText = `border:1px solid #315355;border-radius:16px;padding:18px;background:linear-gradient(145deg,#123333,#101b22);color:#eaf5f4;display:grid;gap:9px`;
+        card.dir = `ltr`;
+        const meta = document.createElement(`small`); meta.style.cssText = `color:#70d5d0;font-weight:700;letter-spacing:.08em`; meta.textContent = number + `  /  ` + time;
+        const heading = document.createElement(`strong`); heading.style.fontSize = `1.05rem`; heading.textContent = title;
+        const desc = document.createElement(`small`); desc.style.color = `#b7cdce`; desc.textContent = detail;
+        card.append(meta,heading,desc); roadmap.append(card);
+      }
+      document.getElementById(`recordingHeroWrap`).after(roadmap);
+    }
     const recordingHeroWrap = document.getElementById('recordingHeroWrap');
     const videoBox = document.getElementById('videoBox');
     const videoEmbed = (isApprovedDayVideo(day.id) || COURSE_CONFIG.showLegacyRecordings) ? getDayVideo(day.id).trim() : '';
@@ -682,14 +699,14 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     nav.innerHTML = `${prevLink}${nextLink}`;
     updateCompleteUI();
     if (day.id === 7) import("./day7-journey.js?v=20261220-recording-first").then(({mountDay7Journey})=>mountDay7Journey()).catch(console.error);
-    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 3) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 4) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 5) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 6) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 8) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 9) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
-    if (day.id === 10) import("./guided-lesson.js?v=20261220-recording-first").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 1 || day.id === 2) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 3) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 4) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 5) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 6) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 8) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 9) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
+    if (day.id === 10) import("./guided-lesson.js?v=20261221-day9").then(({mountGuidedLesson})=>mountGuidedLesson(day.id)).catch(console.error);
     }
   </script>
 </body>
