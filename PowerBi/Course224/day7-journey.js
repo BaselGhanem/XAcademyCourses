@@ -28,25 +28,6 @@ export function mountDay7Journey() {
   concepts.classList.add('d7-lesson-concepts');
   node('topicsPanel').append(concepts);
 
-  // Notes stay visible. Expand a formula in place without losing its real copy button.
-  const formulas = [...node('day7MeasuresPanel').querySelectorAll('.day6-dax-card')];
-  for (const [i, card] of formulas.entries()) {
-    const details = document.createElement('details');
-    details.className = 'd7-formula';
-    details.name = 'day7-formulas';
-    const summary = document.createElement('summary');
-    const name = document.createElement('span');
-    name.dir = 'ltr';
-    name.textContent = card.querySelector('h3').textContent;
-    const index = document.createElement('span');
-    index.className = 'd7-formula-index';
-    index.textContent = String(i+1).padStart(2,'0');
-    summary.append(index,name);
-    card.before(details);
-    details.append(summary,card);
-    details.open = i === 0;
-  }
-
   const controls = [...root.querySelectorAll('[data-journey-step]')];
   const mobileMenu = node('day7StepMenu');
   const reviewButtons = [node('day7ReviewToggle'),node('day7MobileReview')];
@@ -59,7 +40,7 @@ export function mountDay7Journey() {
   legacy.hidden = true;
   document.body.classList.add('day7-journey-active');
   root.hidden = false;
-  let index = 0, all = false;
+  let index = 0, all = true;
 
   function stateFromHash() {
     let id = location.hash.slice(1);
@@ -73,15 +54,15 @@ export function mountDay7Journey() {
     return {all:false,index:at>=0?at:0,target:at>=0?target:null};
   }
   function render(state, announce) {
-    ({ index, all } = state);
-    for (const [i,panel] of panels.entries()) panel.hidden = !all && i!==index;
+    index = state.index; all = true;
+    for (const [i,panel] of panels.entries()) panel.hidden = false;
     for (const control of controls) {
-      const selected = !all && Number(control.dataset.journeyStep)===index;
+      const selected = Number(control.dataset.journeyStep)===index;
       if(selected) control.setAttribute('aria-current','step');
       else control.removeAttribute('aria-current');
     }
     node('day7MobileCurrent').textContent = all ? 'كل أقسام الدرس' : `المرحلة ${index+1} من ${lesson.length} · ${lesson[index].name}`;
-    node('day7DesktopCurrent').textContent = all ? 'وضع المراجعة' : `المرحلة ${index+1} من ${lesson.length}`;
+    node('day7DesktopCurrent').textContent = all ? 'جميع مراحل الدرس' : `المرحلة ${index+1} من ${lesson.length}`;
     node('day7Meter').style.setProperty('--stage',all?100:(index+1)*20);
     for (const button of reviewButtons) {
       button.setAttribute('aria-pressed',String(all));
@@ -95,7 +76,7 @@ export function mountDay7Journey() {
       const details = state.target.closest('details');
       if (details) details.open = true;
       requestAnimationFrame(()=>state.target.scrollIntoView({block:'start'}));
-    } else if (announce && !all) {
+    } else if (announce) {
       const h = panels[index].querySelector('h2');
       h.focus({preventScroll:true});
       panels[index].scrollIntoView({block:'start',behavior:'instant'});
@@ -108,7 +89,7 @@ export function mountDay7Journey() {
     render(stateFromHash(),true);
   }
   controls.forEach(control=>control.addEventListener('click',()=>{
-    mobileMenu.open=false;
+    
     go(lesson[Number(control.dataset.journeyStep)].id);
   }));
   next.addEventListener('click',()=>go(lesson[index+1].id));
@@ -120,8 +101,8 @@ export function mountDay7Journey() {
     if (!anchor) return;
     event.preventDefault();
     go(anchor.hash.slice(1));
-    node('day7ShortcutMenu').open=false;
+    
   });
   window.addEventListener('hashchange',()=>render(stateFromHash(),true));
-  render(stateFromHash(),Boolean(location.hash));
+  node('day7StartJourney').remove(); reviewButtons.forEach(button=>button.remove()); foot.remove(); mobileMenu.open=true; node('day7MobileCurrent').style.pointerEvents='none'; mobileMenu.addEventListener('toggle',()=>{if(!mobileMenu.open)mobileMenu.open=true;}); const shortcutMenu=node('day7ShortcutMenu'); shortcutMenu.replaceWith(quick); render(stateFromHash(),Boolean(location.hash));
 }
