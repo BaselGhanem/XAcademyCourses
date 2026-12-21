@@ -201,13 +201,13 @@ const DAYS = [
     titleAr: 'تحكم بالتقرير',
     hook: 'شو قيمة الـDashboard اذا المستخدم كل مرة بضيع بين الفلاتر والرسومات؟',
     mission: 'أضف تحكمًا متقدمًا في الفلاتر والتفاعل دون إعادة بناء النموذج أو إخفاء اختيارات المستخدم.',
-    topics: ['Visual / Page / Report Filters', 'Sync Slicers', 'Selection Pane', 'Bookmarks', 'Field Parameters', 'Dynamic Titles', 'Interactions QA'],
-    build: ['Open Day09 PBIP from the verified Day07 source model', 'Compare Visual/Page/Report filter scopes', 'Sync DimDate slicer on two pages', 'Build Show/Hide filter panel with Display ON and Data OFF', 'Build Field Parameter from real fields', 'Create Dynamic Title for single and multi-select', 'Verify preserved slicer choices', 'Save As PBIX after Power BI Desktop testing'],
-    challenge: 'أنتج لوحة واضحة الفلاتر يمكن تغيير منظورها دون تضليل المستخدم، ثم أثبت نتيجة واحدة رقميًا.',
-    deliverable: 'Filter Panel + Sync Slicers + Field Parameter + Dynamic Title مع اختبارات واضحة.',
+    topics: ['Advanced Conditional Formatting', 'Sync Slicers', 'Selection Pane', 'Bookmarks', 'What-if Parameters', 'Dynamic Titles', 'Interactions QA'],
+    build: ['Open your completed Day08 Nova report', 'Create a DAX color measure for Revenue YoY % and apply conditional formatting', 'Sync DimDate slicer on two pages', 'Build Show/Hide filter panel with Display ON and Data OFF', 'Create a numeric What-if parameter from -20% to +20% and calculate scenario revenue', 'Create Dynamic Title for single and multi-select', 'Verify preserved slicer choices', 'Save As PBIX after Power BI Desktop testing'],
+    challenge: 'اختبر ألوان الأداء وسيناريو تغير الإيراد مع الحفاظ على الفلاتر، وأثبت نتيجة واحدة رقمياً.',
+    deliverable: 'Filter Panel + Sync Slicers + Conditional Formatting + What-if Parameter + Dynamic Title مع اختبارات واضحة.',
     visualGuide: null,
     resources: [
-      { name: 'Day09 Nova Sales Interactivity PBIP', type: 'ZIP', url: 'week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip', note: 'نفس نموذج مبيعات Nova مع صفحة تعليمات؛ التفاعلات ليست مهيأة مسبقًا' },
+      { name: 'Day09 Nova Sales Interactivity PBIP', type: 'ZIP', url: 'week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip', note: 'ملف احتياطي مبني على نموذج Nova؛ الأفضل متابعة تقرير اليوم الثامن المكتمل.' },
       { name: 'Nova Theme', type: 'JSON', url: 'week3/day9/Nova_Day09_Theme.json', note: 'Report Theme بلون X Academy' }
     ]
   },
