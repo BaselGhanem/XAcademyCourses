@@ -430,80 +430,141 @@ function additionalTrainerPlans(){
     },
     "9": {
       "phase": "CONTROL",
-      "intro": "نكمل تقرير Nova من نهاية اليوم الثامن ونضيف ألوان أداء ديناميكية ومحاكاة الإيراد مع الحفاظ على اختيارات الفلاتر.",
-      "question": "كيف يقرأ المدير أداء الإيراد ويختبر سيناريو تغيره دون تغيير البيانات الفعلية؟",
-      "case": "NOVA · SALES INTERACTIVITY",
+      "intro": "طوّر تقرير Nova المكتمل من اليوم الثامن عبر التحليل المتقدم والتفاعل وتجربة الهاتف والنشر والربط مع Excel.",
+      "question": "كيف نحلل الإيراد ونوصل التقرير للمستخدم عبر الهاتف وExcel؟",
+      "case": "NOVA · ANALYTICS & DELIVERY",
       "steps": [
         {
-          "time": "00–15",
-          "title": "Advanced Conditional Formatting",
-          "say": "لون الأداء يعتمد على مقياس DAX، وليس على قيمة ثابتة أو لون عشوائي.",
-          "show": "أنشئ Revenue Performance Color باستخدام [Revenue YoY %] وSWITCH(TRUE(), ISBLANK(...), لون محايد، القيم السالبة أحمر، وإلا أخضر). اربطه عبر fx → Field value.",
-          "practice": "طبّق اللون على Card أو Table واختبر سياقات مختلفة.",
-          "check": "السالب والأداء غير السالب والقيمة الفارغة تظهر بألوان صحيحة دون تغيير الإيراد."
+          "time": "00–10",
+          "title": "Decomposition Tree",
+          "say": "حلّل [Total Revenue] عبر Region ثم Branch Name ثم Category.",
+          "show": "ضع المقياس في Analyze والأبعاد في Explain by.",
+          "practice": "ضع المقياس في Analyze والأبعاد في Explain by.",
+          "check": "اختبر مجموع الإيراد عند كل مستوى."
         },
         {
-          "time": "15–30",
-          "title": "مزامنة سلايسر الشهر بين صفحتين",
-          "say": "Sync وVisible قرارين مختلفين: ممكن السلايسر يفلتر صفحة حتى لو مش ظاهر فيها. لازم المستخدم يعرف الفترة المطبقة.",
-          "show": "استخدم DimDate[Year Month] وافتح Sync slicers. اختر Sales Overview وSales Details، وحدد أين يظهر السلايسر وأين يظل الفلتر فعالا. اعرض الفترة ضمن عنوان أو مؤشر مقروء.",
-          "practice": "يختار المتدرب شهرا وينتقل بين الصفحتين ثم يمسح الاختيار من الصفحة المتاح فيها السلايسر.",
-          "check": "الشهر ينتقل فقط للصفحات المقصودة، والفلتر النشط يظل مفهوم حتى لو السلايسر مخفي."
+          "time": "10–20",
+          "title": "Small Multiples",
+          "say": "قارن اتجاه الإيراد بين المناطق.",
+          "show": "Line chart: Year Month، Total Revenue، Region في Small multiples.",
+          "practice": "Line chart: Year Month، Total Revenue، Region في Small multiples.",
+          "check": "وحّد مقياس المحور وقارن نفس الفترة."
         },
         {
-          "time": "30–55",
-          "title": "Selection Pane وBookmarked Filter Panel",
-          "say": "الـBookmark هون مسؤول عن العرض، مش عن القيم. Data OFF يمنع رجوع الاختيارات لحالة وقت حفظ الـBookmark.",
-          "show": "جمّع عناصر لوحة الفلاتر في Selection Pane، ثم أنشئ Show وHide Bookmarks مع Display ON وData OFF وSelected visuals. اربط الزرين واختبر اختيار Region وCategory قبل الإخفاء وبعده.",
-          "practice": "يبني المتدرب لوحة قابلة للإظهار والإخفاء، ويختار شهرا وفئة ثم يفتحها ويسكرها مرتين.",
-          "check": "اللوحة تظهر وتختفي، اختيارات الفلاتر وقيمة الإيراد تبقى نفسها، ولا تتأثر عناصر ثانية بلا قصد."
+          "time": "20–30",
+          "title": "Custom KPI Cards",
+          "say": "طوّر البطاقات الأصلية دون إضافات خارجية.",
+          "show": "Card: Total Revenue وRevenue YoY % كقيمة مرجعية، مع تنسيق الوحدات.",
+          "practice": "Card: Total Revenue وRevenue YoY % كقيمة مرجعية، مع تنسيق الوحدات.",
+          "check": "طابق القيم مع المقاييس الأصلية."
         },
         {
-          "time": "55–80",
-          "title": "What-if Parameters — Revenue Scenario",
-          "say": "السيناريو افتراض حسابي وليس توقعاً أو تغييراً للمبيعات الفعلية.",
-          "show": "Modeling → New parameter → Numeric range: Revenue Change من -0.20 إلى 0.20 بخطوة 0.01 وافتراضي 0. أنشئ Scenario Revenue = [Total Revenue] * (1 + [Revenue Change Value]) واعرض Actual وScenario وفرق الإيراد.",
-          "practice": "اختبر 0% و+10% و-10% تحت نفس الفلاتر.",
-          "check": "عند 0% يتطابق السيناريو مع Actual؛ عند ±10% يتغير السيناريو فقط بالنسبة المحددة."
+          "time": "30–35",
+          "title": "Sync Slicers",
+          "say": "زامن اختيار الشهر بين الصفحات.",
+          "show": "View → Sync slicers؛ اضبط Sync وVisible.",
+          "practice": "View → Sync slicers؛ اضبط Sync وVisible.",
+          "check": "اختبر اختيار الشهر والتنقل."
         },
         {
-          "time": "80–100",
-          "title": "عنوان ديناميكي يصف الاختيار فعلا",
-          "say": "العنوان يذكر الشيء الذي تم اختياره فعلا. فرّق بين منطقة واحدة، عدة مناطق، وعدم وجود فلتر مباشر على المنطقة.",
-          "show": "أنشئ Measure لعنوان الإيراد يفحص ISFILTERED وFILTERS على DimBranch[Region]، ويعرض اسم المنطقة الواحدة أو عدة مناطق أو كل المناطق. اربطه بعنوان الرسم باستخدام fx → Field value.",
-          "practice": "يختبر المتدرب العنوان مع اختيار منطقة واحدة، منطقتين، ثم بعد مسح الاختيار.",
-          "check": "النص يطابق الحالات الثلاث، ولا يذكر اختيار منطقة محددة عند التصفية بحقل آخر فقط."
+          "time": "35–40",
+          "title": "Selection Pane",
+          "say": "نظّم عناصر لوحة الفلاتر.",
+          "show": "جمّع الخلفية والسلايسرات والأزرار.",
+          "practice": "جمّع الخلفية والسلايسرات والأزرار.",
+          "check": "تحقق من أسماء المجموعات والظهور."
         },
         {
-          "time": "100–112",
-          "title": "اختبار تفاعلات السلايسر والرسم",
-          "say": "راجع أثر كل تفاعل. إذا تجاهل رسمٌ فلترًا عمدا، خلي سبب القرار مفهوم وما توحي إن الرقم مفلتر.",
-          "show": "راجع Edit interactions وغيّر السيناريو وافتح لوحة الفلاتر وتنقل بين الصفحات، وقارن Actual مع جدول بنفس السياق.",
-          "practice": "يسجل المتدرب حالة تفاعل سليمة، وحالة بدت غير متوقعة، وكيف تحقق منها وعدلها أو وثقها.",
-          "check": "قيمة الإيراد مطابقة للمقياس تحت نفس السياق، وكل تغيير أو استثناء بالتفاعل مقصود ومشروح."
+          "time": "40–50",
+          "title": "Bookmarks",
+          "say": "افصل التحكم بالظهور عن البيانات.",
+          "show": "Show/Hide: Display ON، Data OFF، Selected visuals.",
+          "practice": "Show/Hide: Display ON، Data OFF، Selected visuals.",
+          "check": "اختبر ثبات اختيار الشهر."
         },
         {
-          "time": "112–120",
-          "title": "اختبار تسليم سريع من البداية للنهاية",
-          "say": "يختار المستخدم فترة ويغير السيناريو ويفهم الأداء من اللون والعنوان.",
-          "show": "اختر شهرا ومنطقة، أخف اللوحة وافتحها، اختبر +10% ثم 0% وراجع التزامن. احفظ PBIX بعد اختبار Desktop.",
-          "practice": "يسلّم المتدرب تقريره ولقطة لحالة فلترة، موثقا أن إخفاء اللوحة ما مسح أي اختيار.",
-          "check": "اختبر Sync Slicers وBookmarks وConditional Formatting وWhat-if Parameter وDynamic Title رقمياً."
+          "time": "50–55",
+          "title": "Reset All Filters",
+          "say": "أعد السلايسرات للحالة الافتراضية.",
+          "show": "أنشئ Reset bookmark مع Data ON وحالة افتراضية محددة؛ اربط زر Reset.",
+          "practice": "أنشئ Reset bookmark مع Data ON وحالة افتراضية محددة؛ اربط زر Reset.",
+          "check": "اختبر السلايسرات والفلاتر المستهدفة ولا تفترض مسح كل فلتر في كل صفحة."
+        },
+        {
+          "time": "55–65",
+          "title": "Dynamic Titles",
+          "say": "اجعل العنوان يصف الاختيار.",
+          "show": "استخدم ISFILTERED وFILTERS وSELECTEDVALUE على Region واربط العنوان عبر fx.",
+          "practice": "استخدم ISFILTERED وFILTERS وSELECTEDVALUE على Region واربط العنوان عبر fx.",
+          "check": "اختبر اختيار واحد ومتعدد وبدون فلتر مباشر."
+        },
+        {
+          "time": "65–70",
+          "title": "Edit Interactions",
+          "say": "تحكم بتأثير الرسومات.",
+          "show": "Format → Edit interactions؛ اختبر Filter وHighlight وNone حيث تتاح.",
+          "practice": "Format → Edit interactions؛ اختبر Filter وHighlight وNone حيث تتاح.",
+          "check": "وثّق أي استثناء."
+        },
+        {
+          "time": "70–85",
+          "title": "Mobile Layout",
+          "say": "صمّم تجربة الهاتف.",
+          "show": "View → Mobile layout؛ رتّب البطاقات والرسوم والفلاتر.",
+          "practice": "View → Mobile layout؛ رتّب البطاقات والرسوم والفلاتر.",
+          "check": "اختبر قابلية القراءة والتنقل."
+        },
+        {
+          "time": "85–100",
+          "title": "Publish to Power BI Service",
+          "say": "انشر التقرير إلى مساحة عمل مصرح بها.",
+          "show": "احفظ PBIX ثم Publish واختر Workspace؛ افتح التقرير المنشور.",
+          "practice": "احفظ PBIX ثم Publish واختر Workspace؛ افتح التقرير المنشور.",
+          "check": "تحقق من التقرير والنموذج الدلالي والصلاحيات."
+        },
+        {
+          "time": "100–105",
+          "title": "Export Data",
+          "say": "صدّر بيانات رسم إلى Excel عند إتاحة الخيار.",
+          "show": "من قائمة الرسم اختر Export data وحدد النوع المتاح.",
+          "practice": "من قائمة الرسم اختر Export data وحدد النوع المتاح.",
+          "check": "قارن البيانات المصدرة بالسياق."
+        },
+        {
+          "time": "105–115",
+          "title": "Analyze in Excel",
+          "say": "اتصل بالنموذج الدلالي من Excel.",
+          "show": "استخدم Analyze in Excel عند توفر Build permission والإعدادات اللازمة؛ أنشئ PivotTable.",
+          "practice": "استخدم Analyze in Excel عند توفر Build permission والإعدادات اللازمة؛ أنشئ PivotTable.",
+          "check": "قارن Total Revenue تحت نفس الفلاتر."
+        },
+        {
+          "time": "115–120",
+          "title": "Final QA",
+          "say": "اختبر التقرير النهائي.",
+          "show": "راجع الأرقام والتفاعلات والهاتف والنشر ثم احفظ.",
+          "practice": "راجع الأرقام والتفاعلات والهاتف والنشر ثم احفظ.",
+          "check": "وثّق ما تعذر بسبب الترخيص أو الصلاحيات."
         }
       ],
-      "output": "تقرير Nova بصفحتين، سلايسر متزامن، لوحة فلاتر، ألوان أداء ديناميكية، سيناريو إيراد وعنوان ديناميكي.",
-      "criteria": "الفلاتر محفوظة؛ Data OFF؛ ألوان صحيحة؛ السيناريو لا يغير Actual؛ العنوان يطابق الاختيار.",
-      "challenge": "اختر شهرا ومنطقة، أخف اللوحة، واختبر سيناريو +10% ثم 0% وأثبت أن Actual ثابت.",
+      "output": "تقرير Nova متكامل: Decomposition Tree وSmall Multiples وKPI Cards ولوحة فلاتر وأزرار Reset وعناوين ديناميكية وMobile Layout، مع نشر وربط Excel عند توفر الصلاحيات.",
+      "criteria": "تطابق الأرقام، ثبات الفلاتر، Reset مقصود، عرض هاتف مقروء، ونشر وربط Excel حسب الصلاحيات.",
+      "challenge": "حلّل الإيراد حسب المنطقة والفئة، اختبر ثبات الفلاتر وإعادة ضبطها، ثم تحقق من رقم واحد في التقرير وExcel إن توفر الاتصال.",
       "resources": [
         {
-          "title": "Nova PBIP — ملف احتياطي فقط",
-          "type": "ZIP",
-          "url": "../week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip"
+          "title": "Day 09 Student Missions",
+          "type": "MD",
+          "url": "../week3/day9/DAY09_STUDENT_MISSIONS.md"
         },
         {
           "title": "Day 09 Acceptance Checklist",
           "type": "MD",
           "url": "../week3/day9/DAY09_CHECKLIST.md"
+        },
+        {
+          "title": "Day 09 Concept Studio",
+          "type": "WEB",
+          "url": "../concepts/index.html?day=9"
         }
       ]
     },
