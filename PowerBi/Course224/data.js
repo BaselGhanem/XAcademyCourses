@@ -197,18 +197,19 @@ const DAYS = [
       { date: '2026-12-07', weekday: 'الاثنين', hours: 1 }
     ],
     phase: 'CONTROL',
-    title: 'Master the Dashboard',
-    titleAr: 'تحكم بالتقرير',
-    hook: 'شو قيمة الـDashboard اذا المستخدم كل مرة بضيع بين الفلاتر والرسومات؟',
-    mission: 'أضف تحكمًا متقدمًا في الفلاتر والتفاعل دون إعادة بناء النموذج أو إخفاء اختيارات المستخدم.',
-    topics: ['Advanced Conditional Formatting', 'Sync Slicers', 'Selection Pane', 'Bookmarks', 'What-if Parameters', 'Dynamic Titles', 'Interactions QA'],
-    build: ['Open your completed Day08 Nova report', 'Create a DAX color measure for Revenue YoY % and apply conditional formatting', 'Sync DimDate slicer on two pages', 'Build Show/Hide filter panel with Display ON and Data OFF', 'Create a numeric What-if parameter from -20% to +20% and calculate scenario revenue', 'Create Dynamic Title for single and multi-select', 'Verify preserved slicer choices', 'Save As PBIX after Power BI Desktop testing'],
-    challenge: 'اختبر ألوان الأداء وسيناريو تغير الإيراد مع الحفاظ على الفلاتر، وأثبت نتيجة واحدة رقمياً.',
-    deliverable: 'Filter Panel + Sync Slicers + Conditional Formatting + What-if Parameter + Dynamic Title مع اختبارات واضحة.',
+    title: 'Advanced Analytics & Report Delivery',
+    titleAr: 'التحليل المتقدم ونشر التقرير',
+    hook: 'كيف نحوّل تقرير Nova إلى تجربة تحليل متكاملة على الكمبيوتر والهاتف وExcel؟',
+    mission: "طوّر تقرير Nova المكتمل من اليوم الثامن عبر التحليل المتقدم والتفاعل وتجربة الهاتف والنشر والربط مع Excel.",
+    topics: ["Decomposition Tree","Small Multiples","Custom KPI Cards","Sync Slicers","Selection Pane","Bookmarks","Reset All Filters","Dynamic Titles","Edit Interactions","Mobile Layout","Publish to Power BI Service","Export Data","Analyze in Excel"],
+    build: ["Open your completed Day08 Nova PBIX","Decomposition Tree — ضع المقياس في Analyze والأبعاد في Explain by.","Small Multiples — Line chart: Year Month، Total Revenue، Region في Small multiples.","Custom KPI Cards — Card: Total Revenue وRevenue YoY % كقيمة مرجعية، مع تنسيق الوحدات.","Sync Slicers — View → Sync slicers؛ اضبط Sync وVisible.","Selection Pane — جمّع الخلفية والسلايسرات والأزرار.","Bookmarks — Show/Hide: Display ON، Data OFF، Selected visuals.","Reset All Filters — أنشئ Reset bookmark مع Data ON وحالة افتراضية محددة؛ اربط زر Reset.","Dynamic Titles — استخدم ISFILTERED وFILTERS وSELECTEDVALUE على Region واربط العنوان عبر fx.","Edit Interactions — Format → Edit interactions؛ اختبر Filter وHighlight وNone حيث تتاح.","Mobile Layout — View → Mobile layout؛ رتّب البطاقات والرسوم والفلاتر.","Publish to Power BI Service — احفظ PBIX ثم Publish واختر Workspace؛ افتح التقرير المنشور.","Export Data — من قائمة الرسم اختر Export data وحدد النوع المتاح.","Analyze in Excel — استخدم Analyze in Excel عند توفر Build permission والإعدادات اللازمة؛ أنشئ PivotTable.","Final QA — راجع الأرقام والتفاعلات والهاتف والنشر ثم احفظ."],
+    challenge: "حلّل الإيراد حسب المنطقة والفئة، اختبر ثبات الفلاتر وإعادة ضبطها، ثم تحقق من رقم واحد في التقرير وExcel إن توفر الاتصال.",
+    deliverable: "تقرير Nova متكامل: Decomposition Tree وSmall Multiples وKPI Cards ولوحة فلاتر وأزرار Reset وعناوين ديناميكية وMobile Layout، مع نشر وربط Excel عند توفر الصلاحيات.",
     visualGuide: null,
     resources: [
-      { name: 'Day09 Nova Sales Interactivity PBIP', type: 'ZIP', url: 'week3/day9/downloads/Day09_INTERACTIVITY_LAB.zip', note: 'ملف احتياطي مبني على نموذج Nova؛ الأفضل متابعة تقرير اليوم الثامن المكتمل.' },
-      { name: 'Nova Theme', type: 'JSON', url: 'week3/day9/Nova_Day09_Theme.json', note: 'Report Theme بلون X Academy' }
+      { name: 'Day 09 Student Missions', type: 'MD', url: 'week3/day9/DAY09_STUDENT_MISSIONS.md', note: 'خطة التطبيق المعتمدة' },
+      { name: 'Day 09 Acceptance Checklist', type: 'MD', url: 'week3/day9/DAY09_CHECKLIST.md', note: 'اختبارات التسليم' },
+      { name: 'Nova Theme', type: 'JSON', url: 'week3/day9/Nova_Day09_Theme.json', note: 'Report Theme' }
     ]
   },
   {
