@@ -10,11 +10,11 @@ const DAY_VIDEOS = {
   6: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQSiZdvMZM_MSqUXDQo852rWAVKTzsNydKQSWwAH1RknFJs" title="تسجيل اليوم السادس" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   7: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQTyZyYtqgETSaXGRWezMjDlAWTeYpVjzKaUYWa_06-iiVU" title="تسجيل اليوم السابع" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   8: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQTwe1rze0axRZnNd4qrCpLeARBGqpSl2bAzw_59X104qH4" title="تسجيل اليوم الثامن" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
-  9: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQRmHrXlvimHR6962-2T8qPXASEJSGtyROyNF68-o2xqq9A" width="1920" height="1080" frameborder="0" scrolling="no" allowfullscreen></iframe>`,
+  9: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQQcGSlJD3AcT7F2FvERK-KMAWS8K5QUMx8BO-6qeuUagPU" title="تسجيل اليوم التاسع" width="1920" height="1080" frameborder="0" scrolling="no" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" allowfullscreen></iframe>`,
   10: `<iframe src="https://1drv.ms/v/c/a1a27fad04d192e9/IQQBTzuirV7oR7H6eeHsRfitAUUEftN_DVwgBlrUdVw-OiY" width="1920" height="1080" frameborder="0" scrolling="no" allowfullscreen></iframe>`
 };
 
-const APPROVED_RECORDING_DAYS = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
+const APPROVED_RECORDING_DAYS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
 function isApprovedDayVideo(dayId) {
   return APPROVED_RECORDING_DAYS.has(Number(dayId));
