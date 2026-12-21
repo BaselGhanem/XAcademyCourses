@@ -168,7 +168,7 @@ export function mountGuidedLesson(day) {
   updatedConceptLink.classList.add('d7-lesson-concepts');
   one('#topicsPanel').append(updatedConceptLink);
   one('[data-course-nav]',root).append(courseNav);
-  shortcuts.append(quick);
+  shortcuts.replaceWith(quick);
   for (const [i, group] of groups.entries()) parts[i].append(...group);
   quickWrap.before(root);
   quickWrap.hidden=true;
@@ -183,7 +183,7 @@ export function mountGuidedLesson(day) {
   const start=one('[data-start]',root);
   const back=one('[data-previous]',root);
   const next=one('[data-next]',root);
-  let active=0,all=false;
+  let active=0,all=true;
   function readHash() {
     let hash=location.hash.slice(1);
     try { hash=decodeURIComponent(hash); } catch {}
@@ -196,14 +196,14 @@ export function mountGuidedLesson(day) {
     return i<0?{all:false,index:0}:{all:false,index:i,target};
   }
   function render({index,all:review,target}, move=false) {
-    active=index;all=review;
-    for(const [i,part] of parts.entries()) part.hidden=!all&&i!==active;
+    active=index;all=true;
+    for(const [i,part] of parts.entries()) part.hidden=false;
     for(const control of controls) {
-      if(!all&&Number(control.dataset.step)===active) control.setAttribute('aria-current','step');
+      if(Number(control.dataset.step)===active) control.setAttribute('aria-current','step');
       else control.removeAttribute('aria-current');
     }
     const count=`المرحلة ${active+1} من ${parts.length}`;
-    one('[data-count]',root).textContent=all?'وضع المراجعة':count;
+    one('[data-count]',root).textContent=`جميع مراحل الدرس`;
     one('[data-mobile-current]',root).textContent=all?'كل أقسام الدرس':`${count} · ${cfg.stages[active][1]}`;
     one('[data-meter]',root).style.setProperty('--stage',all?100:(active+1)*100/parts.length);
     for(const button of reviews) {
@@ -217,7 +217,7 @@ export function mountGuidedLesson(day) {
       if(details) details.open=true;
       requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     } else if(move) {
-      if(!all) {
+      if(true) {
         one('h2',parts[active]).focus({preventScroll:true});
         parts[active].scrollIntoView({block:'start',behavior:'instant'});
       } else one('.d7-lesson-content',root).scrollIntoView({block:'start',behavior:'instant'});
@@ -228,7 +228,7 @@ export function mountGuidedLesson(day) {
     render(readHash(),true);
   }
   function step(i) { if(cfg.stages[i]) open(idFor(cfg.stages[i][0])); }
-  controls.forEach(button=>button.addEventListener('click',()=>{menu.open=false;step(Number(button.dataset.step));}));
+  controls.forEach(button=>button.addEventListener('click',()=>step(Number(button.dataset.step))));
   start.addEventListener('click',()=>step(1));
   back.addEventListener('click',()=>step(active-1));
   next.addEventListener('click',()=>step(active+1));
@@ -237,9 +237,9 @@ export function mountGuidedLesson(day) {
     const link=event.target.closest('a[href^="#"]');
     if(!link) return;
     event.preventDefault();
-    shortcuts.open=false;
+    
     open(link.hash.slice(1));
   });
   window.addEventListener('hashchange',()=>render(readHash(),true));
-  render(readHash(),Boolean(location.hash));
+  start.remove(); reviews.forEach(button=>button.remove()); foot.remove(); menu.open=true; one('[data-mobile-current]',root).style.pointerEvents='none'; menu.addEventListener('toggle',()=>{if(!menu.open)menu.open=true;}); render(readHash(),Boolean(location.hash));
 }
