@@ -1,15 +1,18 @@
-# Day 09 - Acceptance Checklist
+# Day 09 — Acceptance Checklist
 
-- [ ] Model uses FactSales and 4 dimensions with 4 active one-to-many relationships
-- [ ] DAX conditional colors correctly distinguish negative, non-negative and blank performance
-- [ ] Synced DimDate slicer affects only intended report pages
-- [ ] Bookmarks: Display ON, Data OFF, Selected visuals
-- [ ] Hiding a slicer does not misrepresent active filter selections
-- [ ] What-if scenario matches actual at 0% and changes by ±10% at the corresponding settings; actual remains unchanged
-- [ ] Dynamic title covers single, multi and cleared selections
-- [ ] Edits to visual interactions are intentional and documented
-- [ ] Values equal native measures under identical filters
-- [ ] Interface readable and keyboard focus accessible
-- [ ] Tested in Power BI Desktop and saved separately as PBIX
+- [ ] Decomposition Tree — اختبر مجموع الإيراد عند كل مستوى.
+- [ ] Small Multiples — وحّد مقياس المحور وقارن نفس الفترة.
+- [ ] Custom KPI Cards — طابق القيم مع المقاييس الأصلية.
+- [ ] Sync Slicers — اختبر اختيار الشهر والتنقل.
+- [ ] Selection Pane — تحقق من أسماء المجموعات والظهور.
+- [ ] Bookmarks — اختبر ثبات اختيار الشهر.
+- [ ] Reset All Filters — اختبر السلايسرات والفلاتر المستهدفة ولا تفترض مسح كل فلتر في كل صفحة.
+- [ ] Dynamic Titles — اختبر اختيار واحد ومتعدد وبدون فلتر مباشر.
+- [ ] Edit Interactions — وثّق أي استثناء.
+- [ ] Mobile Layout — اختبر قابلية القراءة والتنقل.
+- [ ] Publish to Power BI Service — تحقق من التقرير والنموذج الدلالي والصلاحيات.
+- [ ] Export Data — قارن البيانات المصدرة بالسياق.
+- [ ] Analyze in Excel — قارن Total Revenue تحت نفس الفلاتر.
+- [ ] Final QA — وثّق ما تعذر بسبب الترخيص أو الصلاحيات.
 
-Exit: 1. Filter before load? Power Query. 2. Scenario at 0%? Equals actual. 3. Hidden slicer still filters? Expected. 4. Show/Hide resets data? Set Bookmark Data OFF. 5. Does the selected Year Month still filter [Total Revenue] after closing the panel? Yes.
+- [ ] Document unavailable Service/Excel permissions rather than claiming a successful test.
