@@ -217,18 +217,16 @@ const DAYS = [
     date: '2026-12-08',
     weekday: 'الثلاثاء',
     phase: 'CREATE',
-    title: 'Capstone - From Data to Decision',
-    titleAr: 'المشروع النهائي: من البيانات إلى القرار',
-    hook: 'النتيجة ليست عدد الرسومات، بل تقرير صحيح يدعم قرارًا إداريًا يمكن الدفاع عنه.',
-    mission: 'ابنِ تقرير مبيعات متكاملًا من Nova حول سؤال تختاره عن الإيراد أو المنتجات أو الفروع، مع إثبات الحسابات والتفاعلات. ',
-    topics: ['Business Question', 'Data Grain', 'Model Integrity', 'DAX Verification', 'Executive Report UX', 'Interaction QA', '100-point Rubric', 'Final Presentation'],
-    build: ['Open the Day10 Capstone PBIP starter', 'Define one sales decision and its data limitations', 'Validate semantic model and 4 Measures', 'Create 4 KPI cards, trend and 2 diagnostic visuals', 'Add 2 slicers and one Tooltip or Drillthrough', 'Verify filtered metrics against the underlying source data', 'Write one finding, one proposed action and one limitation', 'Save and reopen PBIX in Desktop'],
-    challenge: 'سلّم تقرير مبيعات يثبت صحة الحسابات ويحدد فئة أو فرعًا يستحق المتابعة. التقييم من 100 نقطة: النموذج والبيانات 25، دقة DAX والمقاييس 20، القرار التجاري 20، التصميم 15، التفاعل 10، التحقق والتسليم 10.',
-    deliverable: 'PBIX بعد اختبار Desktop مع Capstone Rubric، Screenshots، Data QA، وDecision Summary.',
+    title: 'HTML Visual Design & Final Exam',
+    titleAr: 'تصميم HTML والامتحان النهائي',
+    hook: 'كيف نطوّر تصميم Cheezy ثم نثبت مهاراتنا في امتحان مستقل؟',
+    mission: '60 دقيقة ورشة HTML Visual على مشروع Cheezy، ثم 60 دقيقة امتحان عملي مستقل من ملفات CSV.',
+    topics: ["HTML Visual","HTML + CSS + DAX","Animated KPI Cards","Executive Report Design","Final Practical Exam"],
+    build: ["HTML Visual setup — افتح Cheezy.pbip وأضف HTML Visual المتاح.","HTML + CSS + DAX — اربط تصميم KPI بمقياس فعلي.","Animated KPI & Executive Design — طوّر صفحة Executive واختبر العرض.","Import the six Cheezy CSV tables in a new PBIX","Validate data types, keys and invoice-line grain","Build a star schema with five dimensions and a date table","Create Net Sales, Gross Profit, Profit Margin and YoY Growth measures","Build an executive dashboard with trend, diagnostic visuals and slicers","Validate values against source data and submit PBIX"],
+    challenge: "الامتحان من 100 نقطة: Power Query 15 | Modeling 20 | DAX 25 | Visualization 15 | Design & Interactivity 15 | Validation 10. HTML Visual اختياري في الامتحان.",
+    deliverable: 'ملف PBIX مستقل للامتحان مع نتائج التحقق.',
     visualGuide: null,
-    resources: [
-      { name: 'Day10 Capstone Pack', type: 'ZIP', url: 'week3/day10/downloads/Day10_CAPSTONE.zip', note: 'PBIP لمبيعات Nova وRubric من 100 نقطة واختبارات QA' },
-    ]
+    resources: [{"name":"Power BI Motion Studio","type":"WEB","url":"https://baselghanem.github.io/Design/experiments/powerbi-motion-studio.html","note":"مرجع تصميم الورشة"},{"name":"Cheezy Sales Dataset","type":"ZIP","url":"week3/day8/downloads/Cheezy_Sales_Dataset%20(2).zip","note":"بيانات Cheezy المتاحة من اليوم الثامن؛ نسخة الامتحان المرفقة تحتاج رفعاً وتحققاً"},{"name":"Final Exam Guide","type":"MD","url":"week3/day10/CAPSTONE_GUIDE.md","note":"تعليمات الامتحان"},{"name":"100-point Rubric","type":"CSV","url":"week3/day10/CAPSTONE_RUBRIC.csv","note":"معايير التقييم"}]
   }
 ];
 
