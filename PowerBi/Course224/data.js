@@ -226,7 +226,7 @@ const DAYS = [
     challenge: "الامتحان من 100 نقطة: Power Query 15 | Modeling 20 | DAX 25 | Visualization 15 | Design & Interactivity 15 | Validation 10. HTML Visual اختياري في الامتحان.",
     deliverable: 'ملف PBIX مستقل للامتحان مع نتائج التحقق.',
     visualGuide: null,
-    resources: [{"name":"Power BI Motion Studio","type":"WEB","url":"https://baselghanem.github.io/Design/experiments/powerbi-motion-studio.html","note":"مرجع تصميم الورشة"},{"name":"Cheezy Sales Dataset","type":"ZIP","url":"week3/day8/downloads/Cheezy_Sales_Dataset%20(2).zip","note":"بيانات Cheezy المتاحة من اليوم الثامن؛ نسخة الامتحان المرفقة تحتاج رفعاً وتحققاً"},{"name":"Final Exam Guide","type":"MD","url":"week3/day10/CAPSTONE_GUIDE.md","note":"تعليمات الامتحان"},{"name":"100-point Rubric","type":"CSV","url":"week3/day10/CAPSTONE_RUBRIC.csv","note":"معايير التقييم"}]
+    resources: [{ name: "Cheezy — Workshop PBIX", type: "PBIX", url: "week3/day10/downloads/cheezy.pbix", note: "ملف الورشة فقط؛ لا يستخدم في الامتحان" },{"name":"Power BI Motion Studio","type":"WEB","url":"https://baselghanem.github.io/Design/experiments/powerbi-motion-studio.html","note":"مرجع تصميم الورشة"},{"name":"Cheezy Sales Dataset","type":"ZIP","url":"week3/day8/downloads/Cheezy_Sales_Dataset%20(2).zip","note":"بيانات Cheezy المتاحة من اليوم الثامن؛ نسخة الامتحان المرفقة تحتاج رفعاً وتحققاً"},{"name":"Final Exam Guide","type":"MD","url":"week3/day10/CAPSTONE_GUIDE.md","note":"تعليمات الامتحان"},{"name":"100-point Rubric","type":"CSV","url":"week3/day10/CAPSTONE_RUBRIC.csv","note":"معايير التقييم"}]
   }
 ];
 
