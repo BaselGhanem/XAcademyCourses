@@ -469,7 +469,7 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     </section>
   </main>
 
-  <script src="data.js?v=20261222-cheezy-pbix"></script>
+  <script src="data.js?v=20261222-cheezy-download"></script>
   <script src="progress.js"></script>
   <script src="videos.js?v=20261221-day9-recording"></script>
   <script src="access.js"></script>
@@ -622,6 +622,16 @@ DIVIDE([Revenue YTD] - [Revenue PY YTD], [Revenue PY YTD])</code></pre>
     } else {
       videoBox.replaceChildren();
       recordingHeroWrap.hidden = true;
+    }
+
+    if (day.id === 10) {
+      const download = document.createElement('a');
+      download.className = 'btn btn-primary full-btn';
+      download.href = 'week3/day10/downloads/cheezy.pbix';
+      download.download = 'cheezy.pbix';
+      download.textContent = 'تحميل ملف Cheezy.pbix — Workshop';
+      download.style.cssText = 'display:flex;justify-content:center;align-items:center;margin:16px 0;min-height:52px;background:#099999;color:#fff;border-radius:12px;font-weight:700;';
+      document.querySelector('.day-intro-grid').before(download);
     }
 
     const typeIcon = {PBIX:'PBI',Excel:'XLSX',PDF:'PDF',ZIP:'ZIP',JSON:'JSON',Challenge:'LAB',Guide:'DOC',WEB:'WEB',FLOW:'FLOW',IMAGE:'IMG'};
