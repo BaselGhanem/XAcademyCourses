@@ -1146,7 +1146,7 @@ function stageContent(key) {
           <div class="review-sheet-head"><span>${localized(course.shortTitle)}</span><b>${localized(course.title)}</b></div>
           <div class="review-line"><small>${txt(`cohort`)}</small><b>${localized(cohort?.name)}</b></div>
           <div class="review-line"><small>${state.lang === `ar` ? `الاسم` : `Name`}</small><b>${escapeHtml(state.form.name || ``)}</b></div>
-          <div class="review-line"><small>${txt(`phone`)}</small><b dir="ltr">${state.country.code} ${escapeHtml(state.form.mobile || ``)}</b></div>
+          <div class="review-line"><small>${txt(`phone`)}</small><b dir="ltr">${state.country.code} ${escapeHtml(nationalMobile(state.form.mobile, state.country.code))}</b></div>
           <div class="review-line"><small>${txt(`jobTitle`)}</small><b>${escapeHtml(state.form.title || ``)}</b></div>
           <div class="review-line"><small>Email</small><b>${escapeHtml(state.form.email || ``)}</b></div>
         </div>
@@ -1409,7 +1409,7 @@ function bind() {
   });
 
   document.getElementById('reg-mobile')?.addEventListener('input', (event) => {
-    const numbersOnly = event.target.value.replace(/\D/g, '').slice(0, 12);
+    const numbersOnly = phoneDigits(event.target.value).slice(0, state.country.code === '+962' ? 14 : 12);
     event.target.value = numbersOnly;
     state.form.mobile = numbersOnly;
     saveDraft();
@@ -1427,6 +1427,22 @@ function bind() {
   });
 }
 
+// Normalize Arabic-Indic/Persian digits before filtering pasted or typed phone numbers.
+function phoneDigits(value) {
+  return String(value ?? '').replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) & 0xf)).replace(/\D/g, '');
+}
+
+function nationalMobile(value, countryCode) {
+  const digits = phoneDigits(value);
+  if (countryCode !== '+962') return digits;
+  // Strip a domestic trunk zero or a pasted international prefix only for a complete Jordanian mobile.
+  return digits.replace(/^(?:0|962|00962)(7\d{8})$/, '$1');
+}
+
+function validMobile(value, countryCode) {
+  return countryCode === '+962' ? /^7\d{8}$/.test(value) : value.length >= 7 && value.length <= 12;
+}
+
 async function nextStep() {
   const steps = buildSteps();
   const key = steps[state.step];
@@ -1436,7 +1452,8 @@ async function nextStep() {
     const name = document.getElementById('reg-name')?.value.trim() || '';
     const email = document.getElementById('reg-email')?.value.trim() || '';
     const title = document.getElementById('reg-title')?.value.trim() || '';
-    const mobile = document.getElementById('reg-mobile')?.value.replace(/\D/g, '') || '';
+    const mobileInput = document.getElementById('reg-mobile')?.value || '';
+    const mobile = nationalMobile(mobileInput, state.country.code);
 
     if (!name || !email || !title || !mobile) {
       showFieldError(txt('required'));
@@ -1446,7 +1463,7 @@ async function nextStep() {
       showFieldError(txt('invalidEmail'));
       return;
     }
-    if (mobile.length < 7 || mobile.length > 12) {
+    if (!validMobile(mobile, state.country.code)) {
       showFieldError(txt('invalidPhone'));
       return;
     }
@@ -1480,6 +1497,12 @@ function showFieldError(message) {
 
 async function submitRegistration(status) {
   if (state.submitting) return;
+  const mobile = nationalMobile(state.form.mobile, state.country.code);
+  if (!validMobile(mobile, state.country.code)) {
+    state.error = txt('invalidPhone');
+    render();
+    return;
+  }
   state.submitting = true;
   render();
 
@@ -1502,7 +1525,7 @@ async function submitRegistration(status) {
 
     await addDoc(collection(db, 'registrations'), {
       name: state.form.name || '',
-      phone: `${state.country.code}${state.form.mobile || ''}`,
+      phone: `${state.country.code}${mobile}`,
       countryCode: state.country.code,
       email: state.form.email || '',
       title: state.form.title || '',
