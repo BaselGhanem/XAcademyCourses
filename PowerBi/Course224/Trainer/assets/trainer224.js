@@ -577,7 +577,7 @@ function additionalTrainerPlans(){
         {
           "time": "00–10",
           "title": "HTML Visual setup",
-          "say": "افتح Cheezy.pbip وأضف HTML Visual المتاح.",
+          "say": "افتح cheezy.pbix وأضف HTML Visual المتاح.",
           "show": "افتح Motion Studio واختر تصميماً مناسباً.",
           "practice": "افتح Cheezy.pbip وأضف HTML Visual المتاح.",
           "check": "افتح Motion Studio واختر تصميماً مناسباً."
@@ -611,6 +611,7 @@ function additionalTrainerPlans(){
       "criteria": "Power Query 15 | Modeling 20 | DAX 25 | Visualization 15 | Design & Interactivity 15 | Validation 10",
       "challenge": "HTML Visual اختياري في الامتحان؛ لا تستخدم مشروع الورشة الجاهز.",
       "resources": [
+        {"title":"Cheezy — Workshop PBIX","type":"PBIX","url":"../week3/day10/downloads/cheezy.pbix"},
         {
           "title": "Motion Studio",
           "type": "WEB",
