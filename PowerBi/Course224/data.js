@@ -222,7 +222,7 @@ const DAYS = [
     hook: 'كيف نطوّر تصميم Cheezy ثم نثبت مهاراتنا في امتحان مستقل؟',
     mission: '60 دقيقة ورشة HTML Visual على مشروع Cheezy، ثم 60 دقيقة امتحان عملي مستقل من ملفات CSV.',
     topics: ["HTML Visual","HTML + CSS + DAX","Animated KPI Cards","Executive Report Design","Final Practical Exam"],
-    build: ["HTML Visual setup — افتح Cheezy.pbip وأضف HTML Visual المتاح.","HTML + CSS + DAX — اربط تصميم KPI بمقياس فعلي.","Animated KPI & Executive Design — طوّر صفحة Executive واختبر العرض.","Import the six Cheezy CSV tables in a new PBIX","Validate data types, keys and invoice-line grain","Build a star schema with five dimensions and a date table","Create Net Sales, Gross Profit, Profit Margin and YoY Growth measures","Build an executive dashboard with trend, diagnostic visuals and slicers","Validate values against source data and submit PBIX"],
+    build: ["HTML Visual setup — افتح cheezy.pbix وأضف HTML Visual المتاح.","HTML + CSS + DAX — اربط تصميم KPI بمقياس فعلي.","Animated KPI & Executive Design — طوّر صفحة Executive واختبر العرض.","Import the six Cheezy CSV tables in a new PBIX","Validate data types, keys and invoice-line grain","Build a star schema with five dimensions and a date table","Create Net Sales, Gross Profit, Profit Margin and YoY Growth measures","Build an executive dashboard with trend, diagnostic visuals and slicers","Validate values against source data and submit PBIX"],
     challenge: "الامتحان من 100 نقطة: Power Query 15 | Modeling 20 | DAX 25 | Visualization 15 | Design & Interactivity 15 | Validation 10. HTML Visual اختياري في الامتحان.",
     deliverable: 'ملف PBIX مستقل للامتحان مع نتائج التحقق.',
     visualGuide: null,
