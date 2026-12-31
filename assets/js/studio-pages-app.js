@@ -1229,7 +1229,7 @@ function journeyView() {
           <div class="stage-inner" tabindex="-1">${stageContent(key)}</div>
         </div>
         <div class="navrow navrow-v11">
-          ${state.step > 0 && key !== `confirmation` ? `<button class="secondary" data-action="back" type="button" ${state.submitting ? `disabled` : ``}>${key === `review` ? copy(`تعديل البيانات`, `Edit details`) : txt(`back`)}</button>` : ``}
+          ${state.step > 0 && key !== `confirmation` ? `<button class="secondary" data-action="back" type="button" ${state.submitting ? `disabled` : ``}>${key === `review` ? copy(`تعديل البيانات`, `Edit details`) : txt(`back`)}</button>` : state.step === 0 ? `<button class="secondary xa-course-switch" data-action="choose-course" type="button">${copy(`الدورات`,`Courses`)}</button>` : ``}
           ${isFinal
             ? `<button class="primary" data-action="restart" type="button">${txt(`restart`)}</button>`
             : `<button class="primary" data-action="next" type="button" ${state.submitting ? `disabled` : ``}>${state.submitting ? txt(`loading`) : nextText}</button>`}
@@ -1342,6 +1342,15 @@ function bind() {
   document.querySelector('[data-action="start"]')?.addEventListener('click', () => {
     state.view = 'courses';
     track('journey_started');
+    render();
+  });
+
+  document.querySelector('[data-action="choose-course"]')?.addEventListener('click', () => {
+    state.view = 'courses';
+    state.step = 0;
+    state.course = null;
+    state.cohort = null;
+    state.countryOpen = false;
     render();
   });
 
